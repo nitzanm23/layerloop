@@ -1,0 +1,50 @@
+/**
+ * LayerLoop: design tokens, shared by the product page and the game.
+ *
+ * A light workshop palette: cool paper, ink type, and the signal orange of the logo's turning
+ * layer for the main actions. The cube brings the other colors. Green marks a move on the best
+ * path, amber a detour, blue a move of the player's own, and rose a move out of the coach's
+ * reach.
+ */
+
+:root {
+  --paper: #eceef1;
+  --paper-high: #f7f8fa;
+  --ink: #1b1f27;
+  --signal: #ff6a1f;
+  --signal-deep: #b23a0a;
+
+  --text: #1b1f27;
+  --text-soft: #424957;
+  --text-faint: #5e6573;
+
+  --good: #12804c;
+  --amber: #9a5a00;
+  --own: #2b5bc4;
+  --rose: #c42340;
+  --slate: #5e6573;
+
+  --card: rgb(255 255 255 / 0.78);
+  --card-solid: #ffffff;
+  --tint: rgb(27 31 39 / 0.05);
+  --line: rgb(27 31 39 / 0.12);
+  --line-strong: rgb(27 31 39 / 0.24);
+  --blur: blur(14px) saturate(1.2);
+  --shadow: 0 18px 44px rgb(27 31 39 / 0.12);
+
+  --font-display: "Unbounded Variable", "Avenir Next", system-ui, sans-serif;
+  --font:
+    "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 12px;
+  --radius-panel: 20px;
+  --gutter: clamp(16px, 4vw, 40px);
+
+  --backdrop:
+    radial-gradient(
+      90% 60% at 80% -10%,
+      rgb(255 106 31 / 0.08),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--paper-high) 0%, var(--paper) 60%);
+}

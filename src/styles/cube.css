@@ -1,0 +1,329 @@
+/**
+ * LayerLoop: the cube and the coach's marks, shared by the game and the product page.
+ *
+ * The flat net and the 3D view, the lit pieces and the hint arrow, the verdict labels, the
+ * marks of the move trace, the move chips, the stage rail, and the cube that solves itself on
+ * the home screen and the product page.
+ */
+
+/* ========== CUBE VIEWS ========== */
+
+.cube-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.net-view svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.net-plate {
+  fill: var(--ink);
+}
+
+.net-sticker {
+  stroke: none;
+  cursor: grab;
+  transition: opacity 0.15s;
+}
+
+/* While the coach points at some pieces, the rest of the cube steps back */
+.has-lit .net-sticker:not(.lit) {
+  opacity: 0.3;
+}
+
+.net-letter {
+  fill: rgb(27 31 39 / 0.55);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.net-arrow,
+.net-arrow-halo {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.net-arrow {
+  stroke: var(--ink);
+  stroke-width: 4.5;
+}
+
+.net-arrow-halo {
+  stroke: var(--paper-high);
+  stroke-width: 10;
+}
+
+.net-arrow-head {
+  fill: var(--ink);
+  stroke: var(--paper-high);
+  stroke-width: 2.5;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.net-view.still .net-sticker {
+  cursor: default;
+}
+
+.cube-view-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.cube-view-3d canvas:active {
+  cursor: grabbing;
+}
+
+/* ========== VERDICTS ========== */
+
+.verdict {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.verdict-best {
+  background: rgb(18 128 76 / 0.12);
+  color: var(--good);
+}
+
+.verdict-detour {
+  background: rgb(154 90 0 / 0.12);
+  color: var(--amber);
+}
+
+.verdict-off {
+  background: rgb(43 91 196 / 0.12);
+  color: var(--own);
+}
+
+.verdict-undo {
+  background: var(--tint);
+  color: var(--slate);
+}
+
+.verdict-far {
+  background: rgb(196 35 64 / 0.1);
+  color: var(--rose);
+}
+
+.verdict-hint {
+  background: var(--ink);
+  color: var(--paper-high);
+}
+
+/* ========== MOVE MARKS ========== */
+
+.mark {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--good);
+}
+
+.mark-detour {
+  background: #e08c12;
+}
+
+.mark-off {
+  background: var(--own);
+}
+
+.mark-undo {
+  background: #9aa1ad;
+}
+
+.mark-far {
+  background: var(--rose);
+}
+
+/* ========== MOVE CHIPS ========== */
+
+/* A move as a chip: an algorithm reads as a row of them */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-grid;
+  min-width: 2.6em;
+  height: 2.1em;
+  padding: 0 0.6em;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--card-solid);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip.done {
+  border-color: transparent;
+  background: var(--tint);
+  color: var(--text-faint);
+}
+
+.chip.now {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-high);
+  box-shadow: 0 0 0 3px rgb(255 106 31 / 0.35);
+}
+
+.chip.mark-best {
+  border-color: rgb(18 128 76 / 0.4);
+  background: rgb(18 128 76 / 0.08);
+}
+
+.chip.mark-detour {
+  border-color: rgb(224 140 18 / 0.5);
+  background: rgb(224 140 18 / 0.1);
+}
+
+.chip.mark-off {
+  border-color: rgb(43 91 196 / 0.4);
+  background: rgb(43 91 196 / 0.08);
+}
+
+.chip.mark-undo {
+  border-color: var(--line);
+  background: var(--tint);
+  color: var(--text-faint);
+}
+
+.chip.mark-far {
+  border-color: rgb(196 35 64 / 0.4);
+  background: rgb(196 35 64 / 0.08);
+}
+
+/* ========== STAGE RAIL ========== */
+
+/* The method's eight stages: done ones filled, the current one in signal orange */
+.rail {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+
+.rail-bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.rail-step.done .rail-bar {
+  background: var(--ink);
+}
+
+.rail-step.now .rail-bar {
+  background: var(--signal);
+}
+
+.rail-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ========== SELF-SOLVING CUBE ========== */
+
+.tour {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      70% 55% at 50% 42%,
+      rgb(255 255 255 / 0.9),
+      transparent 70%
+    ),
+    var(--card);
+  box-shadow: var(--shadow);
+}
+
+.iso-cube {
+  width: min(100%, 320px);
+  height: auto;
+  filter: drop-shadow(0 22px 24px rgb(27 31 39 / 0.18));
+}
+
+.iso-body {
+  fill: var(--ink);
+}
+
+/* The drawing is about one unit per half piece, so any outline would hide the sticker */
+.iso-sticker {
+  stroke: none;
+}
+
+.tour-rail {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  width: min(100%, 320px);
+}
+
+.tour-dot {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  transition: background 0.3s;
+}
+
+.tour-dot.done {
+  background: var(--ink);
+}
+
+.tour-dot.now {
+  background: var(--signal);
+}
+
+.tour-caption {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 4.6em;
+  padding-left: 14px;
+  border-left: 3px solid var(--signal);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.tour-caption strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-dot,
+  .net-sticker {
+    transition: none;
+  }
+}

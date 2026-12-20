@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    LayerLoop: the product page, with the downloads and the way into the web game.
+    Sections: Header, Hero (a cube that solves itself, stage by stage), How it plays, The method,
+      The coach, 2D or 3D, The Academy, Ways to play, Download, Footer.
+    src/site/main.ts runs the hero's cube and points the main button at the download for this
+      computer. The cube plays a solve the Python coach recorded (src/content/tour.json), so this
+      page never loads Python.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LayerLoop teaches the 3x3 cube with a coach that shows each step of the layer method and why. Play in 2D or 3D, learn in eight lessons, in the browser or on Mac and Windows."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#eceef1" />
+    <meta name="color-scheme" content="light" />
+
+    <title>LayerLoop | Learn to Solve the Cube with a Coach</title>
+
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nitzanm23.github.io/layerloop/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X). These require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LayerLoop" />
+    <meta
+      property="og:title"
+      content="LayerLoop | Learn to Solve the Cube with a Coach"
+    />
+    <meta
+      property="og:description"
+      content="Learn to solve the 3x3 cube with a coach that shows each step and why, in 2D or 3D. In the browser, and as a desktop game for Mac and Windows."
+    />
+    <meta property="og:url" content="https://nitzanm23.github.io/layerloop/" />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/layerloop/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="LayerLoop on a laptop and a phone: a 3D cube with the coach's next step beside it"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="LayerLoop home">
+        <picture>
+          <source media="(max-width: 560px)" srcset="./brand/mark.svg" />
+          <img src="./brand/logo.svg" width="225" height="40" alt="" />
+        </picture>
+      </a>
+      <nav class="site-nav" aria-label="Page">
+        <a href="#how">How it plays</a>
+        <a href="#coach">The coach</a>
+        <a href="#academy">Academy</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="button primary small" href="./app/">Play now</a>
+    </header>
+
+    <main id="main">
+      <!-- ========== HERO ========== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title">Solve the cube, one layer at a time.</h1>
+          <p class="lede">
+            LayerLoop teaches the 3x3 cube with a coach beside it. It shows the
+            next step of the beginner's method, lights the pieces it moves, says
+            why, and reviews every solve. Play it in 2D or 3D, in the browser or
+            on your computer.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="./app/">Play in the browser</a>
+            <a class="button" href="#download" data-download-main
+              >Download for Mac or Windows</a
+            >
+          </div>
+          <p class="hero-note" data-download-note>
+            Free, with no account. Your progress stays on your device.
+          </p>
+        </div>
+        <div class="hero-cube" data-tour>
+          <noscript>
+            <p class="hero-fallback">
+              With JavaScript on, a cube scrambles here and the coach solves it,
+              stage by stage.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- ========== HOW IT PLAYS ========== -->
+      <section class="section" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it plays</h2>
+        <ol class="steps">
+          <li class="step">
+            <h3>Turn the cube</h3>
+            <p>
+              Drag a sticker to turn its layer, tap the move pad, or press a
+              face letter: U, R, F, D, L or B, with Shift to turn it back. Undo
+              is always free.
+            </p>
+          </li>
+          <li class="step">
+            <h3>Follow the coach</h3>
+            <p>
+              The coach shows the next step: why it comes next, the pieces it
+              moves, and its moves as chips that tick off as you play them. Ask
+              for it any time, or let it guide a whole solve.
+            </p>
+          </li>
+          <li class="step">
+            <h3>Read your review</h3>
+            <p>
+              A solve ends with a score out of 100, the rule for each part
+              written beside it, every move colored by the coach's verdict, and
+              a note on what to try next.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ========== THE METHOD ========== -->
+      <section class="section" id="method" aria-labelledby="method-title">
+        <h2 id="method-title">Eight stages, each one small</h2>
+        <p class="section-lead">
+          LayerLoop teaches the layer method, the way most people learn the
+          cube. Each stage has one goal and at most one algorithm, and the rail
+          above the coach shows where you are.
+        </p>
+        <ol class="stages">
+          <li><strong>Daisy</strong> White edges up around yellow</li>
+          <li><strong>White cross</strong> Each edge down to its center</li>
+          <li><strong>White corners</strong> R U R' U' until it drops in</li>
+          <li><strong>Middle layer</strong> One edge to the left or right</li>
+          <li><strong>Yellow cross</strong> F R U R' U' F'</li>
+          <li><strong>Yellow edges</strong> R U R' U R U2 R' U</li>
+          <li><strong>Corner places</strong> U R U' L' U R' U' L</li>
+          <li><strong>Corner turns</strong> R' D' R D, and trust it</li>
+        </ol>
+      </section>
+
+      <!-- ========== THE COACH ========== -->
+      <section class="section split" id="coach" aria-labelledby="coach-title">
+        <div>
+          <h2 id="coach-title">Two coaches, both written in Python</h2>
+          <p class="section-lead">
+            For a full solve, the coach plans the route of the layer method from
+            wherever the cube is. Play your own way and it plans again from
+            there. The stage rail only moves forward, so an algorithm that
+            breaks a layer for a moment never looks like a step back.
+          </p>
+          <p class="section-lead">
+            For the puzzles, the coach knows the exact fewest moves. It stores
+            every position within four turns of solved, 46,741 of them, and
+            searches four more from yours, so it can tell after every turn
+            whether it was one of the best.
+          </p>
+        </div>
+        <figure class="coach-demo" aria-label="Examples of the coach's notes">
+          <p>
+            <span class="verdict verdict-best">On the route</span> White cross
+            done. Next, the white corners, from above their places.
+          </p>
+          <p>
+            <span class="verdict verdict-off">Own way</span> Off the coach's
+            route (it had R'), so it plans again from here. Your own way counts
+            too.
+          </p>
+          <p>
+            <span class="verdict verdict-detour">Detour</span> That adds 2
+            moves: 3 moves left. F' or B2 was better.
+          </p>
+          <figcaption>
+            <span class="chips" aria-hidden="true"
+              ><span class="chip done">✓</span><span class="chip done">✓</span
+              ><span class="chip now">R'</span><span class="chip">U'</span
+              ><span class="chip">R</span><span class="chip">U</span></span
+            >
+            The step's moves as chips. They tick off as you play them, so an
+            algorithm reads like a sentence.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ========== 2D OR 3D ========== -->
+      <section class="section" id="views" aria-labelledby="views-title">
+        <h2 id="views-title">2D or 3D, the same game</h2>
+        <p class="section-lead">
+          Switch views in the middle of a solve. The flat net shows all six
+          faces at once. The 3D cube is drawn with Three.js and loads only when
+          you pick it. Drag the background to look around it.
+        </p>
+        <div class="views">
+          <figure>
+            <img
+              src="./screens/play-2d.webp"
+              width="1200"
+              height="700"
+              alt="The flat net of the cube, with the pieces of the coach's next step lit and an arrow on the face to turn"
+              loading="lazy"
+            />
+            <figcaption>2D, every face at once</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="./screens/play-3d.webp"
+              width="1200"
+              height="700"
+              alt="The 3D cube with glossy stickers and rounded pieces, beside the coach's panel"
+              loading="lazy"
+            />
+            <figcaption>3D, with real light and shadow</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ========== ACADEMY ========== -->
+      <section
+        class="section split"
+        id="academy"
+        aria-labelledby="academy-title"
+      >
+        <div>
+          <h2 id="academy-title">The Academy</h2>
+          <p class="section-lead">
+            Eight short lessons take you from your first turn to a solved cube.
+            Each has something to read, a demonstration that plays one move at a
+            time, a cube to work on with the coach, and one question.
+          </p>
+          <p class="section-lead">
+            The score is about this solve and how you played it. Speed never
+            counts.
+          </p>
+        </div>
+        <ol class="lesson-list">
+          <li>
+            <strong>Turns and the loop</strong> The notation, and why six R U R'
+            U' bring the cube back.
+          </li>
+          <li>
+            <strong>Centers, edges and corners</strong> Twenty pieces, each with
+            one home.
+          </li>
+          <li>
+            <strong>The daisy and the white cross</strong> The first layer
+            starts on top.
+          </li>
+          <li>
+            <strong>White corners: R U R' U'</strong> One loop, from above each
+            place.
+          </li>
+          <li>
+            <strong>The middle layer</strong> Match a center, then go left or
+            right.
+          </li>
+          <li>
+            <strong>The yellow cross</strong> A dot, an L, a line, a cross.
+          </li>
+          <li>
+            <strong>Edges and corners in place</strong> A swap and a cycle.
+          </li>
+          <li>
+            <strong>Trust the loop: R' D' R D</strong> The last corners turn
+            while the bottom looks broken.
+          </li>
+        </ol>
+      </section>
+
+      <!-- ========== WAYS TO PLAY ========== -->
+      <section class="section" aria-labelledby="modes-title">
+        <h2 id="modes-title">Ways to play</h2>
+        <dl class="modes-list">
+          <div>
+            <dt>Guided solve</dt>
+            <dd>
+              A full scramble, with the coach's next step always on screen.
+            </dd>
+          </div>
+          <div>
+            <dt>Daily puzzle</dt>
+            <dd>
+              Six or seven moves from solved, the same for everyone each day.
+            </dd>
+          </div>
+          <div>
+            <dt>Puzzles</dt>
+            <dd>
+              Twelve short scrambles, from two moves to seven, scored against
+              the exact fewest.
+            </dd>
+          </div>
+          <div>
+            <dt>Free solve</dt>
+            <dd>Your own solve. The coach waits until you ask.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ========== DOWNLOAD ========== -->
+      <section
+        class="section download"
+        id="download"
+        aria-labelledby="download-title"
+      >
+        <h2 id="download-title">Download</h2>
+        <p class="section-lead">
+          Version 1.0. The desktop game is the same as the web one, in its own
+          window, with your progress saved in a file on your computer. The
+          installers are not signed with a paid developer certificate yet, so
+          your computer asks once before the first launch.
+        </p>
+        <div class="platforms">
+          <article class="platform glass" data-platform="mac">
+            <h3>macOS</h3>
+            <p class="requires">macOS 14 Sonoma or later</p>
+            <div class="platform-actions">
+              <a
+                class="button primary"
+                href="https://github.com/nitzanm23/layerloop/releases/latest/download/LayerLoop-macOS-AppleSilicon.dmg"
+                >Apple silicon (M1 and later)</a
+              >
+              <a
+                class="button"
+                href="https://github.com/nitzanm23/layerloop/releases/latest/download/LayerLoop-macOS-Intel.dmg"
+                >Intel</a
+              >
+            </div>
+            <ol class="first-launch">
+              <li>Open the .dmg and drag LayerLoop to Applications.</li>
+              <li>
+                Open LayerLoop. macOS says it cannot check the app, so click
+                Done.
+              </li>
+              <li>
+                In System Settings, open Privacy &amp; Security, scroll down and
+                click Open Anyway next to LayerLoop.
+              </li>
+            </ol>
+          </article>
+          <article class="platform glass" data-platform="windows">
+            <h3>Windows</h3>
+            <p class="requires">Windows 10 or 11, 64-bit</p>
+            <div class="platform-actions">
+              <a
+                class="button primary"
+                href="https://github.com/nitzanm23/layerloop/releases/latest/download/LayerLoop-Windows-Setup.exe"
+                >Download the installer</a
+              >
+            </div>
+            <ol class="first-launch">
+              <li>Run LayerLoop-Windows-Setup.exe.</li>
+              <li>
+                If Microsoft Defender SmartScreen appears, click More info, then
+                Run anyway.
+              </li>
+              <li>Finish the setup and open LayerLoop from the Start menu.</li>
+            </ol>
+          </article>
+        </div>
+        <p class="download-more">
+          Every version, with its changes, is on the
+          <a href="https://github.com/nitzanm23/layerloop/releases"
+            >releases page</a
+          >. The source code is on
+          <a href="https://github.com/nitzanm23/layerloop">GitHub</a>. No
+          installer needed for the <a href="./app/">web game</a>.
+        </p>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <img
+        src="./brand/logo.svg"
+        width="169"
+        height="30"
+        alt=""
+        class="footer-logo"
+      />
+      <p>Desktop game · Portfolio demonstration</p>
+      <p>
+        &copy; <span data-year>2026</span> LayerLoop. Built by
+        <a
+          class="footer-credit"
+          href="https://nm-dev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m18 16 4-4-4-4" />
+            <path d="m6 8-4 4 4 4" />
+            <path d="m14.5 4-5 16" /></svg
+          >&nbsp;NM Dev.</a
+        >
+      </p>
+    </footer>
+
+    <!-- Project script (bundled by Vite) -->
+    <script type="module" src="/src/site/main.ts"></script>
+  </body>
+</html>

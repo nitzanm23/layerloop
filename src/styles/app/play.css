@@ -1,0 +1,340 @@
+/**
+ * LayerLoop: the play screen: its bar, the cube in 2D and 3D, the coach panel, the move pad and
+ * the actions.
+ */
+
+/* ========== LAYOUT ========== */
+
+.play {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px var(--gutter) 18px;
+}
+
+.play.in-lesson {
+  grid-template-rows: auto auto;
+  height: auto;
+  padding: 0;
+}
+
+.play.in-lesson .play-main {
+  height: min(56vh, 520px);
+}
+
+.play-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 16px;
+  min-height: 0;
+}
+
+.play-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.play-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.play-title h1 {
+  overflow: hidden;
+  font-size: 1.35rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-title p {
+  color: var(--text-faint);
+  font-size: 0.88rem;
+}
+
+.stats {
+  display: flex;
+  gap: 6px;
+}
+
+.stat {
+  display: grid;
+  min-width: 70px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--tint);
+  text-align: center;
+}
+
+.stat span {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.stat strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stat-left strong {
+  color: var(--signal-deep);
+}
+
+.view-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tint);
+}
+
+.view-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.view-choice .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.view-choice[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--paper);
+}
+
+/* ========== STAGE ========== */
+
+.stage {
+  position: relative;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background:
+    radial-gradient(
+      60% 55% at 50% 45%,
+      rgb(255 255 255 / 0.95),
+      transparent 75%
+    ),
+    var(--card);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stage > .cube-view {
+  position: absolute;
+  inset: 0;
+}
+
+.stage > .net-view {
+  inset: 18px;
+  width: auto;
+  height: auto;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ========== COACH ========== */
+
+.coach {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  overflow-y: auto;
+}
+
+.stage-line {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.stage-line strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 650;
+}
+
+.coach-line {
+  display: block;
+  min-height: 4.5em;
+  color: var(--text);
+  font-size: 1.02rem;
+}
+
+.coach-line .verdict {
+  margin-right: 4px;
+}
+
+/* The coach's next step: why, then its moves as chips */
+.step-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.step-card[hidden] {
+  display: none;
+}
+
+.step-stage {
+  color: var(--signal-deep);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.step-reason {
+  color: var(--text-soft);
+  font-size: 0.94rem;
+}
+
+/* One mark per move, colored by the coach's verdict */
+.trace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: auto;
+  padding-top: 8px;
+  min-height: 20px;
+}
+
+/* ========== CONTROLS ========== */
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+/* Three buttons per face, the face's color along the bottom edge */
+.pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pad-face {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-solid);
+  box-shadow: inset 0 -3px 0 var(--face);
+}
+
+.pad-U {
+  --face: #ffd23f;
+}
+
+.pad-R {
+  --face: #ff6a1f;
+}
+
+.pad-F {
+  --face: #18a957;
+}
+
+.pad-D {
+  --face: #c9ccd2;
+}
+
+.pad-L {
+  --face: #e2264d;
+}
+
+.pad-B {
+  --face: #2d6be8;
+}
+
+.pad-move {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px 3px;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.pad-move + .pad-move {
+  border-left: 1px solid var(--line);
+}
+
+.pad-move:hover:not(:disabled) {
+  background: var(--tint);
+}
+
+.pad-move:disabled {
+  opacity: 0.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The coach's own buttons, at the foot of its panel */
+.coach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-solid);
+  font-weight: 650;
+  transition: background 0.18s;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.action:disabled {
+  opacity: 0.4;
+}
+
+/* A guided solve always shows the next step, so it needs no hint button */
+.guided .action[aria-keyshortcuts="H"] {
+  display: none;
+}

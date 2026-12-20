@@ -1,0 +1,668 @@
+/**
+ * LayerLoop: the game's menus: home, the lists, and the Academy's lessons.
+ */
+
+/* ========== BARS ========== */
+
+.bar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s;
+}
+
+.bar-button:hover {
+  background: var(--card-solid);
+}
+
+.bar-button.labelled {
+  padding: 0 16px 0 12px;
+}
+
+.bar-spacer {
+  flex: 1;
+}
+
+.key-glyph {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+/* ========== HOME ========== */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+  max-width: 1240px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 20px var(--gutter) 28px;
+}
+
+.home-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-logo {
+  width: auto;
+  height: 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.hero h1 {
+  max-width: 13ch;
+  font-size: clamp(2.1rem, 3.9vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 34em;
+  margin-top: 20px;
+  color: var(--text-soft);
+  font-size: 1.12rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ========== WAYS TO PLAY ========== */
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mode {
+  --tone: var(--signal);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 210px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 50%),
+    var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.mode:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+}
+
+/* Each way to play takes one of the cube's colors, deepened enough to read on paper */
+.mode:nth-child(1) {
+  --tone: var(--signal-deep);
+}
+
+.mode:nth-child(2) {
+  --tone: var(--good);
+}
+
+.mode:nth-child(3) {
+  --tone: var(--own);
+}
+
+.mode:nth-child(4) {
+  --tone: var(--amber);
+}
+
+.mode:nth-child(5) {
+  --tone: var(--rose);
+}
+
+.mode-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 6px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--tone);
+}
+
+.mode-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.mode-text {
+  flex: 1;
+  color: var(--text-soft);
+  font-size: 0.93rem;
+}
+
+.mode-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ========== FOOTER ========== */
+
+.home-footer,
+.about-credit {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.home-footer {
+  margin-top: auto;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.credit-logo {
+  width: auto;
+  height: 30px;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+/* ========== LISTS ========== */
+
+.list,
+.lesson {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px var(--gutter) 40px;
+}
+
+.list-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.list-header h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+}
+
+.list-header p {
+  max-width: 62ch;
+  margin-top: 6px;
+  color: var(--text-soft);
+}
+
+.list-section {
+  margin: 26px 0 12px;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 2px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+a.tile:hover {
+  transform: translateY(-2px);
+  border-color: rgb(255 106 31 / 0.5);
+}
+
+.tile.solved {
+  border-color: rgb(255 106 31 / 0.35);
+}
+
+/* The scrambled cube, drawn small to the left of the text */
+.tile .iso-cube {
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: 76px;
+  filter: drop-shadow(0 6px 6px rgb(27 31 39 / 0.16));
+}
+
+.tile-label {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.tile-name,
+.tile-goal {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.tile-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tile-status .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ========== ACADEMY ========== */
+
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.lesson-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(43 91 196 / 0.55);
+}
+
+.lesson-number {
+  display: grid;
+  grid-row: span 3;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgb(43 91 196 / 0.2);
+  color: #1f4aa8;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 750;
+}
+
+.lesson-card.done .lesson-number {
+  background: rgb(255 106 31 / 0.2);
+  color: var(--signal);
+}
+
+.lesson-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.lesson-summary {
+  color: var(--text-soft);
+  font-size: 0.93rem;
+}
+
+.lesson-status {
+  color: var(--text-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lesson-kicker {
+  color: #1f4aa8;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.step-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.step-dots li {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+
+.step-dots li.seen {
+  background: rgb(255 106 31 / 0.5);
+}
+
+.step-dots li.current {
+  background: var(--signal);
+}
+
+.lesson-body {
+  min-height: 52vh;
+}
+
+.lesson-body article {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+}
+
+.lesson-text h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.lesson-text p {
+  max-width: 62ch;
+  color: var(--text-soft);
+  font-size: 1.08rem;
+}
+
+.lesson-text p + p {
+  margin-top: 12px;
+}
+
+.lesson-read.with-cube {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.net-view.still {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+.lesson-watch {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.lesson-watch .lesson-text {
+  grid-column: 1 / -1;
+}
+
+.watch-caption {
+  min-height: 3em;
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 3px solid var(--signal);
+  color: var(--text);
+}
+
+.watch-cube {
+  position: relative;
+  height: min(52vh, 460px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+}
+
+.watch-cube > .cube-view {
+  position: absolute;
+  inset: 0;
+}
+
+.watch-cube > .net-view {
+  inset: 16px;
+  width: auto;
+  height: auto;
+}
+
+.segments {
+  display: grid;
+  gap: 8px;
+}
+
+.segment {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--line);
+  color: var(--text-faint);
+  font-size: 0.95rem;
+}
+
+.segment.now {
+  border-left-color: var(--signal);
+  background: var(--card);
+  color: var(--text);
+}
+
+.segment.done {
+  border-left-color: var(--ink);
+  color: var(--text-soft);
+}
+
+.watch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lesson-task {
+  display: grid;
+  gap: 16px;
+}
+
+.task-prompt {
+  color: var(--text);
+}
+
+.task-note {
+  margin-top: 8px;
+  color: var(--signal);
+  font-weight: 600;
+}
+
+.lesson-quiz h2 {
+  max-width: 40ch;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+  max-width: 640px;
+  margin-top: 22px;
+}
+
+.quiz-option {
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--tint);
+  font-weight: 600;
+  text-align: left;
+}
+
+.quiz-option:hover:not(:disabled) {
+  background: rgb(27 31 39 / 0.06);
+}
+
+.quiz-option.right {
+  border-color: var(--signal);
+  background: rgb(255 106 31 / 0.16);
+}
+
+.quiz-option.wrong {
+  border-color: var(--rose);
+  background: rgb(255 93 115 / 0.14);
+}
+
+.quiz-option:disabled {
+  opacity: 1;
+}
+
+.quiz-feedback {
+  max-width: 62ch;
+  min-height: 3em;
+  margin-top: 18px;
+  color: var(--text-soft);
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.lesson-done {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.lesson-done .stars .icon {
+  width: 34px;
+  height: 34px;
+}
+
+.earned {
+  display: grid;
+  gap: 6px;
+  color: var(--text-soft);
+}
+
+.earned li {
+  padding-left: 18px;
+  background: radial-gradient(
+    circle at 5px 0.7em,
+    var(--signal) 3px,
+    transparent 3.5px
+  );
+}
+
+/* ========== BOOT ========== */
+
+/* Shown only when Python takes more than a moment to start, such as on a first visit */
+.boot {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 22px;
+  width: min(100%, 720px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--gutter);
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.boot .tour {
+  width: min(100%, 420px);
+  min-width: 0;
+  text-align: start;
+}
+
+.boot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.boot-ring {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--line-strong);
+  border-top-color: var(--signal);
+  border-radius: 50%;
+  animation: boot-spin 0.9s linear infinite;
+}
+
+.boot.failed {
+  color: var(--text);
+}
+
+.boot.failed h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.boot-detail {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+@keyframes boot-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-ring {
+    animation-duration: 3s;
+  }
+}

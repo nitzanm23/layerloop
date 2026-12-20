@@ -1,0 +1,203 @@
+/**
+ * LayerLoop: tablets and phones. Loaded last, so it can change the layouts above.
+ */
+
+/* ========== TABLETS ========== */
+
+@media (max-width: 1080px) {
+  .modes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mode {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 980px) {
+  /* The cube on top, the coach under it, and the page scrolls */
+  .play {
+    grid-template-rows: auto auto auto;
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .play-main,
+  .play.in-lesson .play-main {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .stage {
+    height: min(58vh, 520px);
+  }
+
+  /* The flat net is about 4 by 3, so its box takes that shape instead of a fixed height */
+  .stage:has(> .net-view) {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .coach {
+    overflow: visible;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .lesson-read.with-cube,
+  .lesson-watch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ========== PHONES ========== */
+
+@media (max-width: 640px) {
+  .home {
+    padding-top: 14px;
+  }
+
+  .home-logo {
+    height: 34px;
+  }
+
+  .home-link span,
+  .play-bar .bar-button.labelled span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .bar-button.labelled {
+    padding: 0 12px;
+  }
+
+  .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mode {
+    padding: 16px;
+  }
+
+  .mode:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .list-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .list-header .step-dots {
+    grid-column: 1 / -1;
+  }
+
+  .play {
+    gap: 10px;
+    padding: 10px 12px 12px;
+  }
+
+  .play-bar {
+    gap: 8px;
+  }
+
+  .play-title {
+    order: 1;
+    flex-basis: calc(100% - 160px);
+  }
+
+  .play-title h1 {
+    font-size: 1.1rem;
+  }
+
+  .play-title p {
+    display: none;
+  }
+
+  .stats {
+    order: 3;
+    flex: 1;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 8px;
+  }
+
+  .view-switch {
+    order: 4;
+  }
+
+  .view-choice {
+    padding: 0 10px;
+  }
+
+  .stage {
+    height: 46vh;
+  }
+
+  .stage:has(> .net-view) {
+    height: auto;
+  }
+
+  .stage > .net-view {
+    inset: 8px;
+  }
+
+  .coach {
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .pad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .pad-move {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .coach-line {
+    font-size: 0.93rem;
+  }
+
+  .actions,
+  .coach-actions {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 6px;
+  }
+
+  .action {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    height: 56px;
+    padding: 0 4px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+  }
+
+  .play.in-lesson .stage {
+    height: 42vh;
+  }
+
+  .lesson-nav {
+    position: sticky;
+    bottom: 0;
+    padding: 12px 0;
+    background: linear-gradient(transparent, var(--paper) 40%);
+  }
+}

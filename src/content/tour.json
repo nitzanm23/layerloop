@@ -1,0 +1,274 @@
+{
+  "scramble": [
+    "D'",
+    "R2",
+    "D",
+    "B'",
+    "U",
+    "R'",
+    "B'",
+    "D2",
+    "R'",
+    "F2",
+    "L",
+    "U",
+    "B2",
+    "D2",
+    "F",
+    "U",
+    "R'",
+    "D",
+    "L",
+    "U'"
+  ],
+  "steps": [
+    {
+      "stage": "Daisy",
+      "moves": [
+        "R"
+      ],
+      "text": "Bring the white-green edge up next to the yellow center, white side up. Meanwhile the petals already up stay up."
+    },
+    {
+      "stage": "Daisy",
+      "moves": [
+        "L"
+      ],
+      "text": "Bring the white-blue edge up next to the yellow center, white side up. Meanwhile the petals already up stay up."
+    },
+    {
+      "stage": "Daisy",
+      "moves": [
+        "U2",
+        "F"
+      ],
+      "text": "Bring the white-orange edge up next to the yellow center, white side up. Meanwhile the petals already up stay up."
+    },
+    {
+      "stage": "White cross",
+      "moves": [
+        "U'",
+        "R2"
+      ],
+      "text": "Turn U' so the white-orange edge sits over the orange center, then R2 takes it down into the cross."
+    },
+    {
+      "stage": "White cross",
+      "moves": [
+        "F2"
+      ],
+      "text": "The white-green edge already sits over the green center: F2 takes it down into the cross."
+    },
+    {
+      "stage": "White cross",
+      "moves": [
+        "L2"
+      ],
+      "text": "The white-red edge already sits over the red center: L2 takes it down into the cross."
+    },
+    {
+      "stage": "White cross",
+      "moves": [
+        "B2"
+      ],
+      "text": "The white-blue edge already sits over the blue center: B2 takes it down into the cross."
+    },
+    {
+      "stage": "White corners",
+      "moves": [
+        "U2",
+        "B",
+        "U",
+        "B'",
+        "U'"
+      ],
+      "text": "Turn U2 so the white-orange-blue corner sits above its place, between the orange and blue centers. Then B U B' U' (R U R' U' with the orange side facing you), once, until it drops in white side down."
+    },
+    {
+      "stage": "White corners",
+      "moves": [
+        "U",
+        "L'",
+        "U'",
+        "L",
+        "U"
+      ],
+      "text": "Turn U so the white-green-red corner sits above its place, between the red and green centers. Then the left hand's L' U' L U, once, until it drops in white side down."
+    },
+    {
+      "stage": "White corners",
+      "moves": [
+        "R",
+        "U",
+        "R'",
+        "U'",
+        "R",
+        "U",
+        "R'",
+        "U'",
+        "R",
+        "U",
+        "R'",
+        "U'"
+      ],
+      "text": "The white-green-orange corner sits above its place, between the green and orange centers. Then R U R' U', 3 times, until it drops in white side down."
+    },
+    {
+      "stage": "White corners",
+      "moves": [
+        "L",
+        "U",
+        "L'",
+        "U'"
+      ],
+      "text": "The white-blue-red corner is in the bottom layer but in the wrong place or turned. One L U L' U' lifts it up to the top, where it can be put in."
+    },
+    {
+      "stage": "White corners",
+      "moves": [
+        "L",
+        "U",
+        "L'",
+        "U'"
+      ],
+      "text": "The white-blue-red corner sits above its place, between the blue and red centers. Then L U L' U' (R U R' U' with the blue side facing you), once, until it drops in white side down."
+    },
+    {
+      "stage": "Middle layer",
+      "moves": [
+        "U",
+        "R'",
+        "U",
+        "R",
+        "U",
+        "B",
+        "U'",
+        "B'"
+      ],
+      "text": "Turn U2 so the orange-blue edge stands over the blue center, matching it. Its other color, orange, is to the left, so it goes down to the left: U' R' U R U B U' B' (U' L' U L U F U' F' with the blue side facing you). U2 and the algorithm's first U' make U."
+    },
+    {
+      "stage": "Middle layer",
+      "moves": [
+        "U",
+        "L",
+        "U'",
+        "L'",
+        "U'",
+        "B'",
+        "U",
+        "B"
+      ],
+      "text": "The green-orange edge is in the middle layer but in the wrong place or flipped. Putting any top edge into its slot lifts it out: U L U' L' U' B' U B (U R U' R' U' F' U F with the blue side facing you)."
+    },
+    {
+      "stage": "Middle layer",
+      "moves": [
+        "U",
+        "R",
+        "U'",
+        "R'",
+        "U'",
+        "F'",
+        "U",
+        "F"
+      ],
+      "text": "The green-orange edge stands over the green center, matching it. Its other color, orange, is to the right, so it goes down to the right: U R U' R' U' F' U F."
+    },
+    {
+      "stage": "Middle layer",
+      "moves": [
+        "U2",
+        "B'",
+        "U",
+        "B",
+        "U",
+        "L",
+        "U'",
+        "L'"
+      ],
+      "text": "Turn U' so the blue-red edge stands over the red center, matching it. Its other color, blue, is to the left, so it goes down to the left: U' B' U B U L U' L' (U' L' U L U F U' F' with the red side facing you). U' and the algorithm's first U' make U2."
+    },
+    {
+      "stage": "Yellow cross",
+      "moves": [
+        "F",
+        "R",
+        "U",
+        "R'",
+        "U'",
+        "F'"
+      ],
+      "text": "The top shows a yellow L. With the green side facing you, the L sits at the back and left, and F R U R' U' F' turns it into a line."
+    },
+    {
+      "stage": "Yellow cross",
+      "moves": [
+        "F",
+        "R",
+        "U",
+        "R'",
+        "U'",
+        "F'"
+      ],
+      "text": "The top shows a yellow line. With the green side facing you it runs left to right, and F R U R' U' F' finishes the cross."
+    },
+    {
+      "stage": "Yellow edges",
+      "moves": [
+        "U'"
+      ],
+      "text": "Turn U': all four yellow edges then match their centers."
+    },
+    {
+      "stage": "Corner turns",
+      "moves": [
+        "R'",
+        "D'",
+        "R",
+        "D",
+        "R'",
+        "D'",
+        "R",
+        "D"
+      ],
+      "text": "Repeat R' D' R D at the front-right corner until its yellow faces up: 2 times. The bottom looks broken until every corner is done, then it comes back."
+    },
+    {
+      "stage": "Corner turns",
+      "moves": [
+        "U"
+      ],
+      "text": "Turn U to bring the next corner to the front right."
+    },
+    {
+      "stage": "Corner turns",
+      "moves": [
+        "R'",
+        "D'",
+        "R",
+        "D",
+        "R'",
+        "D'",
+        "R",
+        "D",
+        "R'",
+        "D'",
+        "R",
+        "D",
+        "R'",
+        "D'",
+        "R",
+        "D"
+      ],
+      "text": "Repeat R' D' R D at the front-right corner until its yellow faces up: 4 times. The bottom looks broken until every corner is done, then it comes back."
+    },
+    {
+      "stage": "Corner turns",
+      "moves": [
+        "U'"
+      ],
+      "text": "Every corner shows yellow. Turn U' to line up the top layer, and the cube is solved."
+    }
+  ]
+}

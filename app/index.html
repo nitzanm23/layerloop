@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    LayerLoop: the game. The same page is the web game here and the window of the desktop app.
+    Sections: Home (the ways to play), Puzzles, Academy and its lessons, Play (the cube, the
+      coach panel with the stage rail and step card, the move pad, the actions), dialogs
+      (settings, review, About).
+    Every screen is rendered into #app by src/app/main.ts, and the URL hash picks the screen.
+    The cube, the method and the coach run in Python (python/src/layerloop): in Pyodide here,
+      in the app's own Python in the desktop app.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn to solve the 3x3 cube in 2D or 3D, with a coach that shows each step of the layer method and why, scores every solve, and teaches eight short lessons."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#eceef1" />
+    <meta name="color-scheme" content="light" />
+
+    <title>LayerLoop | Learn to Solve the Cube with a Coach</title>
+
+    <!-- Website only: the desktop build leaves out everything up to the closing comment -->
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nitzanm23.github.io/layerloop/app/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X). These require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LayerLoop" />
+    <meta
+      property="og:title"
+      content="LayerLoop | Learn to Solve the Cube with a Coach"
+    />
+    <meta
+      property="og:description"
+      content="Learn to solve the 3x3 cube in 2D or 3D, with a coach that shows each step of the layer method and why, daily puzzles, and eight short lessons."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/layerloop/app/"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/layerloop/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="LayerLoop on a laptop and a phone: a 3D cube with the coach's next step beside it"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /Website only -->
+  </head>
+  <body>
+    <div id="app">
+      <!-- Shown until the game starts, and in place of it without JavaScript -->
+      <div class="boot">
+        <h1>LayerLoop</h1>
+        <p class="boot-note">Setting up the cube.</p>
+        <noscript>
+          <p>LayerLoop needs JavaScript to run the game.</p>
+        </noscript>
+      </div>
+    </div>
+
+    <!-- Project script (bundled by Vite) -->
+    <script type="module" src="../src/app/main.ts"></script>
+  </body>
+</html>

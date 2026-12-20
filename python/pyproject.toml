@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layerloop"
+version = "1.0.0"
+description = "Learn to solve the 3x3 cube with a coach: the cube, method, scoring and lessons of LayerLoop."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Nitzan Mizrachi" }]
+# The engine uses only the standard library, so it runs in Pyodide as it is. The window needs
+# pywebview.
+dependencies = []
+
+[project.optional-dependencies]
+# The desktop window
+desktop = ["pywebview>=6.2"]
+dev = ["pytest>=8", "ruff>=0.12", "mypy>=1.15"]
+# The installers for macOS and Windows
+build = ["layerloop[desktop]", "pyinstaller>=6.16"]
+
+[project.scripts]
+layerloop = "layerloop.cli:main"
+
+[project.gui-scripts]
+layerloop-desktop = "layerloop.desktop.app:main"
+
+[project.urls]
+Homepage = "https://nitzanm23.github.io/layerloop/"
+Source = "https://github.com/nitzanm23/layerloop"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+layerloop = ["py.typed", "desktop/icon.png", "desktop/ui/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# The review's rules use the multiplication sign on purpose ("40 × fewest moves ÷ your moves"),
+# and notation accepts the curly apostrophe that phones and Macs type in R’
+allowed-confusables = ["×", "’"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "tests"]
+
+# pywebview ships without complete type information
+[[tool.mypy.overrides]]
+module = ["webview", "webview.*", "AppKit", "Foundation"]
+ignore_missing_imports = true

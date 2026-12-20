@@ -1,0 +1,6 @@
+dist/
+package-lock.json
+public/
+python/
+# Written by python/scripts/write_content.py, which a pytest test compares with the coach
+src/content/tour.json

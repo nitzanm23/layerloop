@@ -1,0 +1,493 @@
+/**
+ * LayerLoop: the product page.
+ *
+ * One column of sections under a header that stays at the top. The hero puts the self-solving
+ * cube beside the title, the method's eight stages follow as a numbered row, and the download
+ * section ends the page.
+ */
+
+/* ========== PAGE ========== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+main {
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ========== HEADER ========== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  /* Full width for the background, with the content kept to the page's 1240 pixels */
+  padding: 14px max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter)));
+  background: linear-gradient(
+    rgb(247 248 250 / 0.92),
+    rgb(247 248 250 / 0.6) 70%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.brand img {
+  width: auto;
+  height: 38px;
+}
+
+.site-nav {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+}
+
+.site-nav a {
+  color: var(--text-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.button.small {
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+/* ========== HERO ========== */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 72px) var(--gutter) clamp(40px, 6vw, 80px);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 34em;
+  margin-top: 22px;
+  color: var(--text-soft);
+  font-size: 1.15rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-note {
+  margin-top: 14px;
+  color: var(--text-faint);
+  font-size: 0.9rem;
+}
+
+/* The cube is added by the script, so its space is kept from the start and nothing shifts */
+.hero-cube {
+  display: grid;
+  min-height: 500px;
+}
+
+.hero-cube .tour {
+  align-self: center;
+}
+
+.hero-fallback {
+  padding: 40px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+/* ========== SECTIONS ========== */
+
+.section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 72px) var(--gutter);
+  scroll-margin-top: 72px;
+}
+
+.section h2 {
+  max-width: 22ch;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+.section-lead {
+  max-width: 62ch;
+  margin-top: 16px;
+  color: var(--text-soft);
+  font-size: 1.08rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+/* The three steps are a sequence, so they keep their numbers */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+  counter-reset: step;
+}
+
+.step {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: rgb(255 106 31 / 0.16);
+  color: var(--signal);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.step h3 {
+  font-size: 1.3rem;
+}
+
+.step p {
+  margin-top: 10px;
+  color: var(--text-soft);
+}
+
+/* ========== COACH ========== */
+
+.coach-demo {
+  display: grid;
+  gap: 12px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+}
+
+.coach-demo p {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.coach-demo .verdict {
+  margin-right: 6px;
+}
+
+.coach-demo figcaption {
+  display: grid;
+  gap: 10px;
+  color: var(--text-faint);
+  font-size: 0.92rem;
+}
+
+.coach-demo .trace {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+/* ========== VIEWS ========== */
+
+.views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.views img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 700;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
+}
+
+.views figcaption {
+  margin-top: 10px;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+/* ========== THE METHOD ========== */
+
+/* The eight stages in order, a numbered row because the order is the method */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+  counter-reset: stage;
+}
+
+.stages li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  counter-increment: stage;
+}
+
+.stages li::before {
+  content: counter(stage);
+  color: var(--signal-deep);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.stages strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* ========== ACADEMY ========== */
+
+.lesson-list {
+  display: grid;
+  gap: 10px;
+  counter-reset: lesson;
+}
+
+.lesson-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text-soft);
+  counter-increment: lesson;
+}
+
+.lesson-list li::before {
+  content: counter(lesson);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(43 91 196 / 0.2);
+  color: #1f4aa8;
+  font-family: var(--font-display);
+  font-weight: 650;
+}
+
+.lesson-list strong {
+  color: var(--text);
+}
+
+/* ========== WAYS TO PLAY ========== */
+
+.modes-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.modes-list div {
+  padding: 22px;
+  border-top: 3px solid var(--tone, var(--signal));
+  border-radius: 4px 4px var(--radius) var(--radius);
+  background: var(--card);
+}
+
+.modes-list div:nth-child(1) {
+  --tone: var(--good);
+}
+
+.modes-list div:nth-child(2) {
+  --tone: var(--own);
+}
+
+.modes-list div:nth-child(3) {
+  --tone: #e0a400;
+}
+
+.modes-list div:nth-child(4) {
+  --tone: var(--rose);
+}
+
+.modes-list dt {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.modes-list dd {
+  margin-top: 8px;
+  color: var(--text-soft);
+}
+
+/* ========== DOWNLOAD ========== */
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.platform {
+  padding: 26px;
+}
+
+.platform h3 {
+  font-size: 1.5rem;
+}
+
+.requires {
+  margin-top: 4px;
+  color: var(--text-faint);
+}
+
+.platform-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.first-launch {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+  list-style: decimal;
+  color: var(--text-soft);
+  font-size: 0.94rem;
+}
+
+/* The section for this visitor's computer comes first */
+[data-platform="windows"] .platform[data-platform="windows"] {
+  order: -1;
+}
+
+.download-more {
+  margin-top: 22px;
+  color: var(--text-soft);
+}
+
+/* ========== FOOTER ========== */
+
+.site-footer {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 1240px;
+  margin: 24px auto 0;
+  padding: 32px var(--gutter) 40px;
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.footer-logo {
+  width: auto;
+  height: 30px;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+/* ========== NARROW ========== */
+
+@media (max-width: 960px) {
+  .hero,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps,
+  .modes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    display: none;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .brand img {
+    height: 36px;
+  }
+
+  .steps,
+  .modes-list,
+  .views,
+  .platforms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-cube {
+    min-height: 460px;
+  }
+}
