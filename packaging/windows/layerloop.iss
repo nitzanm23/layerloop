@@ -6,7 +6,7 @@
 ; stay when the app is updated or removed.
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 
 [Setup]

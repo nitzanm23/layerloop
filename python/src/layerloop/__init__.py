@@ -13,4 +13,4 @@ TypeScript, and only draws, animates and plays sound.
     progress, engine      saved data, and the calls the page makes
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"

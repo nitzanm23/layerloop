@@ -1,6 +1,6 @@
 {
   "name": "layerloop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Learn to solve the 3x3 cube with a coach that shows each step and why, written in Python and running in the browser and as a desktop game, in 2D or 3D.",
   "license": "MIT",

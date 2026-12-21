@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "layerloop"
-version = "1.0.0"
+version = "1.0.1"
 description = "Learn to solve the 3x3 cube with a coach: the cube, method, scoring and lessons of LayerLoop."
 readme = "README.md"
 license = "MIT"
