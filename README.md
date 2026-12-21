@@ -102,6 +102,7 @@ The game is one Python package. The cube, the search, the method, the coach, the
 - **Three.js on demand:** The 3D view is a dynamic import, so the 2D game never downloads Three.js. The build check fails if Three.js ever lands in the first download. The 3D scene renders only when something moves.
 - **Saves that can't break the game:** Saved data is checked field by field by `progress.py` when it loads, and anything damaged falls back to the default. In the desktop app, Python writes each save to a temporary file and moves it into place, so a crash never leaves half a save.
 - **Installers built in CI:** On a version tag, GitHub Actions builds the app with PyInstaller on macOS (Apple silicon and Intel) and Windows, runs `--self-test` on each build (the bundled game, a puzzle and a guided solve played through the engine, a save and a load), then makes the `.dmg` images and an Inno Setup installer and publishes a release.
+- **A quiet console:** Pyodide makes a shared memory as it loads, for a sleep this project never uses, and browsers warn about that on any site that isn't cross-origin isolated, which GitHub Pages can't be. The build changes that one line so the memory is made on first use (`scripts/lazy-memory.mjs`, with a test).
 
 ---
 
@@ -133,7 +134,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-**121 Python tests** with pytest, and **48 TypeScript tests** with Vitest:
+**121 Python tests** with pytest, and **50 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the cube, the search, the method, the coach, the content, the engine, the desktop app
@@ -153,6 +154,7 @@ npm test               # the package inside Pyodide, the app against it in a sim
 | `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                    |
 | `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line            |
 | `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, the answers' shapes, and the page's replay against Python's cube   |
+| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                |
 | `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a puzzle to its review, detours, hints, undo, a guided step, lessons   |
 | `tests/ui.test.ts`                   | Every keyboard shortcut, the cube's moves and orders, layers, which move a drag on a sticker makes, and the home screen's main button    |
 | `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places |
@@ -197,7 +199,7 @@ layerloop/
 │   ├── site/               # the product page's script and download platform
 │   └── styles/             # tokens, base, cube, site, and app/ (screens, play, dialogs, narrow)
 ├── packaging/              # PyInstaller spec, app icons, Inno Setup script, disk image script
-├── scripts/                # prepare-python.mjs (Pyodide into public/python/), verify-build.mjs
+├── scripts/                # prepare-python.mjs (Pyodide into public/python/), lazy-memory.mjs, verify-build.mjs
 ├── tests/                  # Vitest tests
 ├── docs/                   # demo GIF, screenshots, signatures
 ├── public/                 # logo, icons, screenshots for the product page, social preview, manifest, sitemap
@@ -308,7 +310,7 @@ Dependabot opens grouped monthly updates for npm, pip, and the workflows' action
 
 - **Artwork:** The logo, the mark and the app icon are my own design.
 - **Sounds:** Made in the browser with the Web Audio API. There are no audio files.
-- **Libraries:** Pyodide (MPL 2.0), Three.js (MIT), pywebview (BSD), PyInstaller (GPL 2.0 with an exception that allows any license for the apps it builds).
+- **Libraries:** Pyodide (MPL 2.0, with the one change in `scripts/lazy-memory.mjs` made at build time), Three.js (MIT), pywebview (BSD), PyInstaller (GPL 2.0 with an exception that allows any license for the apps it builds).
 - **Fonts:** Unbounded and Hanken Grotesk (both OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
 - **The puzzle:** The cube was invented by Ernő Rubik in 1974. Rubik's Cube is a trademark of Spin Master Ltd. LayerLoop is not affiliated with it. The layer method taught here is the common beginner's method, in its daisy form.
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
