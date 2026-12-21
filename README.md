@@ -133,7 +133,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-**121 Python tests** with pytest, and **45 TypeScript tests** with Vitest:
+**121 Python tests** with pytest, and **48 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the cube, the search, the method, the coach, the content, the engine, the desktop app
@@ -154,7 +154,7 @@ npm test               # the package inside Pyodide, the app against it in a sim
 | `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line            |
 | `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, the answers' shapes, and the page's replay against Python's cube   |
 | `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a puzzle to its review, detours, hints, undo, a guided step, lessons   |
-| `tests/ui.test.ts`                   | Every keyboard shortcut, the cube's moves and orders, layers, and which move a drag on a sticker makes                                   |
+| `tests/ui.test.ts`                   | Every keyboard shortcut, the cube's moves and orders, layers, which move a drag on a sticker makes, and the home screen's main button    |
 | `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places |
 
 CI also runs Ruff and mypy in strict mode on the Python package, on Python 3.12 and 3.14.

@@ -12,7 +12,9 @@ import {
   quarters,
   SOLVED,
 } from "../src/app/cube/geometry";
+import type { Lesson, Progress } from "../src/app/engine/types";
 import { commandFor, SHORTCUTS } from "../src/app/keys";
+import { mainAction } from "../src/app/screens/home";
 
 const play = (cube: string, moves: string) =>
   moves.split(" ").reduce(applyMove, cube);
@@ -99,5 +101,34 @@ describe("the cube on screen", () => {
     expect(moveFromDrag(topRight, -1, 0)).toBe("U");
     // The middle sticker belongs to no outer layer in either direction
     expect(moveFromDrag(18 + 4, 1, 0)).toBeNull();
+  });
+});
+
+describe("the home screen's main button", () => {
+  const lessons = ["loop", "pieces", "cross"].map((id) => ({ id }) as Lesson);
+  const done = (...ids: string[]) =>
+    ({ lessons: Object.fromEntries(ids.map((id) => [id, 3])) }) as Progress;
+
+  it("starts the Academy for a new player", () => {
+    expect(mainAction(lessons, done())).toEqual({
+      label: "Start learning",
+      href: "#/academy/loop",
+      icon: "book",
+    });
+  });
+
+  it("leads to the first lesson not done yet", () => {
+    expect(mainAction(lessons, done("loop", "cross"))).toMatchObject({
+      label: "Next lesson",
+      href: "#/academy/pieces",
+    });
+  });
+
+  it("turns into a free solve once every lesson is done", () => {
+    expect(mainAction(lessons, done("loop", "pieces", "cross"))).toEqual({
+      label: "Free solve",
+      href: "#/new/solve",
+      icon: "sliders",
+    });
   });
 });

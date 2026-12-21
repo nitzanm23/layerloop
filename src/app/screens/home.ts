@@ -4,14 +4,32 @@
  * A cube scrambles and solves itself beside the title, with the coach's reason for each step and
  * the eight stages along a rail, so the first thing a visitor sees is what the game teaches.
  * Below are the ways to play, each with the player's progress: the Academy, a guided solve, the
- * daily puzzle, the puzzles and a free solve. The website shows the credit lines at the bottom,
+ * daily puzzle, the puzzles and a free solve. The main button leads to the next lesson, and to a
+ * free solve once the Academy is done. The website shows the credit lines at the bottom,
  * and the desktop app shows them in About.
  */
 
 import { brandUrl, type Screen } from "../app";
 import { startTour } from "../cube/tour";
 import { h, icon, stars, type IconName } from "../dom";
+import type { Lesson, Progress } from "../engine/types";
 import { credit } from "../ui/credit";
+
+/** The hero's main button: the Academy until every lesson is done, then a free solve */
+export function mainAction(
+  lessons: Lesson[],
+  progress: Progress,
+): { label: string; href: string; icon: IconName } {
+  const next = lessons.find((lesson) => !progress.lessons[lesson.id]);
+  if (!next)
+    return { label: "Free solve", href: "#/new/solve", icon: "sliders" };
+  const started = lessons.some((lesson) => progress.lessons[lesson.id]);
+  return {
+    label: started ? "Next lesson" : "Start learning",
+    href: `#/academy/${next.id}`,
+    icon: "book",
+  };
+}
 
 /** One way to play, as a card */
 function card(
@@ -43,8 +61,7 @@ export const homeScreen: Screen = (app, root) => {
   const lessonsDone = lessons.filter(
     (lesson) => progress.lessons[lesson.id],
   ).length;
-  const nextLesson =
-    lessons.find((lesson) => !progress.lessons[lesson.id]) ?? lessons[0]!;
+  const main = mainAction(lessons, progress);
   const solves = progress.history.filter(
     (entry) => entry.id.startsWith("solve-") || entry.id.startsWith("guided-"),
   ).length;
@@ -111,9 +128,9 @@ export const homeScreen: Screen = (app, root) => {
             { class: "hero-actions" },
             h(
               "a",
-              { class: "button primary", href: `#/academy/${nextLesson.id}` },
-              icon("book"),
-              lessonsDone ? "Next lesson" : "Start learning",
+              { class: "button primary", href: main.href },
+              icon(main.icon),
+              main.label,
             ),
             h(
               "a",
