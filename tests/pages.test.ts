@@ -101,8 +101,18 @@ describe("the product page", () => {
     const footer = [...page.querySelectorAll(".site-footer p")].map((p) =>
       p.textContent?.replace(/\s+/g, " ").trim(),
     );
-    expect(footer[0]).toBe("Desktop game · Portfolio demonstration");
+    expect(footer[0]).toBe(
+      "Desktop and browser game · Portfolio demonstration",
+    );
     expect(footer[1]).toMatch(/^© \d{4} LayerLoop\. Built by NM Dev\.$/);
+  });
+
+  it("shows the one Python engine and the three places it runs", () => {
+    const places = [...page.querySelectorAll("#engine .place h3")].map(
+      (heading) => heading.textContent,
+    );
+    expect(places).toEqual(["Desktop game", "Browser", "Command line"]);
+    expect(page.querySelector('.site-nav a[href="#engine"]')).not.toBeNull();
   });
 
   it("links only to sections that exist", () => {

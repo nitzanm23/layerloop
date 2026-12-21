@@ -1,9 +1,9 @@
 /**
  * LayerLoop: the two credit lines every NM Dev page ends with.
  *
- * "Desktop game · Portfolio demonstration", then "© <year> LayerLoop. Built by </> NM Dev.",
- * the same words and mark as the product page's footer. The web game shows them on its home
- * screen, and both apps show them in About.
+ * "Desktop and browser game · Portfolio demonstration", then
+ * "© <year> LayerLoop. Built by </> NM Dev.", the same words and mark as the product page's footer.
+ * The web game shows them on its home screen, and both apps show them in About.
  */
 
 import { h } from "../dom";
@@ -41,7 +41,7 @@ export function credit(
           alt: "",
         })
       : null,
-    h("p", {}, "Desktop game · Portfolio demonstration"),
+    h("p", {}, "Desktop and browser game · Portfolio demonstration"),
     h(
       "p",
       {},

@@ -70,6 +70,7 @@
         <a href="#how">How it plays</a>
         <a href="#coach">The coach</a>
         <a href="#academy">Academy</a>
+        <a href="#engine">Python</a>
         <a href="#download">Download</a>
       </nav>
       <a class="button primary small" href="./app/">Play now</a>
@@ -314,6 +315,45 @@
         </dl>
       </section>
 
+      <!-- ========== ONE ENGINE ========== -->
+      <section class="section" id="engine" aria-labelledby="engine-title">
+        <h2 id="engine-title">One Python engine in three places</h2>
+        <p class="section-lead">
+          The cube's moves, the layer method's route, the search for the fewest
+          moves and the coach's notes are one Python package. The game around it
+          is TypeScript, in 2D or 3D. Every place LayerLoop runs asks the same
+          engine, so the coach says the same thing everywhere.
+        </p>
+        <div class="places">
+          <article class="place">
+            <h3>Desktop game</h3>
+            <p>
+              A pywebview window around the game, with Python running on your
+              computer and your progress saved in a file.
+            </p>
+          </article>
+          <article class="place">
+            <h3>Browser</h3>
+            <p>
+              The same game, with Python compiled to WebAssembly by Pyodide in a
+              Web Worker, so the board never waits on it.
+            </p>
+          </article>
+          <article class="place">
+            <h3>Command line</h3>
+            <p>
+              The package on its own: the method's route step by step, the exact
+              fewest moves, the daily puzzle, or a fresh scramble.
+            </p>
+          </article>
+        </div>
+        <pre
+          class="terminal"
+        ><code><span class="prompt">$</span> <span class="command">pip install ./python</span>
+<span class="prompt">$</span> <span class="command">layerloop fewest "R U F' D2"</span>
+D2 F U' R'  (4 moves, the fewest)</code></pre>
+      </section>
+
       <!-- ========== DOWNLOAD ========== -->
       <section
         class="section download"
@@ -395,7 +435,7 @@
         alt=""
         class="footer-logo"
       />
-      <p>Desktop game · Portfolio demonstration</p>
+      <p>Desktop and browser game · Portfolio demonstration</p>
       <p>
         &copy; <span data-year>2026</span> LayerLoop. Built by
         <a

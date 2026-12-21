@@ -379,6 +379,70 @@ main {
   color: var(--text-soft);
 }
 
+/* ========== ONE ENGINE ========== */
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.place {
+  padding: 22px;
+  border-top: 3px solid var(--tone);
+  border-radius: 4px 4px var(--radius) var(--radius);
+  background: var(--card);
+}
+
+.place:nth-child(1) {
+  --tone: var(--good);
+}
+
+.place:nth-child(2) {
+  --tone: var(--own);
+}
+
+.place:nth-child(3) {
+  --tone: #e0a400;
+}
+
+.place h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+
+.place p {
+  margin-top: 8px;
+  color: var(--text-soft);
+}
+
+/* The engine's own output, as a terminal prints it */
+.terminal {
+  margin-top: 14px;
+  padding: 20px 22px;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #c9ced8;
+  font:
+    0.9rem/1.6 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+.terminal .prompt {
+  color: #ff8a4c;
+  user-select: none;
+}
+
+.terminal .command {
+  color: #ffffff;
+}
+
 /* ========== DOWNLOAD ========== */
 
 .platforms {
@@ -460,6 +524,9 @@ main {
   .steps,
   .modes-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .places {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
