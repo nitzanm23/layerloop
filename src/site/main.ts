@@ -62,6 +62,6 @@ function startDownload(): void {
 startCube();
 startDownload();
 const header = document.querySelector<HTMLElement>(".site-header");
-if (header) startMenu(header, "(max-width: 640px)");
+if (header) startMenu(header, "(max-width: 880px)");
 for (const year of document.querySelectorAll("[data-year]"))
   year.textContent = String(new Date().getFullYear());
