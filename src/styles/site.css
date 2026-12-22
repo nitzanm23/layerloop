@@ -1,9 +1,9 @@
 /**
  * LayerLoop: the product page.
  *
- * One column of sections under a header that stays at the top. The hero puts the self-solving
- * cube beside the title, the method's eight stages follow as a numbered row, and the download
- * section ends the page.
+ * A workshop sheet: the hero puts the self-solving cube beside the title, the steps read as one
+ * strip, and the method's eight stages sit in three bands, one per layer of the cube, each with
+ * a face whose rows fill as the layers are done. The lessons are tiles with a sticker each.
  */
 
 /* ========== PAGE ========== */
@@ -65,14 +65,23 @@ main {
   margin-left: auto;
 }
 
+/* A link shows its turn on hover with the logo's orange line under it */
 .site-nav a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
   color: var(--text-soft);
   font-weight: 600;
   text-decoration: none;
 }
 
 .site-nav a:hover {
+  border-bottom-color: var(--signal);
   color: var(--text);
+}
+
+/* The Menu button and its panel, on narrow screens only (src/site/menu.ts) */
+.menu-button {
+  display: none;
 }
 
 .button.small {
@@ -163,36 +172,35 @@ main {
   gap: clamp(24px, 5vw, 64px);
 }
 
-/* The three steps are a sequence, so they keep their numbers */
+/* The three steps are one strip read left to right, numbered because they happen in order */
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
   margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--card);
   counter-reset: step;
 }
 
 .step {
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--card);
+  padding: 30px 28px;
   counter-increment: step;
+}
+
+.step + .step {
+  border-left: 1px solid var(--line);
 }
 
 .step::before {
   content: counter(step);
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  background: rgb(255 106 31 / 0.16);
+  display: block;
+  margin-bottom: 14px;
   color: var(--signal);
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 2.6rem;
   font-weight: 650;
+  line-height: 1;
 }
 
 .step h3 {
@@ -263,19 +271,62 @@ main {
 
 /* ========== THE METHOD ========== */
 
-/* The eight stages in order, a numbered row because the order is the method */
+/* Three bands, one per layer of the cube, each holding the stages that finish it */
+.layers {
+  margin-top: 32px;
+  counter-reset: stage;
+  border-top: 3px solid var(--ink);
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.layer h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.1rem;
+}
+
+/* A cube face whose rows fill from the bottom, one row for each layer done */
+.face {
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: repeat(3, 12px);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--ink);
+}
+
+.face i {
+  height: 12px;
+  border-radius: 2px;
+  background: #4a505c;
+}
+
+.face[data-lit="1"] i:nth-child(n + 7),
+.face[data-lit="2"] i:nth-child(n + 4),
+.face[data-lit="3"] i {
+  background: var(--signal);
+}
+
 .stages {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 28px;
-  counter-reset: stage;
 }
 
 .stages li {
   display: grid;
   gap: 4px;
-  padding: 16px 18px 18px;
+  padding: 14px 16px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--card);
@@ -284,11 +335,16 @@ main {
   counter-increment: stage;
 }
 
+.stages li::marker {
+  content: none;
+}
+
+/* The stage's number, counted across the three lists */
 .stages li::before {
-  content: counter(stage);
+  content: "Stage " counter(stage);
   color: var(--signal-deep);
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 650;
 }
 
@@ -300,19 +356,23 @@ main {
 
 /* ========== ACADEMY ========== */
 
+.academy-text .section-lead + .section-lead {
+  margin-top: 10px;
+}
+
+/* The lessons as tiles, each with a sticker in one of the cube's six colors */
 .lesson-list {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
   counter-reset: lesson;
 }
 
 .lesson-list li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 14px;
-  padding: 14px 18px;
+  padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--card);
   color: var(--text-soft);
   counter-increment: lesson;
@@ -320,19 +380,46 @@ main {
 
 .lesson-list li::before {
   content: counter(lesson);
-  grid-row: span 2;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgb(43 91 196 / 0.2);
-  color: #1f4aa8;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--sticker);
+  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 650;
 }
 
+.lesson-list li:nth-child(6n + 1) {
+  --sticker: #ffffff;
+}
+
+.lesson-list li:nth-child(6n + 2) {
+  --sticker: #ffd500;
+}
+
+.lesson-list li:nth-child(6n + 3) {
+  --sticker: #ff8a3d;
+}
+
+.lesson-list li:nth-child(6n + 4) {
+  --sticker: #4fc26b;
+}
+
+.lesson-list li:nth-child(6n + 5) {
+  --sticker: #5fa8ff;
+}
+
+.lesson-list li:nth-child(6n) {
+  --sticker: #ff6b6b;
+}
+
 .lesson-list strong {
+  display: block;
+  margin-bottom: 4px;
   color: var(--text);
 }
 
@@ -521,18 +608,40 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .steps,
-  .modes-list {
+  .modes-list,
+  .lesson-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .places {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step + .step {
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 }
 
 @media (max-width: 640px) {
-  .site-nav {
-    display: none;
+  .site-header {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .brand {
@@ -543,15 +652,72 @@ main {
     height: 36px;
   }
 
-  .steps,
-  .modes-list,
-  .views,
-  .platforms {
-    grid-template-columns: minmax(0, 1fr);
+  /* Without the script, the links wrap onto a row of their own under the header */
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-left: 0;
   }
 
+  /* With scripting on, the links fold behind the Menu button from the first paint, so
+     nothing moves when the script arrives */
+  @media (scripting: enabled) {
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--card-solid);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .menu-button svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    /* The open menu lies over the page, under the header, instead of pushing the page down */
+    .menu-open .site-nav {
+      position: absolute;
+      top: calc(100% - 4px);
+      right: var(--gutter);
+      left: var(--gutter);
+      display: grid;
+      gap: 2px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card-solid);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-open .site-nav a {
+      padding: 12px 14px;
+      border-bottom: 0;
+      border-radius: 8px;
+    }
+  }
+
+  .modes-list,
+  .views,
+  .platforms,
+  .lesson-list,
   .stages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-cube {

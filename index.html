@@ -2,10 +2,11 @@
 <html lang="en">
   <!--
     LayerLoop: the product page, with the downloads and the way into the web game.
-    Sections: Header, Hero (a cube that solves itself, stage by stage), How it plays, The method,
-      The coach, 2D or 3D, The Academy, Ways to play, Download, Footer.
-    src/site/main.ts runs the hero's cube and points the main button at the download for this
-      computer. The cube plays a solve the Python coach recorded (src/content/tour.json), so this
+    Sections: Header, Hero (a cube that solves itself, stage by stage), How it plays, The method
+      (its eight stages grouped by the layer they finish), The coach, 2D or 3D, The Academy, Ways
+      to play, One Python engine, Download, Footer.
+    src/site/main.ts runs the hero's cube and the Menu button on narrow screens (menu.ts), and
+      points the main button at the download for this computer. The cube plays a solve the Python coach recorded (src/content/tour.json), so this
       page never loads Python.
   -->
 
@@ -66,7 +67,19 @@
           <img src="./brand/logo.svg" width="225" height="40" alt="" />
         </picture>
       </a>
-      <nav class="site-nav" aria-label="Page">
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Page">
         <a href="#how">How it plays</a>
         <a href="#coach">The coach</a>
         <a href="#academy">Academy</a>
@@ -146,16 +159,51 @@
           cube. Each stage has one goal and at most one algorithm, and the rail
           above the coach shows where you are.
         </p>
-        <ol class="stages">
-          <li><strong>Daisy</strong> White edges up around yellow</li>
-          <li><strong>White cross</strong> Each edge down to its center</li>
-          <li><strong>White corners</strong> R U R' U' until it drops in</li>
-          <li><strong>Middle layer</strong> One edge to the left or right</li>
-          <li><strong>Yellow cross</strong> F R U R' U' F'</li>
-          <li><strong>Yellow edges</strong> R U R' U R U2 R' U</li>
-          <li><strong>Corner places</strong> U R U' L' U R' U' L</li>
-          <li><strong>Corner turns</strong> R' D' R D, and trust it</li>
-        </ol>
+        <!-- The stages in the layers they finish. The cube icon fills a row per layer -->
+        <div class="layers">
+          <div class="layer">
+            <h3>
+              <span class="face" data-lit="1" aria-hidden="true"
+                ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                ><i></i></span
+              >Layer 1, white
+            </h3>
+            <ol class="stages" start="1">
+              <li><strong>Daisy</strong> White edges up around yellow</li>
+              <li><strong>White cross</strong> Each edge down to its center</li>
+              <li>
+                <strong>White corners</strong> R U R' U' until it drops in
+              </li>
+            </ol>
+          </div>
+          <div class="layer">
+            <h3>
+              <span class="face" data-lit="2" aria-hidden="true"
+                ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                ><i></i></span
+              >Layer 2, the middle
+            </h3>
+            <ol class="stages" start="4">
+              <li>
+                <strong>Middle layer</strong> One edge to the left or right
+              </li>
+            </ol>
+          </div>
+          <div class="layer">
+            <h3>
+              <span class="face" data-lit="3" aria-hidden="true"
+                ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+                ><i></i></span
+              >Layer 3, yellow
+            </h3>
+            <ol class="stages" start="5">
+              <li><strong>Yellow cross</strong> F R U R' U' F'</li>
+              <li><strong>Yellow edges</strong> R U R' U R U2 R' U</li>
+              <li><strong>Corner places</strong> U R U' L' U R' U' L</li>
+              <li><strong>Corner turns</strong> R' D' R D, and trust it</li>
+            </ol>
+          </div>
+        </div>
       </section>
 
       <!-- ========== THE COACH ========== -->
@@ -235,11 +283,11 @@
 
       <!-- ========== ACADEMY ========== -->
       <section
-        class="section split"
+        class="section academy"
         id="academy"
         aria-labelledby="academy-title"
       >
-        <div>
+        <div class="academy-text">
           <h2 id="academy-title">The Academy</h2>
           <p class="section-lead">
             Eight short lessons take you from your first turn to a solved cube.

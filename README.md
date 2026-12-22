@@ -127,37 +127,38 @@ flowchart LR
 | `src/app/screens/`              | Home, puzzles, the Academy, the play screen and the lesson player                        | Browser, desktop game |
 | `src/app/cube/`                 | The geometry both views share, the 2D net, the 3D cube, the isometric cube and its tour  | Browser, desktop game |
 | `src/app/ui/`                   | Dialogs, the review, the shortcuts, the credit lines, the confetti                       | Browser, desktop game |
-| `src/site/`                     | The product page's self-solving cube and its download button                             | Browser               |
+| `src/site/`                     | The product page's self-solving cube, its Menu button and its download button            | Browser               |
 | `packaging/`                    | The PyInstaller spec, app icons, the Windows installer, the macOS disk image             | GitHub Actions        |
 
 ---
 
 ## 🧪 Testing
 
-**121 Python tests** with pytest, and **51 TypeScript tests** with Vitest:
+**121 Python tests** with pytest, and **54 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the cube, the search, the method, the coach, the content, the engine, the desktop app
 npm test               # the package inside Pyodide, the app against it in a simulated browser, the pages
 ```
 
-| File                                 | What it checks                                                                                                                           |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_cube.py`          | Turns, known orders of sequences, inverses, seeded scrambles, notation, pieces found anywhere, stickers back into a cube, refused cubes  |
-| `python/tests/test_search.py`        | The table's known counts, the meeting in the middle against plain search, short real solutions, the checkerboard, the superflip refused  |
-| `python/tests/test_method.py`        | Every scramble solved with each stage in order, algorithms from any side, the corner cycle and the edge swap, skipped stages             |
-| `python/tests/test_coach.py`         | Best moves and detours, taking back, out of reach, the route coach, forward-only progress, undo and redo, Show me, the review's rules    |
-| `python/tests/test_content.py`       | Each puzzle's fewest moves, the daily puzzle, game ids, the lessons' tasks, questions and stars, saved data with damaged entries         |
-| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a puzzle to its review, a guided step, undo, redo, hints, closed sessions       |
-| `python/tests/test_saved_content.py` | The product page's recorded solve matches the method and solves the cube                                                                 |
-| `python/tests/test_cli.py`           | The `layerloop` command: solve, fewest, the daily puzzle, refused input                                                                  |
-| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                    |
-| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line            |
-| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, the answers' shapes, and the page's replay against Python's cube   |
-| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                |
-| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a puzzle to its review, detours, hints, undo, a guided step, lessons   |
-| `tests/ui.test.ts`                   | Every keyboard shortcut, the cube's moves and orders, layers, which move a drag on a sticker makes, and the home screen's main button    |
-| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places |
+| File                                 | What it checks                                                                                                                                |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_cube.py`          | Turns, known orders of sequences, inverses, seeded scrambles, notation, pieces found anywhere, stickers back into a cube, refused cubes       |
+| `python/tests/test_search.py`        | The table's known counts, the meeting in the middle against plain search, short real solutions, the checkerboard, the superflip refused       |
+| `python/tests/test_method.py`        | Every scramble solved with each stage in order, algorithms from any side, the corner cycle and the edge swap, skipped stages                  |
+| `python/tests/test_coach.py`         | Best moves and detours, taking back, out of reach, the route coach, forward-only progress, undo and redo, Show me, the review's rules         |
+| `python/tests/test_content.py`       | Each puzzle's fewest moves, the daily puzzle, game ids, the lessons' tasks, questions and stars, saved data with damaged entries              |
+| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a puzzle to its review, a guided step, undo, redo, hints, closed sessions            |
+| `python/tests/test_saved_content.py` | The product page's recorded solve matches the method and solves the cube                                                                      |
+| `python/tests/test_cli.py`           | The `layerloop` command: solve, fewest, the daily puzzle, refused input                                                                       |
+| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                         |
+| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line                 |
+| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, the answers' shapes, and the page's replay against Python's cube        |
+| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                     |
+| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a puzzle to its review, detours, hints, undo, a guided step, lessons        |
+| `tests/ui.test.ts`                   | Every keyboard shortcut, the cube's moves and orders, layers, which move a drag on a sticker makes, and the home screen's main button         |
+| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places      |
+| `tests/menu.test.ts`                 | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside |
 
 CI also runs Ruff and mypy in strict mode on the Python package, on Python 3.12 and 3.14.
 
@@ -196,7 +197,7 @@ layerloop/
 │   │   ├── cube/           # geometry, the 2D net, the 3D cube, the isometric cube, the tour
 │   │   └── ui/             # dialog, review, help, credit, confetti
 │   ├── content/            # tour.json, the solve the Python coach recorded
-│   ├── site/               # the product page's script and download platform
+│   ├── site/               # the product page's script, Menu button and download platform
 │   └── styles/             # tokens, base, cube, site, and app/ (screens, play, dialogs, narrow)
 ├── packaging/              # PyInstaller spec, app icons, Inno Setup script, disk image script
 ├── scripts/                # prepare-python.mjs (Pyodide into public/python/), lazy-memory.mjs, verify-build.mjs
