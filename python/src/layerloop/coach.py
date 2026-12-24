@@ -12,6 +12,8 @@ The coach works two ways, and says which:
             by twenty moves after a small change, so a price would mislead. It reports progress
             in pieces instead (white cross: 3 of 4), and the review compares the whole solve with
             the route the coach started with.
+
+Every message comes in the player's language, from the templates in words.py.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from dataclasses import dataclass
 
 from . import method, search
 from .cube import CORNERS, EDGES, State, inverse, notation, turn, where
+from .words import Language, counted, moves_text, say
 
 Verdict = str  # "best", "detour", "undo" or "far" (exact), "best", "off" or "undo" (route)
 
@@ -53,11 +56,6 @@ class Hint:
     stickers: tuple[int, ...]
 
 
-def plural(count: int, word: str) -> str:
-    """A count and a word, with an s when the count isn't 1."""
-    return f"{count} {word}{'' if count == 1 else 's'}"
-
-
 def stickers_of(state: State, pieces: Sequence[str]) -> tuple[int, ...]:
     """The positions where some pieces' stickers are now."""
     positions: list[int] = []
@@ -70,7 +68,9 @@ def stickers_of(state: State, pieces: Sequence[str]) -> tuple[int, ...]:
 # --- Exact coaching ---
 
 
-def judge_exact(state: State, move: str, previous: str | None = None) -> Report:
+def judge_exact(
+    state: State, move: str, previous: str | None = None, lang: Language = "en"
+) -> Report:
     """The verdict on a move in a puzzle, from the fewest moves before and after it."""
     before = search.distance(state)
     after_state = turn(state, move)
@@ -82,15 +82,14 @@ def judge_exact(state: State, move: str, previous: str | None = None) -> Report:
                 "far",
                 0,
                 search.REACH + 1,
-                f"Still more than {search.REACH} moves from solved. Take moves back to return "
-                "to where the coach can count.",
+                say(lang, "still_far", reach=search.REACH),
             )
         return Report(
             move,
             "far",
             0,
             after,
-            f"Back where the coach can count: {plural(after, 'move')} left.",
+            say(lang, "back_in_reach", left=counted(lang, after, "move")),
         )
     if after is None:
         return Report(
@@ -98,46 +97,51 @@ def judge_exact(state: State, move: str, previous: str | None = None) -> Report:
             "far",
             search.REACH + 1 - before,
             search.REACH + 1,
-            f"{move} takes the cube more than {search.REACH} moves from solved, beyond what the "
-            f"coach can count exactly. Undo is free.",
+            say(lang, "too_far", move=move, reach=search.REACH),
         )
     extra = after - before + 1
     if after == before - 1:
         if after == 0:
-            message = f"{move}. Solved in the fewest moves."
+            message = say(lang, "solved_fewest", move=move)
         else:
-            message = f"Best move. {plural(after, 'move')} left."
+            message = say(lang, "best", left=counted(lang, after, "move"))
         return Report(move, "best", 0, after, message)
-    better = notation(search.best_moves(state)[:2]).replace(" ", " or ")
+    better = notation(search.best_moves(state)[:2]).replace(" ", say(lang, "or"))
     if previous is not None and move == inverse(previous):
         return Report(
             move,
             "undo",
             extra,
             after,
-            f"{move} takes back {previous}. Undo does the same and costs nothing.",
+            say(lang, "takeback", move=move, previous=previous),
         )
     return Report(
         move,
         "detour",
         extra,
         after,
-        f"That adds {plural(extra, 'move')}: {plural(after, 'move')} left. {better} was better.",
+        say(
+            lang,
+            "detour",
+            added=counted(lang, extra, "move"),
+            left=counted(lang, after, "move"),
+            better=better,
+        ),
     )
 
 
-def hint_exact(state: State) -> Hint | None:
+def hint_exact(state: State, lang: Language = "en") -> Hint | None:
     """One of the best next moves in a puzzle, with how many moves are left after it."""
     moves = search.best_moves(state)
     if not moves:
         return None
     left = (search.distance(state) or 1) - 1
     others = len(moves) - 1
-    also = f" ({plural(others, 'other move')} would do as well)" if others else ""
+    also = say(lang, "also", others=counted(lang, others, "same")) if others else ""
     reason = (
-        f"{moves[0]} is one of the shortest ways{also}: {plural(left, 'move')} left after it."
+        say(lang, "shortest", move=moves[0], also=also, left=counted(lang, left, "move"))
         if left
-        else f"{moves[0]} solves it."
+        else say(lang, "solves", move=moves[0])
     )
     return Hint(moves[0], left, reason, (moves[0],), len(method.STAGES), ())
 
@@ -155,7 +159,10 @@ def advance(route: Sequence[method.Step]) -> list[method.Step]:
     first, *rest = route
     if len(first.moves) == 1:
         return list(rest)
-    return [method.Step(first.stage, first.moves[1:], first.text, first.pieces), *rest]
+    return [
+        method.Step(first.stage, first.moves[1:], first.text, first.pieces, first.kind),
+        *rest,
+    ]
 
 
 Mark = tuple[int, int]
@@ -169,7 +176,12 @@ def progress_mark(state: State) -> Mark:
     return stage, method.stage_progress(state, stage)[0]
 
 
-def progress_message(after: State, best: Mark) -> tuple[str | None, Mark]:
+def _inside(text: str, lang: Language) -> str:
+    """A name or goal as it reads inside a sentence: lowercase in English, as it is in Hebrew."""
+    return text[:1].lower() + text[1:] if lang == "en" else text
+
+
+def progress_message(after: State, best: Mark, lang: Language = "en") -> tuple[str | None, Mark]:
     """A line about progress when a move gets further than the best so far, and the new best.
 
     Algorithms take earlier stages apart for a moment (R U R' U' lifts a white corner out and
@@ -181,16 +193,26 @@ def progress_message(after: State, best: Mark) -> tuple[str | None, Mark]:
         return None, best
     stage, done = mark
     if stage >= len(method.STAGES):
-        return "Solved.", mark
+        return say(lang, "solved"), mark
     if stage > best[0]:
-        finished = method.STAGES[best[0]].name
-        skipped = [st.name.lower() for st in method.STAGES[best[0] + 1 : stage]]
-        also = f", and the {' and the '.join(skipped)} came out finished too" if skipped else ""
-        upcoming = method.STAGES[stage]
-        goal = upcoming.goal[0].lower() + upcoming.goal[1:]
-        return f"{finished} done{also}. Next, {upcoming.name.lower()}: {goal}", mark
+        finished = method.stage_name(best[0], lang)
+        skipped = [_inside(method.stage_name(i, lang), lang) for i in range(best[0] + 1, stage)]
+        also = (
+            say(lang, "also_finished", stages=say(lang, "and_the").join(skipped)) if skipped else ""
+        )
+        message = say(
+            lang,
+            "stage_done",
+            finished=finished,
+            also=also,
+            upcoming=_inside(method.stage_name(stage, lang), lang),
+            goal=_inside(method.stage_goal(stage, lang), lang),
+        )
+        return message, mark
     total = method.stage_progress(after, stage)[1]
-    return f"{method.STAGES[stage].name}: {done} of {total}.", mark
+    return say(
+        lang, "stage_count", stage=method.stage_name(stage, lang), done=done, total=total
+    ), mark
 
 
 def judge_route(
@@ -199,24 +221,24 @@ def judge_route(
     route: Sequence[method.Step],
     previous: str | None = None,
     goal: int | None = None,
+    lang: Language = "en",
 ) -> tuple[Report, list[method.Step]]:
     """The verdict on a move in a whole solve, and the route from the cube after it."""
     after_state = turn(state, move)
     if route and route[0].moves[0] == move:
         rest = advance(route)
         left = route_left(rest)
-        message = f"On the route. {plural(left, 'move')} left." if left else "Done."
+        message = (
+            say(lang, "on_route", left=counted(lang, left, "move")) if left else say(lang, "done")
+        )
         return Report(move, "best", 0, left, message), rest
-    rest = method.plan(after_state, goal)
+    rest = method.plan(after_state, goal, lang)
     left = route_left(rest)
     if previous is not None and move == inverse(previous):
-        message = f"{move} takes back {previous}. Undo does the same and keeps the count honest."
+        message = say(lang, "route_takeback", move=move, previous=previous)
         return Report(move, "undo", 0, left, message), rest
     expected = route[0].moves[0] if route else ""
-    message = (
-        f"Off the coach's route (it had {expected}), so it plans again from here. "
-        "Your own way counts too."
-    )
+    message = say(lang, "off_route", expected=moves_text(lang, expected))
     return Report(move, "off", 0, left, message), rest
 
 

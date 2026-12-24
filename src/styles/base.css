@@ -92,7 +92,10 @@ button:disabled {
   outline-offset: 3px;
 }
 
+/* Keys and notation read left to right inside Hebrew text too */
 kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
   font-family: inherit;
   font-size: 0.85em;
   padding: 2px 7px;
@@ -278,4 +281,28 @@ dialog {
 .reduce-motion *::after {
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
+}
+
+/* ========== RIGHT TO LEFT ==========
+   The Hebrew page and the Hebrew game run right to left. The cube, its notation and the move
+   chips stay left to right, since R U R' U' is written that way in every language. Arrows that
+   point back or forward turn round. Hebrew has no use for the tight Latin heading tracking */
+
+.cube-view,
+.net-view,
+.chips,
+.trace,
+.pad {
+  direction: ltr;
+}
+
+:dir(rtl) .icon-back,
+:dir(rtl) .icon-next,
+:dir(rtl) .icon-undo,
+:dir(rtl) .icon-redo {
+  scale: -1 1;
+}
+
+:root:lang(he) :is(h1, h2, h3, .lede) {
+  letter-spacing: 0;
 }

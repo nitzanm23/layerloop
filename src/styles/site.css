@@ -21,7 +21,7 @@ main {
 .skip-link {
   position: absolute;
   top: -60px;
-  left: 16px;
+  inset-inline-start: 16px;
   z-index: 10;
   padding: 10px 16px;
   border-radius: 999px;
@@ -62,7 +62,7 @@ main {
 .site-nav {
   display: flex;
   gap: 22px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* A link shows its turn on hover with the logo's orange line under it */
@@ -172,7 +172,7 @@ main {
   gap: clamp(24px, 5vw, 64px);
 }
 
-/* The three steps are one strip read left to right, numbered because they happen in order */
+/* The three steps are one strip read in reading order, numbered because they happen in order */
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -189,7 +189,7 @@ main {
 }
 
 .step + .step {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .step::before {
@@ -229,7 +229,7 @@ main {
 }
 
 .coach-demo .verdict {
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .coach-demo figcaption {
@@ -346,6 +346,10 @@ main {
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 650;
+}
+
+:lang(he) .stages li::before {
+  content: "שלב " counter(stage);
 }
 
 .stages strong {
@@ -562,7 +566,7 @@ main {
 .first-launch {
   display: grid;
   gap: 6px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   list-style: decimal;
   color: var(--text-soft);
   font-size: 0.94rem;
@@ -634,20 +638,21 @@ main {
 
   .step + .step {
     border-top: 1px solid var(--line);
-    border-left: 0;
+    border-inline-start: 0;
   }
 }
 
-/* The links fold into the Menu button where the five links and Play now stop fitting on one line
-   beside the logo. Keep in step with src/site/main.ts */
-@media (max-width: 880px) {
+/* The links fold into the Menu button where the five links, the language link and Play now stop
+   fitting on one line beside the logo. English needs more room than Hebrew, so its width sets
+   this one breakpoint for both pages. Keep in step with src/site/main.ts */
+@media (max-width: 941px) {
   .site-header {
     flex-wrap: wrap;
     gap: 10px;
   }
 
   .brand {
-    margin-right: auto;
+    margin-inline-end: auto;
   }
 
   /* Without the script, the links wrap onto a row of their own under the header */
@@ -656,7 +661,7 @@ main {
     flex-basis: 100%;
     flex-wrap: wrap;
     gap: 4px 18px;
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   /* With scripting on, the links fold behind the Menu button from the first paint, so
@@ -692,8 +697,7 @@ main {
     .menu-open .site-nav {
       position: absolute;
       top: calc(100% - 4px);
-      right: var(--gutter);
-      left: var(--gutter);
+      inset-inline: var(--gutter);
       display: grid;
       gap: 2px;
       padding: 8px;

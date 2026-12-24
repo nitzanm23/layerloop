@@ -1,7 +1,8 @@
 /**
  * LayerLoop: Vite config, for the website and for the desktop app.
  *
- * The website (vite build) has two pages: the product page at / and the game at /app/.
+ * The website (vite build) has the product page at / and in Hebrew at /he/ (made from the same
+ * index.html by scripts/hebrew-page.ts), and the game at /app/.
  * DEPLOY_BASE sets the base path, such as /layerloop/ on GitHub Pages. Three.js is split into its
  * own chunk by the dynamic import in the 3D view, so the 2D game never downloads it.
  *
@@ -15,6 +16,8 @@
 import { cpSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vitest/config";
+import { hebrewPage } from "./scripts/hebrew-page.ts";
+import { PAGE_HE } from "./src/i18n/page-he.ts";
 
 const DESKTOP_UI = resolve("python/src/layerloop/desktop/ui");
 const { version } = JSON.parse(readFileSync("package.json", "utf8")) as {
@@ -53,7 +56,7 @@ export default defineConfig(({ mode, command }) => {
       __DESKTOP__: JSON.stringify(desktop),
       __APP_VERSION__: JSON.stringify(version),
     },
-    plugins: desktop ? [websiteOnly(), desktopAssets()] : [],
+    plugins: desktop ? [websiteOnly(), desktopAssets()] : [hebrewPage(PAGE_HE)],
     // Pyodide loads its own files at run time, so Vite must leave it as it is
     optimizeDeps: { exclude: ["pyodide"] },
     worker: { format: "es" },

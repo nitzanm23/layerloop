@@ -3,24 +3,15 @@
  *
  * It scrambles, then plays the method's whole route, stage by stage, with the coach's reason
  * for each step as the caption and the eight stages along a rail below. The route was worked
- * out by the Python method and saved in src/content/tour.json, so this plays it without Python.
+ * out by the Python method and saved in src/content/tour.json, in English and Hebrew, so this
+ * plays it without Python, in the language of the page it is on.
  */
 
-import tour from "../../content/tour.json";
+import tours from "../../content/tour.json";
+import { pageLang } from "../../i18n/lang";
+import { SITE } from "../../i18n/site";
 import { SOLVED, applyMove } from "./geometry";
 import { IsoCube } from "./iso";
-
-/** The method's stages, in the order the rail shows them */
-export const STAGE_NAMES = [
-  "Daisy",
-  "White cross",
-  "White corners",
-  "Middle layer",
-  "Yellow cross",
-  "Yellow edges",
-  "Corner places",
-  "Corner turns",
-];
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -35,14 +26,15 @@ export function startTour(motion: boolean): {
   element: HTMLElement;
   stop: () => void;
 } {
+  const lang = pageLang(document);
+  const tour = tours[lang];
+  const words = SITE[lang].tour;
   const element = document.createElement("figure");
   element.className = "tour";
-  const cube = new IsoCube(
-    "A cube that scrambles and then solves itself, stage by stage",
-  );
+  const cube = new IsoCube(words.label);
   const rail = div("tour-rail");
   rail.setAttribute("aria-hidden", "true");
-  const dots = STAGE_NAMES.map((name) => {
+  const dots = tour.stages.map((name) => {
     const dot = div("tour-dot");
     dot.title = name;
     rail.append(dot);
@@ -75,9 +67,8 @@ export function startTour(motion: boolean): {
       state = SOLVED;
       cube.show(state);
       mark(-1);
-      stage.textContent = "Scramble";
-      text.textContent =
-        "Twenty random turns. Now the coach solves it the way you'll learn to.";
+      stage.textContent = words.scramble;
+      text.textContent = words.scrambleText;
       await wait(motion ? 1400 : 2400);
       for (const move of tour.scramble) {
         if (!running) return;
@@ -86,7 +77,7 @@ export function startTour(motion: boolean): {
       await wait(900);
       for (const step of tour.steps) {
         if (!running) return;
-        mark(STAGE_NAMES.indexOf(step.stage));
+        mark(step.index);
         stage.textContent = step.stage;
         text.textContent = step.text;
         await wait(motion ? 1500 : 3200);
@@ -95,9 +86,11 @@ export function startTour(motion: boolean): {
           await play(move, motion ? 300 : 60);
         }
       }
-      mark(STAGE_NAMES.length);
-      stage.textContent = "Solved";
-      text.textContent = `${tour.steps.reduce((sum, s) => sum + s.moves.length, 0)} moves, one stage at a time.`;
+      mark(tour.stages.length);
+      stage.textContent = words.solved;
+      text.textContent = words.solvedText(
+        tour.steps.reduce((sum, s) => sum + s.moves.length, 0),
+      );
       await wait(3200);
     }
   };

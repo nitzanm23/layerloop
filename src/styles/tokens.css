@@ -32,9 +32,14 @@
   --blur: blur(14px) saturate(1.2);
   --shadow: 0 18px 44px rgb(27 31 39 / 0.12);
 
-  --font-display: "Unbounded Variable", "Avenir Next", system-ui, sans-serif;
+  /* Fredoka and Assistant carry the Hebrew, which the two Latin faces don't have. A Hebrew
+     page loads only their Hebrew files, by unicode-range */
+  --font-display:
+    "Unbounded Variable", "Fredoka Variable", "Avenir Next", system-ui,
+    sans-serif;
   --font:
-    "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+    "Hanken Grotesk Variable", "Assistant Variable", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
 
   --radius: 12px;
   --radius-panel: 20px;

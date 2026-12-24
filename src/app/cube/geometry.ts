@@ -44,16 +44,6 @@ export const COLOR_NAMES: Record<string, string> = {
   L: "red",
 };
 
-/** The name of each face, for labels */
-export const FACE_NAMES: Record<string, string> = {
-  U: "up",
-  D: "down",
-  F: "front",
-  B: "back",
-  R: "right",
-  L: "left",
-};
-
 const dot = (a: Vec, b: Vec): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 const cross = (a: Vec, b: Vec): Vec => [

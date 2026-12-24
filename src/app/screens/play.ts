@@ -13,6 +13,7 @@
  * for a hint. Under the coach line, the trace grows by one mark per move, colored by verdict.
  */
 
+import { t } from "../../i18n";
 import type { App } from "../app";
 import { inverse, quarters } from "../cube/geometry";
 import { Net2D } from "../cube/net2d";
@@ -33,18 +34,6 @@ export interface PlayOptions {
   /** Where the review's Next button goes, or nothing for no Next button */
   next?: { label: string; path: string } | null;
 }
-
-const VERDICT_TEXT: Record<MoveReport["verdict"], string> = {
-  best: "Best move",
-  detour: "Detour",
-  undo: "Took back",
-  far: "Out of reach",
-  off: "Own way",
-};
-
-const ROUTE_VERDICT: Partial<Record<MoveReport["verdict"], string>> = {
-  best: "On the route",
-};
 
 /** Formats seconds as m:ss */
 const clock = (seconds: number): string =>
@@ -112,7 +101,7 @@ export class PlayScreen {
     this.game = game;
     this.state = opening(game);
     this.session = app.engine.call("start", game.id).then((started) => {
-      if (!started) throw new Error(`There is no game ${game.id}.`);
+      if (!started) throw new Error(t().play.noGame(game.id));
       this.state = started.state;
       return started.session;
     });
@@ -127,7 +116,7 @@ export class PlayScreen {
     this.stepCard = h("div", { class: "step-card", hidden: true });
     this.trace = h("ol", {
       class: "trace",
-      "aria-label": "Your moves, colored by the coach's verdict",
+      "aria-label": t().play.trace,
     });
     this.stats = {
       moves: h("strong", {}, "0"),
@@ -146,12 +135,13 @@ export class PlayScreen {
         icon(name),
         h("span", {}, label),
       );
+    const words = t().play;
     this.actions = {
-      undo: action("undo", "Undo", () => void this.undo(), "Backspace"),
-      redo: action("redo", "Redo", () => void this.redo()),
-      hint: action("hint", "Hint", () => void this.hint(), "H"),
-      show: action("play", "Show me", () => void this.showMe()),
-      restart: action("restart", "Start over", () => void this.restart(), "N"),
+      undo: action("undo", words.undo, () => void this.undo(), "Backspace"),
+      redo: action("redo", words.redo, () => void this.redo()),
+      hint: action("hint", words.hint, () => void this.hint(), "H"),
+      show: action("play", words.show, () => void this.showMe()),
+      restart: action("restart", words.restart, () => void this.restart(), "N"),
     };
     const route = game.coach === "route";
     if (route) this.rail = this.buildRail();
@@ -168,7 +158,7 @@ export class PlayScreen {
         this.stage,
         h(
           "aside",
-          { class: "coach", "aria-label": "Coach" },
+          { class: "coach", "aria-label": words.coach },
           this.rail,
           this.stageLine,
           this.coachLine,
@@ -236,13 +226,11 @@ export class PlayScreen {
 
   private opening(): string {
     const game = this.game;
-    if (this.options.lesson)
-      return "Your turn. Drag a sticker, press a face key or use the pad below.";
-    if (game.coach === "exact")
-      return `Solve it in ${game.reference} moves, the fewest possible. The coach knows the exact count after every turn.`;
-    if (game.guided)
-      return "The coach shows each step below: why it's next, and its moves. Play them and watch the pieces go home.";
-    return "Solve it your own way. The coach tracks the stages, and H shows the next step when you want it.";
+    const words = t().play;
+    if (this.options.lesson) return words.lessonStart;
+    if (game.coach === "exact") return words.exactStart(game.reference);
+    if (game.guided) return words.guidedStart;
+    return words.freeStart;
   }
 
   // --- Layout ---
@@ -263,10 +251,11 @@ export class PlayScreen {
         view.toUpperCase(),
       ),
     );
+    const words = t().play;
     const reference =
       game.coach === "exact"
-        ? `Fewest moves: ${game.reference}`
-        : `The coach's route: ${game.reference} moves`;
+        ? words.fewest(game.reference)
+        : words.coachRoute(game.reference);
     return h(
       "header",
       { class: "play-bar" },
@@ -275,10 +264,10 @@ export class PlayScreen {
         {
           class: "bar-button labelled",
           href: "#/",
-          "aria-label": "Back to the menu",
+          "aria-label": t().bar.back,
         },
         icon("back"),
-        h("span", {}, "Menu"),
+        h("span", {}, t().bar.menu),
       ),
       h(
         "div",
@@ -289,17 +278,21 @@ export class PlayScreen {
       h(
         "div",
         { class: "stats" },
-        stat("Moves", this.stats.moves, "moves"),
+        stat(words.moves, this.stats.moves, "moves"),
         stat(
-          game.coach === "exact" ? "Left" : "Route",
+          game.coach === "exact" ? words.left : words.route,
           this.stats.left,
           "left",
         ),
-        stat("Time", this.stats.time, "time"),
+        stat(words.time, this.stats.time, "time"),
       ),
       h(
         "div",
-        { class: "view-switch", role: "group", "aria-label": "View" },
+        {
+          class: "view-switch",
+          role: "group",
+          "aria-label": t().settings.view,
+        },
         ...this.viewButtons,
       ),
       h(
@@ -307,7 +300,7 @@ export class PlayScreen {
         {
           class: "bar-button",
           type: "button",
-          "aria-label": "Keyboard shortcuts",
+          "aria-label": words.shortcuts,
           onclick: () => void showHelp(this.app.root),
         },
         h("span", { class: "key-glyph", "aria-hidden": "true" }, "?"),
@@ -317,7 +310,7 @@ export class PlayScreen {
         {
           class: "bar-button",
           type: "button",
-          "aria-label": "Settings",
+          "aria-label": t().bar.settings,
           onclick: () => void this.app.openSettings(),
         },
         icon("settings"),
@@ -338,7 +331,7 @@ export class PlayScreen {
     );
     return h(
       "ol",
-      { class: "rail", "aria-label": "The method's stages" },
+      { class: "rail", "aria-label": t().play.stages },
       ...this.railSteps,
     );
   }
@@ -353,7 +346,7 @@ export class PlayScreen {
             type: "button",
             class: "pad-move",
             "data-move": move,
-            "aria-label": `Turn ${move}`,
+            "aria-label": t().play.turn(move),
             onclick: () => void this.turn(move),
           },
           move,
@@ -366,12 +359,12 @@ export class PlayScreen {
         {
           class: `pad-face pad-${face}`,
           role: "group",
-          "aria-label": `${face} face`,
+          "aria-label": t().play.face(face),
         },
         ...buttons,
       );
     });
-    return h("div", { class: "pad", "aria-label": "Turns" }, ...groups);
+    return h("div", { class: "pad", "aria-label": t().play.turns }, ...groups);
   }
 
   private async applySettings(): Promise<void> {
@@ -489,7 +482,7 @@ export class PlayScreen {
     this.addTrace(report);
     if (this.app.settings.coach || this.options.lesson || this.game.guided)
       this.say(report.message, report.verdict);
-    else this.say(`${report.move}.`);
+    else this.say(t().play.played(report.move));
     this.refresh();
     if (state.solved) await this.finish();
   }
@@ -510,7 +503,7 @@ export class PlayScreen {
       if (report) {
         await this.animate(inverse(report.move), state);
         this.trace.lastElementChild?.remove();
-        this.say(`Undone: ${report.move} taken back. Undo is free.`);
+        this.say(t().play.undone(report.move));
       }
       this.state = state;
       this.refresh();
@@ -524,7 +517,7 @@ export class PlayScreen {
       if (!report) return;
       await this.animate(report.move, state);
       this.addTrace(report);
-      this.say(`Redone: ${report.move}.`);
+      this.say(t().play.redone(report.move));
       this.refresh();
       if (state.solved) await this.finish();
     });
@@ -539,9 +532,7 @@ export class PlayScreen {
         this.shown = { hint, total: hint.step.length };
         this.app.sound.hint();
         this.say(
-          this.game.coach === "exact"
-            ? hint.reason
-            : `Next: ${hint.move}. Here's the step it starts.`,
+          this.game.coach === "exact" ? hint.reason : t().play.next(hint.move),
           "hint",
         );
       }
@@ -564,7 +555,7 @@ export class PlayScreen {
       this.timer = 0;
       this.seconds = 0;
       this.stats.time.textContent = clock(0);
-      this.say("Starting over. The count is back to zero.");
+      this.say(t().play.startingOver);
       this.refresh();
     });
   }
@@ -615,8 +606,7 @@ export class PlayScreen {
       this.watching = false;
       void this.applySettings();
       if (this.state.solved) await this.finish();
-      else if (!this.closed && wasWatching)
-        this.say("Stopped. Carry on from here.");
+      else if (!this.closed && wasWatching) this.say(t().play.stopped);
       this.refresh();
     });
   }
@@ -630,9 +620,7 @@ export class PlayScreen {
     const result = await this.app.engine.call("review", await this.session);
     this.refresh();
     if (this.state.watched) {
-      this.say(
-        "Finished by the coach. Start over to try it yourself, and it will count.",
-      );
+      this.say(t().play.coachFinished);
       if (this.options.lesson) this.options.onSolved?.(result, true);
       return;
     }
@@ -685,18 +673,20 @@ export class PlayScreen {
   private say(text: string, tone?: MoveReport["verdict"] | "hint"): void {
     let badge: HTMLElement | null = null;
     if (tone) {
+      const words = t();
       const label =
         tone === "hint"
-          ? "Hint"
-          : ((this.game.coach === "route" ? ROUTE_VERDICT[tone] : undefined) ??
-            VERDICT_TEXT[tone]);
+          ? words.play.hint
+          : this.game.coach === "route" && tone === "best"
+            ? words.onRoute
+            : words.verdicts[tone];
       badge = h("span", { class: `verdict verdict-${tone}` }, label);
     }
     this.coachLine.replaceChildren(...(badge ? [badge, " "] : []), text);
   }
 
   private addTrace(report: MoveReport): void {
-    const label = `${report.move}, ${VERDICT_TEXT[report.verdict].toLowerCase()}`;
+    const label = t().play.mark(report.move, t().verdicts[report.verdict]);
     this.trace.append(
       h(
         "li",
@@ -743,7 +733,7 @@ export class PlayScreen {
       h("p", { class: "step-reason" }, hint.reason),
       h(
         "ol",
-        { class: "chips", "aria-label": "The step's moves" },
+        { class: "chips", "aria-label": t().play.stepMoves },
         ...all.map((move, index) =>
           h(
             "li",
@@ -775,7 +765,7 @@ export class PlayScreen {
       (!this.watching && locked) || (state.solved && !this.watching);
     this.actions.show.replaceChildren(
       icon(this.watching ? "stop" : "play"),
-      h("span", {}, this.watching ? "Stop" : "Show me"),
+      h("span", {}, this.watching ? t().play.stop : t().play.show),
     );
     for (const button of this.pad)
       button.disabled = this.watching || this.finished;
@@ -789,8 +779,11 @@ export class PlayScreen {
       const stage = this.app.stages[index];
       this.stageLine.replaceChildren(
         ...(stage
-          ? [h("strong", {}, stage.name), ` ${done} of ${total}. ${stage.goal}`]
-          : [h("strong", {}, "Solved")]),
+          ? [
+              h("strong", {}, stage.name),
+              t().play.stage(done, total, stage.goal),
+            ]
+          : [h("strong", {}, t().play.solved)]),
       );
     } else this.stageLine.hidden = true;
     // A hint the player asked for stays until it has been played or the cube changes course

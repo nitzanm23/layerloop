@@ -89,6 +89,8 @@ export interface Review {
   reference: number;
   /** "fewest moves" or "the coach's route" */
   reference_name: string;
+  /** Which coach the reference comes from, whatever the language */
+  coach: "exact" | "route";
   parts: ScorePart[];
   headline: string;
   notes: string[];
@@ -197,6 +199,8 @@ export interface Settings {
   letters: boolean;
   /** How fast a turn animates */
   speed: "slow" | "normal" | "fast";
+  /** "auto" follows the browser or the system until the player picks a language */
+  language: "auto" | "en" | "he";
 }
 
 /** Version numbers by name, for About */
@@ -231,6 +235,7 @@ export interface Calls {
   close: [[session: number], null];
   read_progress: [[saved: unknown], Progress];
   read_settings: [[saved: unknown], Settings];
+  set_language: [[lang: string], "en" | "he"];
   record_game: [[saved: Progress, entry: HistoryEntry], Progress];
   record_lesson: [[saved: Progress, lesson: string, stars: number], Progress];
   lesson_stars: [[firstAnswerRight: boolean, taskInFewest: boolean], number];

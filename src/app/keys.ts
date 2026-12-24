@@ -6,6 +6,8 @@
  * from the screen means the tests can check every shortcut without a page.
  */
 
+import { t } from "../i18n";
+
 /** What a key asks for */
 export type Command =
   | { kind: "turn"; move: string }
@@ -59,17 +61,5 @@ export function commandFor(event: KeyInput): Command | null {
   }
 }
 
-/** The shortcuts for the help dialog, in the order they are listed */
-export const SHORTCUTS: readonly [string, string][] = [
-  ["U R F D L B", "Turn that face clockwise"],
-  ["Shift + a face", "Turn it counterclockwise"],
-  ["Drag a sticker", "Turn its layer the way you drag"],
-  ["Drag the background", "Look around the cube (3D)"],
-  ["Backspace, Ctrl+Z", "Undo (free)"],
-  ["Shift+Ctrl+Z", "Redo"],
-  ["H", "Hint with a reason"],
-  ["Enter", "Play the coach's next move"],
-  ["N", "Start over"],
-  ["V", "Switch between 2D and 3D"],
-  ["?", "These shortcuts"],
-];
+/** The shortcuts for the help dialog, in the order they are listed, in the game's language */
+export const shortcuts = (): readonly [string, string][] => t().help.keys;

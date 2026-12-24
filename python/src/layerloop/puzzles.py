@@ -9,6 +9,9 @@
 A puzzle's coach is exact (search.py), a full solve's coach follows the method's route
 (method.py), which is why the two kinds keep their reference differently: the fewest moves for a
 puzzle, the length of the coach's route for a solve.
+
+A game keeps its English title and note, which saved history uses. game_words() names it in
+the player's language, worked out from its id.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ from functools import cache
 
 from . import method, search
 from .cube import SOLVED, State, parse, scramble, turn_all
+from .words import MONTHS, PUZZLE_NAMES, Language, say
 
 SCRAMBLE_LENGTH = 25
 
@@ -141,6 +145,23 @@ def solve_game(seed: int, guided: bool) -> Game:
 def new_seed() -> int:
     """A fresh seed for a new scramble."""
     return random.randrange(1, 10**9)
+
+
+def game_words(game: Game, lang: Language = "en") -> tuple[str, str]:
+    """A game's title and note in a language, from its id: the same as its own in English."""
+    kind, _, rest = game.id.partition("-")
+    if kind == "puzzle":
+        number = int(rest)
+        name = PUZZLE_NAMES[lang][number - 1]
+        return say(lang, "puzzle", number=number, name=name), say(lang, "puzzle_note")
+    if kind == "daily":
+        date = datetime.date.fromisoformat(rest)
+        title = say(lang, "daily", month=MONTHS[lang][date.month - 1], day=date.day)
+        return title, say(lang, "daily_note", length=len(game.setup))
+    if kind in ("guided", "solve"):
+        key = "guided" if kind == "guided" else "free"
+        return say(lang, key), say(lang, f"{key}_note")
+    return game.title, game.note
 
 
 def game_for(game_id: str) -> Game | None:

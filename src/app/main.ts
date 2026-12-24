@@ -7,6 +7,8 @@
 
 import "@fontsource-variable/unbounded/wght.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
+import "@fontsource-variable/fredoka/wght.css";
+import "@fontsource-variable/assistant/wght.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/cube.css";

@@ -9,6 +9,7 @@
  * and the desktop app shows them in About.
  */
 
+import { t } from "../../i18n";
 import { brandUrl, type Screen } from "../app";
 import { startTour } from "../cube/tour";
 import { h, icon, stars, type IconName } from "../dom";
@@ -20,12 +21,12 @@ export function mainAction(
   lessons: Lesson[],
   progress: Progress,
 ): { label: string; href: string; icon: IconName } {
+  const words = t().home;
   const next = lessons.find((lesson) => !progress.lessons[lesson.id]);
-  if (!next)
-    return { label: "Free solve", href: "#/new/solve", icon: "sliders" };
+  if (!next) return { label: words.free, href: "#/new/solve", icon: "sliders" };
   const started = lessons.some((lesson) => progress.lessons[lesson.id]);
   return {
-    label: started ? "Next lesson" : "Start learning",
+    label: started ? words.nextLesson : words.start,
     href: `#/academy/${next.id}`,
     icon: "book",
   };
@@ -66,6 +67,8 @@ export const homeScreen: Screen = (app, root) => {
     (entry) => entry.id.startsWith("solve-") || entry.id.startsWith("guided-"),
   ).length;
   const show = startTour(app.motion);
+  const words = t().home;
+  const bar = t().bar;
 
   root.append(
     h(
@@ -87,7 +90,7 @@ export const homeScreen: Screen = (app, root) => {
               "a",
               { class: "bar-button labelled home-link", href: app.homePage },
               icon("home"),
-              h("span", {}, "Home"),
+              h("span", {}, bar.home),
             )
           : null,
         h(
@@ -95,7 +98,7 @@ export const homeScreen: Screen = (app, root) => {
           {
             class: "bar-button",
             type: "button",
-            "aria-label": "Settings",
+            "aria-label": bar.settings,
             onclick: () => void app.openSettings(),
           },
           icon("settings"),
@@ -105,7 +108,7 @@ export const homeScreen: Screen = (app, root) => {
           {
             class: "bar-button",
             type: "button",
-            "aria-label": "About LayerLoop",
+            "aria-label": bar.about,
             onclick: () => void app.openAbout(),
           },
           icon("info"),
@@ -117,12 +120,8 @@ export const homeScreen: Screen = (app, root) => {
         h(
           "div",
           { class: "hero-text" },
-          h("h1", { tabindex: -1 }, "Solve the cube, one layer at a time."),
-          h(
-            "p",
-            { class: "lede" },
-            "A coach that knows the way. It shows the next step of the beginner's method, says why, and tells you how each turn went. Eight short lessons take you from your first turn to a solved cube.",
-          ),
+          h("h1", { tabindex: -1 }, words.title),
+          h("p", { class: "lede" }, words.lede),
           h(
             "div",
             { class: "hero-actions" },
@@ -136,7 +135,7 @@ export const homeScreen: Screen = (app, root) => {
               "a",
               { class: "button", href: "#/new/guided" },
               icon("cube"),
-              "Guided solve",
+              words.guided,
             ),
           ),
         ),
@@ -144,41 +143,41 @@ export const homeScreen: Screen = (app, root) => {
       ),
       h(
         "nav",
-        { class: "modes", "aria-label": "Ways to play" },
+        { class: "modes", "aria-label": words.modes },
         card(
           "book",
-          "Academy",
-          "Eight lessons: the notation, the pieces, then each stage of the method.",
-          `${lessonsDone} of ${lessons.length} lessons`,
+          words.academy,
+          words.academyText,
+          words.lessonsDone(lessonsDone, lessons.length),
           "#/academy",
         ),
         card(
           "cube",
-          "Guided solve",
-          "A full scramble, with the coach showing each step and the pieces it moves.",
-          "A new scramble each time",
+          words.guided,
+          words.guidedText,
+          words.guidedStatus,
           "#/new/guided",
         ),
         card(
           "calendar",
-          "Daily puzzle",
-          `${today.reference} moves from solved, the same for everyone today. Find the fewest.`,
-          daily ? stars(daily.stars) : "Not solved yet",
+          words.daily,
+          words.dailyText(today.reference),
+          daily ? stars(daily.stars) : words.notSolved,
           `#/play/${today.id}`,
           "daily",
         ),
         card(
           "puzzle",
-          "Puzzles",
-          "Twelve short scrambles, from 2 to 7 moves, with the exact fewest moves.",
-          `${solvedPuzzles} of ${catalog.puzzles.length} solved`,
+          words.puzzles,
+          words.puzzlesText,
+          words.solved(solvedPuzzles, catalog.puzzles.length),
           "#/puzzles",
         ),
         card(
           "sliders",
-          "Free solve",
-          "Your own solve. The coach stays quiet until you ask, and reviews it at the end.",
-          solves ? `${solves} solved` : "Not tried yet",
+          words.free,
+          words.freeText,
+          solves ? words.solves(solves) : words.notTried,
           "#/new/solve",
         ),
       ),

@@ -14,19 +14,55 @@
     <!-- Basic Meta -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script data-en-only>
+      // First visit: a browser set to Hebrew opens the Hebrew page. A language picked in the
+      // header or in the game wins over the browser (src/i18n/lang.ts). Left out of /he/
+      try {
+        var picked = localStorage.getItem("layerloop:lang:v1");
+        var first =
+          (navigator.languages && navigator.languages[0]) || navigator.language;
+        if (picked ? picked === "he" : /^(he|iw)\b/i.test(first || ""))
+          location.replace("he/" + location.search + location.hash);
+      } catch (error) {
+        // Storage can be blocked. The page then stays in English
+      }
+    </script>
     <meta
       name="description"
+      data-i18n-attr="content:meta.description"
       content="LayerLoop teaches the 3x3 cube with a coach that shows each step of the layer method and why. Play in 2D or 3D, learn in eight lessons, in the browser or on Mac and Windows."
     />
     <meta name="author" content="NM Dev · Nitzan Mizrachi" />
     <meta name="theme-color" content="#eceef1" />
     <meta name="color-scheme" content="light" />
 
-    <title>LayerLoop | Learn to Solve the Cube with a Coach</title>
+    <title data-i18n="meta.title">
+      LayerLoop | Learn to Solve the Cube with a Coach
+    </title>
 
     <link rel="icon" href="./favicon.ico" sizes="32x32" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://nitzanm23.github.io/layerloop/" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/layerloop/"
+      data-i18n-attr="href:meta.url"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://nitzanm23.github.io/layerloop/"
+    />
+    <link
+      rel="alternate"
+      hreflang="he"
+      href="https://nitzanm23.github.io/layerloop/he/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nitzanm23.github.io/layerloop/"
+    />
 
     <!-- Home screen install (Android, iOS) -->
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -36,14 +72,30 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LayerLoop" />
     <meta
+      property="og:locale"
+      content="en_US"
+      data-i18n-attr="content:meta.locale"
+    />
+    <meta
+      property="og:locale:alternate"
+      content="he_IL"
+      data-i18n-attr="content:meta.localeAlternate"
+    />
+    <meta
       property="og:title"
+      data-i18n-attr="content:meta.title"
       content="LayerLoop | Learn to Solve the Cube with a Coach"
     />
     <meta
       property="og:description"
+      data-i18n-attr="content:meta.ogDescription"
       content="Learn to solve the 3x3 cube with a coach that shows each step and why, in 2D or 3D. In the browser, and as a desktop game for Mac and Windows."
     />
-    <meta property="og:url" content="https://nitzanm23.github.io/layerloop/" />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/layerloop/"
+      data-i18n-attr="content:meta.url"
+    />
     <meta
       property="og:image"
       content="https://nitzanm23.github.io/layerloop/og-image.jpg"
@@ -52,18 +104,27 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
+      data-i18n-attr="content:meta.imageAlt"
       content="LayerLoop on a laptop and a phone: a 3D cube with the coach's next step beside it"
     />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to the content</a>
+    <a class="skip-link" href="#main" data-i18n="page.a1"
+      >Skip to the content</a
+    >
 
     <!-- ========== HEADER ========== -->
     <header class="site-header">
-      <a class="brand" href="./" aria-label="LayerLoop home">
+      <a
+        class="brand"
+        href="./"
+        aria-label="LayerLoop home"
+        data-i18n-attr="aria-label:header.label6"
+      >
         <picture>
-          <source media="(max-width: 470px)" srcset="./brand/mark.svg" />
+          <!-- The mark replaces the logo where the full logo stops fitting, which Hebrew reaches first -->
+          <source media="(max-width: 471px)" srcset="./brand/mark.svg" />
           <img src="./brand/logo.svg" width="225" height="40" alt="" />
         </picture>
       </a>
@@ -77,42 +138,75 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
-        Menu
+        <span data-i18n="menu">Menu</span>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="Page">
-        <a href="#how">How it plays</a>
-        <a href="#coach">The coach</a>
-        <a href="#academy">Academy</a>
+      <nav
+        class="site-nav"
+        id="site-nav"
+        aria-label="Page"
+        data-i18n-attr="aria-label:header.label7"
+      >
+        <a href="#how" data-i18n="header.a1">How it plays</a>
+        <a href="#coach" data-i18n="header.a2">The coach</a>
+        <a href="#academy" data-i18n="header.a3">Academy</a>
         <a href="#engine">Python</a>
-        <a href="#download">Download</a>
+        <a href="#download" data-i18n="header.a4">Download</a>
+        <a
+          class="lang-switch"
+          href="./he/"
+          hreflang="he"
+          lang="he"
+          data-lang="he"
+          data-i18n-attr="href:switch.href, hreflang:switch.lang, lang:switch.lang, data-lang:switch.lang"
+          data-i18n="switch.text"
+          >עברית</a
+        >
       </nav>
-      <a class="button primary small" href="./app/">Play now</a>
+      <a
+        class="button primary small"
+        href="./app/"
+        data-i18n-attr="href:app.href"
+        data-i18n="header.a5"
+        >Play now</a
+      >
     </header>
 
     <main id="main">
       <!-- ========== HERO ========== -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-text">
-          <h1 id="hero-title">Solve the cube, one layer at a time.</h1>
-          <p class="lede">
+          <h1 id="hero-title" data-i18n="hero.h11">
+            Solve the cube, one layer at a time.
+          </h1>
+          <p class="lede" data-i18n="hero.p2">
             LayerLoop teaches the 3x3 cube with a coach beside it. It shows the
             next step of the beginner's method, lights the pieces it moves, says
             why, and reviews every solve. Play it in 2D or 3D, in the browser or
             on your computer.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="./app/">Play in the browser</a>
-            <a class="button" href="#download" data-download-main
+            <a
+              class="button primary"
+              href="./app/"
+              data-i18n-attr="href:app.href"
+              data-i18n="hero.a3"
+              >Play in the browser</a
+            >
+            <a
+              class="button"
+              href="#download"
+              data-download-main
+              data-i18n="hero.a4"
               >Download for Mac or Windows</a
             >
           </div>
-          <p class="hero-note" data-download-note>
+          <p class="hero-note" data-download-note data-i18n="hero.p5">
             Free, with no account. Your progress stays on your device.
           </p>
         </div>
         <div class="hero-cube" data-tour>
           <noscript>
-            <p class="hero-fallback">
+            <p class="hero-fallback" data-i18n="hero.fallback">
               With JavaScript on, a cube scrambles here and the coach solves it,
               stage by stage.
             </p>
@@ -122,27 +216,27 @@
 
       <!-- ========== HOW IT PLAYS ========== -->
       <section class="section" id="how" aria-labelledby="how-title">
-        <h2 id="how-title">How it plays</h2>
+        <h2 id="how-title" data-i18n="how.h21">How it plays</h2>
         <ol class="steps">
           <li class="step">
-            <h3>Turn the cube</h3>
-            <p>
+            <h3 data-i18n="how.h32">Turn the cube</h3>
+            <p data-i18n="how.p3">
               Drag a sticker to turn its layer, tap the move pad, or press a
               face letter: U, R, F, D, L or B, with Shift to turn it back. Undo
               is always free.
             </p>
           </li>
           <li class="step">
-            <h3>Follow the coach</h3>
-            <p>
+            <h3 data-i18n="how.h34">Follow the coach</h3>
+            <p data-i18n="how.p5">
               The coach shows the next step: why it comes next, the pieces it
               moves, and its moves as chips that tick off as you play them. Ask
               for it any time, or let it guide a whole solve.
             </p>
           </li>
           <li class="step">
-            <h3>Read your review</h3>
-            <p>
+            <h3 data-i18n="how.h36">Read your review</h3>
+            <p data-i18n="how.p7">
               A solve ends with a score out of 100, the rule for each part
               written beside it, every move colored by the coach's verdict, and
               a note on what to try next.
@@ -153,8 +247,10 @@
 
       <!-- ========== THE METHOD ========== -->
       <section class="section" id="method" aria-labelledby="method-title">
-        <h2 id="method-title">Eight stages, each one small</h2>
-        <p class="section-lead">
+        <h2 id="method-title" data-i18n="method.h21">
+          Eight stages, each one small
+        </h2>
+        <p class="section-lead" data-i18n="method.p2">
           LayerLoop teaches the layer method, the way most people learn the
           cube. Each stage has one goal and at most one algorithm, and the rail
           above the coach shows where you are.
@@ -162,45 +258,57 @@
         <!-- The stages in the layers they finish. The cube icon fills a row per layer -->
         <div class="layers">
           <div class="layer">
-            <h3>
+            <h3 data-i18n="method.h33">
               <span class="face" data-lit="1" aria-hidden="true"
                 ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
                 ><i></i></span
               >Layer 1, white
             </h3>
             <ol class="stages" start="1">
-              <li><strong>Daisy</strong> White edges up around yellow</li>
-              <li><strong>White cross</strong> Each edge down to its center</li>
-              <li>
+              <li data-i18n="method.li4">
+                <strong>Daisy</strong> White edges up around yellow
+              </li>
+              <li data-i18n="method.li5">
+                <strong>White cross</strong> Each edge down to its center
+              </li>
+              <li data-i18n="method.li6">
                 <strong>White corners</strong> R U R' U' until it drops in
               </li>
             </ol>
           </div>
           <div class="layer">
-            <h3>
+            <h3 data-i18n="method.h37">
               <span class="face" data-lit="2" aria-hidden="true"
                 ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
                 ><i></i></span
               >Layer 2, the middle
             </h3>
             <ol class="stages" start="4">
-              <li>
+              <li data-i18n="method.li8">
                 <strong>Middle layer</strong> One edge to the left or right
               </li>
             </ol>
           </div>
           <div class="layer">
-            <h3>
+            <h3 data-i18n="method.h39">
               <span class="face" data-lit="3" aria-hidden="true"
                 ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
                 ><i></i></span
               >Layer 3, yellow
             </h3>
             <ol class="stages" start="5">
-              <li><strong>Yellow cross</strong> F R U R' U' F'</li>
-              <li><strong>Yellow edges</strong> R U R' U R U2 R' U</li>
-              <li><strong>Corner places</strong> U R U' L' U R' U' L</li>
-              <li><strong>Corner turns</strong> R' D' R D, and trust it</li>
+              <li data-i18n="method.li10">
+                <strong>Yellow cross</strong> F R U R' U' F'
+              </li>
+              <li data-i18n="method.li11">
+                <strong>Yellow edges</strong> R U R' U R U2 R' U
+              </li>
+              <li data-i18n="method.li12">
+                <strong>Corner places</strong> U R U' L' U R' U' L
+              </li>
+              <li data-i18n="method.li13">
+                <strong>Corner turns</strong> R' D' R D, and trust it
+              </li>
             </ol>
           </div>
         </div>
@@ -209,35 +317,41 @@
       <!-- ========== THE COACH ========== -->
       <section class="section split" id="coach" aria-labelledby="coach-title">
         <div>
-          <h2 id="coach-title">Two coaches, both written in Python</h2>
-          <p class="section-lead">
+          <h2 id="coach-title" data-i18n="coach.h21">
+            Two coaches, both written in Python
+          </h2>
+          <p class="section-lead" data-i18n="coach.p2">
             For a full solve, the coach plans the route of the layer method from
             wherever the cube is. Play your own way and it plans again from
             there. The stage rail only moves forward, so an algorithm that
             breaks a layer for a moment never looks like a step back.
           </p>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="coach.p3">
             For the puzzles, the coach knows the exact fewest moves. It stores
             every position within four turns of solved, 46,741 of them, and
             searches four more from yours, so it can tell after every turn
             whether it was one of the best.
           </p>
         </div>
-        <figure class="coach-demo" aria-label="Examples of the coach's notes">
-          <p>
+        <figure
+          class="coach-demo"
+          aria-label="Examples of the coach's notes"
+          data-i18n-attr="aria-label:coach.label8"
+        >
+          <p data-i18n="coach.p4">
             <span class="verdict verdict-best">On the route</span> White cross
             done. Next, the white corners, from above their places.
           </p>
-          <p>
+          <p data-i18n="coach.p5">
             <span class="verdict verdict-off">Own way</span> Off the coach's
             route (it had R'), so it plans again from here. Your own way counts
             too.
           </p>
-          <p>
+          <p data-i18n="coach.p6">
             <span class="verdict verdict-detour">Detour</span> That adds 2
             moves: 3 moves left. F' or B2 was better.
           </p>
-          <figcaption>
+          <figcaption data-i18n="coach.figcaption7">
             <span class="chips" aria-hidden="true"
               ><span class="chip done">✓</span><span class="chip done">✓</span
               ><span class="chip now">R'</span><span class="chip">U'</span
@@ -251,8 +365,8 @@
 
       <!-- ========== 2D OR 3D ========== -->
       <section class="section" id="views" aria-labelledby="views-title">
-        <h2 id="views-title">2D or 3D, the same game</h2>
-        <p class="section-lead">
+        <h2 id="views-title" data-i18n="views.h21">2D or 3D, the same game</h2>
+        <p class="section-lead" data-i18n="views.p2">
           Switch views in the middle of a solve. The flat net shows all six
           faces at once. The 3D cube is drawn with Three.js and loads only when
           you pick it. Drag the background to look around it.
@@ -264,9 +378,12 @@
               width="1200"
               height="700"
               alt="The flat net of the cube, with the pieces of the coach's next step lit and an arrow on the face to turn"
+              data-i18n-attr="alt:views.alt5"
               loading="lazy"
             />
-            <figcaption>2D, every face at once</figcaption>
+            <figcaption data-i18n="views.figcaption3">
+              2D, every face at once
+            </figcaption>
           </figure>
           <figure>
             <img
@@ -274,9 +391,12 @@
               width="1200"
               height="700"
               alt="The 3D cube with glossy stickers and rounded pieces, beside the coach's panel"
+              data-i18n-attr="alt:views.alt6"
               loading="lazy"
             />
-            <figcaption>3D, with real light and shadow</figcaption>
+            <figcaption data-i18n="views.figcaption4">
+              3D, with real light and shadow
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -288,45 +408,45 @@
         aria-labelledby="academy-title"
       >
         <div class="academy-text">
-          <h2 id="academy-title">The Academy</h2>
-          <p class="section-lead">
+          <h2 id="academy-title" data-i18n="academy.h21">The Academy</h2>
+          <p class="section-lead" data-i18n="academy.p2">
             Eight short lessons take you from your first turn to a solved cube.
             Each has something to read, a demonstration that plays one move at a
             time, a cube to work on with the coach, and one question.
           </p>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="academy.p3">
             The score is about this solve and how you played it. Speed never
             counts.
           </p>
         </div>
         <ol class="lesson-list">
-          <li>
+          <li data-i18n="academy.li4">
             <strong>Turns and the loop</strong> The notation, and why six R U R'
             U' bring the cube back.
           </li>
-          <li>
+          <li data-i18n="academy.li5">
             <strong>Centers, edges and corners</strong> Twenty pieces, each with
             one home.
           </li>
-          <li>
+          <li data-i18n="academy.li6">
             <strong>The daisy and the white cross</strong> The first layer
             starts on top.
           </li>
-          <li>
+          <li data-i18n="academy.li7">
             <strong>White corners: R U R' U'</strong> One loop, from above each
             place.
           </li>
-          <li>
+          <li data-i18n="academy.li8">
             <strong>The middle layer</strong> Match a center, then go left or
             right.
           </li>
-          <li>
+          <li data-i18n="academy.li9">
             <strong>The yellow cross</strong> A dot, an L, a line, a cross.
           </li>
-          <li>
+          <li data-i18n="academy.li10">
             <strong>Edges and corners in place</strong> A swap and a cycle.
           </li>
-          <li>
+          <li data-i18n="academy.li11">
             <strong>Trust the loop: R' D' R D</strong> The last corners turn
             while the bottom looks broken.
           </li>
@@ -335,38 +455,42 @@
 
       <!-- ========== WAYS TO PLAY ========== -->
       <section class="section" aria-labelledby="modes-title">
-        <h2 id="modes-title">Ways to play</h2>
+        <h2 id="modes-title" data-i18n="modes.h21">Ways to play</h2>
         <dl class="modes-list">
           <div>
-            <dt>Guided solve</dt>
-            <dd>
+            <dt data-i18n="modes.dt2">Guided solve</dt>
+            <dd data-i18n="modes.dd3">
               A full scramble, with the coach's next step always on screen.
             </dd>
           </div>
           <div>
-            <dt>Daily puzzle</dt>
-            <dd>
+            <dt data-i18n="modes.dt4">Daily puzzle</dt>
+            <dd data-i18n="modes.dd5">
               Six or seven moves from solved, the same for everyone each day.
             </dd>
           </div>
           <div>
-            <dt>Puzzles</dt>
-            <dd>
+            <dt data-i18n="modes.dt6">Puzzles</dt>
+            <dd data-i18n="modes.dd7">
               Twelve short scrambles, from two moves to seven, scored against
               the exact fewest.
             </dd>
           </div>
           <div>
-            <dt>Free solve</dt>
-            <dd>Your own solve. The coach waits until you ask.</dd>
+            <dt data-i18n="modes.dt8">Free solve</dt>
+            <dd data-i18n="modes.dd9">
+              Your own solve. The coach waits until you ask.
+            </dd>
           </div>
         </dl>
       </section>
 
       <!-- ========== ONE ENGINE ========== -->
       <section class="section" id="engine" aria-labelledby="engine-title">
-        <h2 id="engine-title">One Python engine in three places</h2>
-        <p class="section-lead">
+        <h2 id="engine-title" data-i18n="engine.h21">
+          One Python engine in three places
+        </h2>
+        <p class="section-lead" data-i18n="engine.p2">
           The cube's moves, the layer method's route, the search for the fewest
           moves and the coach's notes are one Python package. The game around it
           is TypeScript, in 2D or 3D. Every place LayerLoop runs asks the same
@@ -374,22 +498,22 @@
         </p>
         <div class="places">
           <article class="place">
-            <h3>Desktop game</h3>
-            <p>
+            <h3 data-i18n="engine.h33">Desktop game</h3>
+            <p data-i18n="engine.p4">
               A pywebview window around the game, with Python running on your
               computer and your progress saved in a file.
             </p>
           </article>
           <article class="place">
-            <h3>Browser</h3>
-            <p>
+            <h3 data-i18n="engine.h35">Browser</h3>
+            <p data-i18n="engine.p6">
               The same game, with Python compiled to WebAssembly by Pyodide in a
               Web Worker, so the board never waits on it.
             </p>
           </article>
           <article class="place">
-            <h3>Command line</h3>
-            <p>
+            <h3 data-i18n="engine.h37">Command line</h3>
+            <p data-i18n="engine.p8">
               The package on its own: the method's route step by step, the exact
               fewest moves, the daily puzzle, or a fresh scramble.
             </p>
@@ -397,6 +521,7 @@
         </div>
         <pre
           class="terminal"
+          dir="ltr"
         ><code><span class="prompt">$</span> <span class="command">pip install ./python</span>
 <span class="prompt">$</span> <span class="command">layerloop fewest "R U F' D2"</span>
 D2 F U' R'  (4 moves, the fewest)</code></pre>
@@ -408,9 +533,9 @@ D2 F U' R'  (4 moves, the fewest)</code></pre>
         id="download"
         aria-labelledby="download-title"
       >
-        <h2 id="download-title">Download</h2>
-        <p class="section-lead">
-          Version 1.0. The desktop game is the same as the web one, in its own
+        <h2 id="download-title" data-i18n="download.h21">Download</h2>
+        <p class="section-lead" data-i18n="download.p2">
+          Version 1.1. The desktop game is the same as the web one, in its own
           window, with your progress saved in a file on your computer. The
           installers are not signed with a paid developer certificate yet, so
           your computer asks once before the first launch.
@@ -418,11 +543,14 @@ D2 F U' R'  (4 moves, the fewest)</code></pre>
         <div class="platforms">
           <article class="platform glass" data-platform="mac">
             <h3>macOS</h3>
-            <p class="requires">macOS 14 Sonoma or later</p>
+            <p class="requires" data-i18n="download.p3">
+              macOS 14 Sonoma or later
+            </p>
             <div class="platform-actions">
               <a
                 class="button primary"
                 href="https://github.com/nitzanm23/layerloop/releases/latest/download/LayerLoop-macOS-AppleSilicon.dmg"
+                data-i18n="download.a4"
                 >Apple silicon (M1 and later)</a
               >
               <a
@@ -432,12 +560,14 @@ D2 F U' R'  (4 moves, the fewest)</code></pre>
               >
             </div>
             <ol class="first-launch">
-              <li>Open the .dmg and drag LayerLoop to Applications.</li>
-              <li>
+              <li data-i18n="download.li5">
+                Open the .dmg and drag LayerLoop to Applications.
+              </li>
+              <li data-i18n="download.li6">
                 Open LayerLoop. macOS says it cannot check the app, so click
                 Done.
               </li>
-              <li>
+              <li data-i18n="download.li7">
                 In System Settings, open Privacy &amp; Security, scroll down and
                 click Open Anyway next to LayerLoop.
               </li>
@@ -445,25 +575,32 @@ D2 F U' R'  (4 moves, the fewest)</code></pre>
           </article>
           <article class="platform glass" data-platform="windows">
             <h3>Windows</h3>
-            <p class="requires">Windows 10 or 11, 64-bit</p>
+            <p class="requires" data-i18n="download.p8">
+              Windows 10 or 11, 64-bit
+            </p>
             <div class="platform-actions">
               <a
                 class="button primary"
                 href="https://github.com/nitzanm23/layerloop/releases/latest/download/LayerLoop-Windows-Setup.exe"
+                data-i18n="download.a9"
                 >Download the installer</a
               >
             </div>
             <ol class="first-launch">
-              <li>Run LayerLoop-Windows-Setup.exe.</li>
-              <li>
+              <li data-i18n="download.li10">
+                Run LayerLoop-Windows-Setup.exe.
+              </li>
+              <li data-i18n="download.li11">
                 If Microsoft Defender SmartScreen appears, click More info, then
                 Run anyway.
               </li>
-              <li>Finish the setup and open LayerLoop from the Start menu.</li>
+              <li data-i18n="download.li12">
+                Finish the setup and open LayerLoop from the Start menu.
+              </li>
             </ol>
           </article>
         </div>
-        <p class="download-more">
+        <p class="download-more" data-i18n="download.p13">
           Every version, with its changes, is on the
           <a href="https://github.com/nitzanm23/layerloop/releases"
             >releases page</a
@@ -483,9 +620,12 @@ D2 F U' R'  (4 moves, the fewest)</code></pre>
         alt=""
         class="footer-logo"
       />
-      <p>Desktop and browser game · Portfolio demonstration</p>
+      <p data-i18n="footer.p1">
+        Desktop and browser game · Portfolio demonstration
+      </p>
       <p>
-        &copy; <span data-year>2026</span> LayerLoop. Built by
+        &copy; <span data-year>2026</span>
+        <span data-i18n="footer.built">LayerLoop. Built by</span>
         <a
           class="footer-credit"
           href="https://nm-dev.com"

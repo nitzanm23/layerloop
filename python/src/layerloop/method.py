@@ -22,6 +22,9 @@ the method can't hand the player a step that doesn't do what it says.
 
 This is a teaching route, not the shortest solution: about 100 to 150 moves, where an expert
 method takes about 60 and the shortest takes at most 20.
+
+Every reason comes in the player's language, from the templates in words.py. A step also keeps
+what it says in data (its kind and its U turn), so steps can be joined without rewriting text.
 """
 
 from __future__ import annotations
@@ -48,15 +51,9 @@ from .cube import (
     turn_all,
     where,
 )
+from .words import COLORS, Language, capital, counted, moves_text, say
 
-COLOR_NAMES = {
-    "U": "yellow",
-    "D": "white",
-    "F": "green",
-    "R": "orange",
-    "B": "blue",
-    "L": "red",
-}
+COLOR_NAMES = COLORS["en"]
 
 # The sides in order around the cube, each one to the right of the one before, seen from above
 SIDES = "FRBL"
@@ -98,30 +95,44 @@ def front_frame(moves: str, front: str) -> list[str]:
     return [mapping[move[0]] + move[1:] for move in parse(moves)]
 
 
-def as_played(moves: str, front: str) -> str:
+def as_played(moves: str, front: str, lang: Language = "en") -> str:
     """An algorithm as the player turns it, and as it is learned when front isn't green.
 
     The cube on screen never turns as a whole, so the letters to play change with the side the
     algorithm works on. The algorithm as learned, with that side facing you, follows in brackets.
     """
-    played = " ".join(front_frame(moves, front))
+    played = moves_text(lang, " ".join(front_frame(moves, front)))
     if front == "F":
         return played
-    return f"{played} ({moves} with the {COLOR_NAMES[front]} side facing you)"
+    return say(
+        lang, "as_played", played=played, moves=moves_text(lang, moves), color=COLORS[lang][front]
+    )
 
 
-def from_there(moves: str, front: str) -> str:
+def from_there(moves: str, front: str, lang: Language = "en") -> str:
     """An algorithm for a sentence that has already turned the player to face a side."""
-    played = " ".join(front_frame(moves, front))
+    played = moves_text(lang, " ".join(front_frame(moves, front)))
     if front == "F":
         return played
-    return f"{moves} from there ({played} as the cube sits)"
+    return say(lang, "from_there", moves=moves_text(lang, moves), played=played)
 
 
-def piece_name(piece: str) -> str:
+def piece_name(piece: str, lang: Language = "en") -> str:
     """A piece by its colors, white or yellow first, such as "white-orange-green"."""
     order = "UDFRBL"
-    return "-".join(COLOR_NAMES[f] for f in sorted(piece, key=order.index))
+    joiner = "־" if lang == "he" else "-"
+    return joiner.join(COLORS[lang][f] for f in sorted(piece, key=order.index))
+
+
+def named(kind: str, piece: str, lang: Language) -> dict[str, str]:
+    """A piece's name for the templates, inside a sentence and starting one: edge and Edge."""
+    name = say(lang, kind, colors=piece_name(piece, lang))
+    return {kind: name, capital(kind): capital(name)}
+
+
+def center(face: str, lang: Language) -> str:
+    """The center of a face, by its color: "the green center"."""
+    return say(lang, "center", color=COLORS[lang][face])
 
 
 def side_of_slot(slot: str) -> str:
@@ -185,13 +196,26 @@ def corner_places_done(state: State) -> bool:
 
 @dataclass(frozen=True)
 class Stage:
-    """One stage of the method: its name, what finishing it means, and its algorithm."""
+    """One stage of the method: its name, what finishing it means, and its algorithm.
+
+    name and goal are in English. stage_name() and stage_goal() give them in a language.
+    """
 
     id: str
     name: str
     goal: str
     algorithm: str
     done: Callable[[State], bool]
+
+
+def stage_name(index: int, lang: Language = "en") -> str:
+    """A stage's name in a language."""
+    return say(lang, f"stage_{STAGES[index].id}")
+
+
+def stage_goal(index: int, lang: Language = "en") -> str:
+    """What finishing a stage means, in a language."""
+    return say(lang, f"goal_{STAGES[index].id}")
 
 
 STAGES: tuple[Stage, ...] = (
@@ -299,12 +323,17 @@ def stage_progress(state: State, index: int) -> tuple[int, int]:
 
 @dataclass(frozen=True)
 class Step:
-    """One step of the route: which stage, the moves, the coach's reason, and its pieces."""
+    """One step of the route: which stage, the moves, the coach's reason, and its pieces.
+
+    A U turn on its own in the last stage keeps its kind ("next_corner" or "line_up"), so two of
+    them can be joined into one step and its text written again in the route's language.
+    """
 
     stage: int
     moves: tuple[str, ...]
     text: str
     pieces: tuple[str, ...]
+    kind: str = ""
 
 
 def _u_turn(k: int) -> list[str]:
@@ -390,7 +419,7 @@ def _daisy_search(
     raise RuntimeError("No daisy step found")
 
 
-def _daisy_step(state: State) -> Step:
+def _daisy_step(state: State, lang: Language) -> Step:
     petals = [e for e in WHITE_EDGES if is_petal(state, e)]
     homes = [e for e in WHITE_EDGES if is_home(state, e)]
     options = []
@@ -401,14 +430,14 @@ def _daisy_step(state: State) -> Step:
     moves, edge = min(options, key=lambda option: (len(option[0]), WHITE_EDGES.index(option[1])))
     keep = []
     if petals:
-        keep.append("the petals already up stay up")
+        keep.append(say(lang, "keep_petals"))
     if homes:
-        keep.append("the white edges already in the cross stay there")
-    extra = f" Meanwhile {' and '.join(keep)}." if keep else ""
+        keep.append(say(lang, "keep_homes"))
+    extra = say(lang, "meanwhile", kept=say(lang, "keep_join").join(keep)) if keep else ""
     return Step(
         0,
         tuple(moves),
-        f"Bring the {piece_name(edge)} edge up next to the yellow center, white side up.{extra}",
+        say(lang, "daisy", **named("edge", edge, lang), extra=extra),
         (edge,),
     )
 
@@ -416,7 +445,7 @@ def _daisy_step(state: State) -> Step:
 # --- White cross ---
 
 
-def _cross_step(state: State) -> Step:
+def _cross_step(state: State, lang: Language) -> Step:
     best: tuple[int, str, list[str]] | None = None
     for edge in WHITE_EDGES:
         if is_home(state, edge):
@@ -435,17 +464,11 @@ def _cross_step(state: State) -> Step:
         raise RuntimeError("A cross step needs a full daisy")
     k, edge, moves = best
     side = next(f for f in edge if f != "D")
-    center = COLOR_NAMES[side]
+    words = {**named("edge", edge, lang), "center": center(side, lang), "side": side}
     if k:
-        text = (
-            f"Turn {_u_words(k)} so the {piece_name(edge)} edge sits over the {center} center, "
-            f"then {side}2 takes it down into the cross."
-        )
+        text = say(lang, "cross_turn", u=_u_words(k), **words)
     else:
-        text = (
-            f"The {piece_name(edge)} edge already sits over the {center} center: "
-            f"{side}2 takes it down into the cross."
-        )
+        text = say(lang, "cross_there", **words)
     return Step(1, tuple(moves), text, (edge,))
 
 
@@ -457,7 +480,7 @@ SEXY = "R U R' U'"
 MIRROR = "L' U' L U"
 
 
-def _corners_step(state: State) -> Step:
+def _corners_step(state: State, lang: Language) -> Step:
     done = [c for c in WHITE_CORNERS if is_home(state, c)]
     keep = (*WHITE_EDGES, *done)
     best: tuple[list[str], str, int, int, str] | None = None
@@ -485,16 +508,19 @@ def _corners_step(state: State) -> Step:
         front = side_of_slot(corner)
         right = right_of(front)
         if hand == "right":
-            written = as_played(SEXY, front)
+            written = as_played(SEXY, front, lang)
         else:
-            written = f"the left hand's {as_played(MIRROR, right)}"
-        place = f"between the {COLOR_NAMES[front]} and {COLOR_NAMES[right]} centers"
-        lead = f"Turn {_u_words(k)} so the" if k else "The"
-        repeat = "once" if times == 1 else f"{times} times"
-        text = (
-            f"{lead} {piece_name(corner)} corner sits above its place, {place}. "
-            f"Then {written}, {repeat}, until it drops in white side down."
-        )
+            written = say(lang, "left_hand", written=as_played(MIRROR, right, lang))
+        words = {
+            **named("corner", corner, lang),
+            "place": say(lang, "between", front=COLORS[lang][front], right=COLORS[lang][right]),
+            "written": written,
+            "repeat": counted(lang, times, "time"),
+        }
+        if k:
+            text = say(lang, "corner_turn", u=_u_words(k), **words)
+        else:
+            text = say(lang, "corner_there", **words)
         return Step(2, tuple(moves), text, (corner,))
     # Every white corner left is stuck in the bottom layer: lift one out
     for corner in WHITE_CORNERS:
@@ -503,10 +529,11 @@ def _corners_step(state: State) -> Step:
         slot = where(state, corner)[0]
         front = side_of_slot(slot)
         algorithm = front_frame(SEXY, front)
-        text = (
-            f"The {piece_name(corner)} corner is in the bottom layer but in the wrong place "
-            f"or turned. One {' '.join(algorithm)} lifts it up to the top, where it can be "
-            f"put in."
+        text = say(
+            lang,
+            "corner_stuck",
+            **named("corner", corner, lang),
+            moves=moves_text(lang, " ".join(algorithm)),
         )
         return Step(2, tuple(algorithm), text, (corner,))
     raise RuntimeError("No corner step found")
@@ -518,7 +545,7 @@ RIGHT_INSERT = "U R U' R' U' F' U F"
 LEFT_INSERT = "U' L' U L U F U' F'"
 
 
-def _middle_step(state: State) -> Step:
+def _middle_step(state: State, lang: Language) -> Step:
     done = [e for e in MIDDLE_EDGES if is_home(state, e)]
     keep = (*WHITE_EDGES, *WHITE_CORNERS, *done)
     best: tuple[list[str], str, str, int] | None = None
@@ -539,21 +566,27 @@ def _middle_step(state: State) -> Step:
         moves, edge, front_way, k = best
         front, way = front_way[0], front_way[1:]
         other = next(f for f in edge if f != front)
-        written = as_played(RIGHT_INSERT if way == "right" else LEFT_INSERT, front)
-        lead = f"Turn {_u_words(k)} so the" if k else "The"
+        written = as_played(RIGHT_INSERT if way == "right" else LEFT_INSERT, front, lang)
         played = simplify(moves)
         joined = ""
         if k and len(played) < len(moves):
             first = front_frame(RIGHT_INSERT if way == "right" else LEFT_INSERT, front)[0]
             if len(played) == len(moves) - 1:
-                joined = f" {_u_words(k)} and the algorithm's first {first} make {played[0]}."
+                joined = say(lang, "join_make", u=_u_words(k), first=first, made=played[0])
             else:
-                joined = f" {_u_words(k)} and the algorithm's first {first} cancel out."
-        text = (
-            f"{lead} {piece_name(edge)} edge stands over the {COLOR_NAMES[front]} center, "
-            f"matching it. Its other color, {COLOR_NAMES[other]}, is to the {way}, so it goes "
-            f"down to the {way}: {written}.{joined}"
-        )
+                joined = say(lang, "join_cancel", u=_u_words(k), first=first)
+        words = {
+            **named("edge", edge, lang),
+            "center": center(front, lang),
+            "other": COLORS[lang][other],
+            "way": say(lang, f"way_{way}"),
+            "written": written,
+            "joined": joined,
+        }
+        if k:
+            text = say(lang, "middle_turn", u=_u_words(k), **words)
+        else:
+            text = say(lang, "middle_there", **words)
         return Step(3, tuple(played), text, (edge,))
     for edge in MIDDLE_EDGES:
         if edge in done:
@@ -561,10 +594,11 @@ def _middle_step(state: State) -> Step:
         slot = where(state, edge)[0]
         front = side_of_slot(slot)
         algorithm = front_frame(RIGHT_INSERT, front)
-        text = (
-            f"The {piece_name(edge)} edge is in the middle layer but in the wrong place or "
-            f"flipped. Putting any top edge into its slot lifts it out: "
-            f"{as_played(RIGHT_INSERT, front)}."
+        text = say(
+            lang,
+            "middle_stuck",
+            **named("edge", edge, lang),
+            written=as_played(RIGHT_INSERT, front, lang),
         )
         return Step(3, tuple(algorithm), text, (edge,))
     raise RuntimeError("No middle step found")
@@ -622,26 +656,16 @@ SWAP = "R U R' U R U2 R' U"
 CYCLE = "U R U' L' U R' U' L"
 
 
-def _yellow_cross_step(state: State) -> Step:
+def _yellow_cross_step(state: State, lang: Language) -> Step:
     macros = [(front, front_frame(CROSS, front)) for front in SIDES]
     (front, moves), *_ = _search_macros(state, macros, yellow_cross_done)
     shape = _yellow_shape(state)
-    algorithm = from_there(CROSS, front)
+    algorithm = from_there(CROSS, front, lang)
     if shape == "dot":
-        text = (
-            f"The top shows only the yellow center, a dot. "
-            f"{as_played(CROSS, front)} starts the cross."
-        )
-    elif shape == "L":
-        text = (
-            f"The top shows a yellow L. With the {COLOR_NAMES[front]} side facing you, the L "
-            f"sits at the back and left, and {algorithm} turns it into a line."
-        )
+        text = say(lang, "dot", written=as_played(CROSS, front, lang))
     else:
-        text = (
-            f"The top shows a yellow line. With the {COLOR_NAMES[front]} side facing you it "
-            f"runs left to right, and {algorithm} finishes the cross."
-        )
+        key = "ell" if shape == "L" else "line"
+        text = say(lang, key, color=COLORS[lang][front], written=algorithm)
     return Step(4, tuple(moves), text, YELLOW_EDGES)
 
 
@@ -649,41 +673,39 @@ def _matching_edges(state: State) -> int:
     return sum(is_home(state, edge) for edge in YELLOW_EDGES)
 
 
-def _yellow_edges_step(state: State) -> Step:
+def _yellow_edges_step(state: State, lang: Language) -> Step:
     macros = [*_U_MACROS]
     for front in SIDES:
         macros.append((front, front_frame(SWAP, front)))
     (name, moves), *_ = _search_macros(state, macros, yellow_edges_done)
     if name in ("U", "U2", "U'"):
         after = turn_all(state, moves)
-        if yellow_edges_done(after):
-            text = f"Turn {name}: all four yellow edges then match their centers."
-        else:
-            text = f"Turn {name} so that two yellow edges match their centers, ready for the swap."
-        return Step(5, tuple(moves), text, YELLOW_EDGES)
-    text = (
-        f"{as_played(SWAP, name)} swaps the yellow edges at the {COLOR_NAMES[name]} and "
-        f"{COLOR_NAMES[left_of(name)]} sides and keeps the other two."
+        key = "edges_done" if yellow_edges_done(after) else "edges_ready"
+        return Step(5, tuple(moves), say(lang, key, u=name), YELLOW_EDGES)
+    text = say(
+        lang,
+        "swap",
+        written=as_played(SWAP, name, lang),
+        front=COLORS[lang][name],
+        left=COLORS[lang][left_of(name)],
     )
     return Step(5, tuple(moves), text, YELLOW_EDGES)
 
 
-def _corner_places_step(state: State) -> Step:
+def _corner_places_step(state: State, lang: Language) -> Step:
     macros = [(front, front_frame(CYCLE, front)) for front in SIDES]
     (front, moves), *_ = _search_macros(state, macros, corner_places_done)
     placed = [c for c in YELLOW_CORNERS if where(state, c)[0] == c]
-    algorithm = from_there(CYCLE, front)
     if placed:
-        text = (
-            f"The {piece_name(placed[0])} corner is already in its place, at the front right "
-            f"with the {COLOR_NAMES[front]} side facing you, so it stays put while "
-            f"{algorithm} cycles the other three."
+        text = say(
+            lang,
+            "placed",
+            **named("corner", placed[0], lang),
+            color=COLORS[lang][front],
+            written=from_there(CYCLE, front, lang),
         )
     else:
-        text = (
-            f"No yellow corner is in its place yet. {as_played(CYCLE, front)} moves three of "
-            f"them, and one lands home."
-        )
+        text = say(lang, "none_placed", written=as_played(CYCLE, front, lang))
     return Step(6, tuple(moves), text, YELLOW_CORNERS)
 
 
@@ -692,7 +714,7 @@ def _corner_places_step(state: State) -> Step:
 TWIST = "R' D' R D"
 
 
-def _corner_turns_steps(state: State) -> list[Step]:
+def _corner_turns_steps(state: State, lang: Language) -> list[Step]:
     """The whole last stage: each corner turned at front-right, with U between them."""
     steps = []
     algorithm = parse(TWIST)
@@ -705,22 +727,18 @@ def _corner_turns_steps(state: State) -> list[Step]:
                 raise RuntimeError("A corner did not turn")
         if times:
             corner = _corner_at_front_right(state)
-            word = "time" if times == 1 else "times"
-            steps.append(
-                Step(
-                    7,
-                    tuple(algorithm * times),
-                    f"Repeat {TWIST} at the front-right corner until its yellow faces up: "
-                    f"{times} {word}. The bottom looks broken until every corner is done, "
-                    f"then it comes back.",
-                    (corner,),
-                )
+            text = say(
+                lang,
+                "twist",
+                moves=moves_text(lang, TWIST),
+                times=counted(lang, times, "times"),
             )
+            steps.append(Step(7, tuple(algorithm * times), text, (corner,)))
         if all(color(state, p) == "U" for p in range(9)) and is_solved_after_u(state):
             break
         state = turn(state, "U")
         steps.append(
-            Step(7, ("U",), "Turn U to bring the next corner to the front right.", YELLOW_CORNERS)
+            Step(7, ("U",), say(lang, "next_corner", u="U"), YELLOW_CORNERS, "next_corner")
         )
     for k in range(4):
         if is_solved(turn_all(state, _u_turn(k))):
@@ -729,12 +747,12 @@ def _corner_turns_steps(state: State) -> list[Step]:
                     Step(
                         7,
                         tuple(_u_turn(k)),
-                        f"Every corner shows yellow. Turn {_u_words(k)} to line up the top "
-                        f"layer, and the cube is solved.",
+                        say(lang, "line_up", u=_u_words(k)),
                         YELLOW_CORNERS,
+                        "line_up",
                     )
                 )
-            return _merge_turns(steps)
+            return _merge_turns(steps, lang)
     raise RuntimeError("The corners did not finish")
 
 
@@ -747,7 +765,7 @@ def _corner_at_front_right(state: State) -> str:
     return "".join(sorted((color(state, p) for p in CORNERS["URF"]), key=FACES.index))
 
 
-def _merge_turns(steps: list[Step]) -> list[Step]:
+def _merge_turns(steps: list[Step], lang: Language) -> list[Step]:
     """Joins U steps that follow each other, so the route never says U, then U again."""
     merged: list[Step] = []
     for step in steps:
@@ -760,12 +778,9 @@ def _merge_turns(steps: list[Step]) -> list[Step]:
             if not moves:
                 merged.pop()
                 continue
-            text = step.text.replace("Turn U to", f"Turn {moves[0]} to").replace(
-                "Turn U2 to", f"Turn {moves[0]} to"
-            )
-            if "line up the top layer" not in text:
-                text = f"Turn {moves[0]} to bring the next corner to the front right."
-            merged[-1] = Step(step.stage, moves, text, step.pieces)
+            kind = "line_up" if step.kind == "line_up" else "next_corner"
+            text = say(lang, kind, u=moves[0])
+            merged[-1] = Step(step.stage, moves, text, step.pieces, kind)
             continue
         merged.append(step)
     return merged
@@ -774,14 +789,14 @@ def _merge_turns(steps: list[Step]) -> list[Step]:
 # --- The route ---
 
 
-def next_steps(state: State) -> list[Step]:
+def next_steps(state: State, lang: Language = "en") -> list[Step]:
     """The step (or, for the last stage, the steps) to play next. Empty when solved."""
     stage = current_stage(state)
     if stage >= len(STAGES):
         return []
     kind = STAGES[stage].id
     if kind == "corner-turns":
-        return _corner_turns_steps(state)
+        return _corner_turns_steps(state, lang)
     step = {
         "daisy": _daisy_step,
         "cross": _cross_step,
@@ -790,11 +805,11 @@ def next_steps(state: State) -> list[Step]:
         "yellow-cross": _yellow_cross_step,
         "yellow-edges": _yellow_edges_step,
         "corner-places": _corner_places_step,
-    }[kind](state)
+    }[kind](state, lang)
     return [step]
 
 
-def plan(state: State, until: int | None = None) -> list[Step]:
+def plan(state: State, until: int | None = None, lang: Language = "en") -> list[Step]:
     """The whole route from a cube to solved, or until a stage (by index) is done.
 
     Each step is checked: it must be played on the cube to reach the next one, and the route
@@ -804,7 +819,7 @@ def plan(state: State, until: int | None = None) -> list[Step]:
     for _ in range(80):
         if until is not None and stage_done(state, until):
             return route
-        steps = next_steps(state)
+        steps = next_steps(state, lang)
         if not steps:
             return route
         for step in steps:

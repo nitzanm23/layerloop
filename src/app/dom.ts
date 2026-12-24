@@ -6,6 +6,8 @@
  * attributes, so the result reads like the HTML it makes.
  */
 
+import { t } from "../i18n";
+
 type Child = Node | string | null | undefined | false;
 type Props = Record<string, unknown>;
 
@@ -66,7 +68,7 @@ export function icon(name: IconName): SVGSVGElement {
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("class", "icon");
+  svg.setAttribute("class", `icon icon-${name}`);
   const path = document.createElementNS(SVG, "path");
   path.setAttribute("d", PATHS[name]);
   svg.append(path);
@@ -90,7 +92,7 @@ export function s<K extends keyof SVGElementTagNameMap>(
 export function stars(count: number, of = 3): HTMLElement {
   return h(
     "span",
-    { class: "stars", role: "img", "aria-label": `${count} of ${of} stars` },
+    { class: "stars", role: "img", "aria-label": t().stars(count, of) },
     ...Array.from({ length: of }, (_, index) => {
       const star = icon("star");
       if (index < count) star.classList.add("on");

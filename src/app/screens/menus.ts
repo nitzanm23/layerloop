@@ -7,6 +7,7 @@
  * PlayScreen. A link to new/guided or new/solve asks the engine for a fresh scramble first.
  */
 
+import { t } from "../../i18n";
 import type { App, Screen } from "../app";
 import { IsoCube } from "../cube/iso";
 import { h, icon, stars } from "../dom";
@@ -22,7 +23,7 @@ function listHeader(title: string, text: string): HTMLElement {
       "a",
       { class: "bar-button labelled", href: "#/" },
       icon("back"),
-      h("span", {}, "Menu"),
+      h("span", {}, t().bar.menu),
     ),
     h("div", {}, h("h1", { tabindex: -1 }, title), h("p", {}, text)),
   );
@@ -47,41 +48,39 @@ function puzzleTile(app: App, game: Game, label: string): HTMLElement {
     preview(game.start),
     h("span", { class: "tile-label" }, label),
     h("span", { class: "tile-name" }, name),
-    h("span", { class: "tile-goal" }, `${game.reference} moves`),
+    h("span", { class: "tile-goal" }, t().moves(game.reference)),
     best
       ? h(
           "span",
           { class: "tile-status" },
           stars(best.stars),
-          `Best ${best.moves}`,
+          t().lists.best(best.moves),
         )
-      : h("span", { class: "tile-status" }, "Not solved yet"),
+      : h("span", { class: "tile-status" }, t().home.notSolved),
   );
 }
 
 /** Today's daily puzzle and the set of twelve */
 export const puzzlesScreen: Screen = (app, root) => {
   const today = app.catalog.daily;
+  const words = t().lists;
   root.append(
     h(
       "main",
       { class: "list" },
-      listHeader(
-        "Puzzles",
-        "Short scrambles, two to seven moves from solved. The coach knows the exact fewest moves for every one, so it can tell you after each turn whether it was one of the best.",
-      ),
-      h("h2", { class: "list-section" }, "Today"),
+      listHeader(t().home.puzzles, words.puzzlesText),
+      h("h2", { class: "list-section" }, words.today),
       h(
         "div",
         { class: "tiles" },
         puzzleTile(app, today, today.title.replace(/: .*/, "")),
       ),
-      h("h2", { class: "list-section" }, "The set"),
+      h("h2", { class: "list-section" }, words.set),
       h(
         "div",
         { class: "tiles" },
         ...app.catalog.puzzles.map((game, index) =>
-          puzzleTile(app, game, `Puzzle ${index + 1}`),
+          puzzleTile(app, game, words.puzzle(index + 1)),
         ),
       ),
     ),
@@ -94,10 +93,7 @@ export const academyScreen: Screen = (app, root) => {
     h(
       "main",
       { class: "list" },
-      listHeader(
-        "Academy",
-        "Eight short lessons, from the first turn to a solved cube. Each has something to read, a demonstration, a cube to work on and one question.",
-      ),
+      listHeader(t().home.academy, t().lists.academyText),
       h(
         "ol",
         { class: "lessons" },
@@ -117,7 +113,7 @@ export const academyScreen: Screen = (app, root) => {
               h("span", { class: "lesson-summary" }, lesson.summary),
               earned
                 ? stars(earned)
-                : h("span", { class: "lesson-status" }, "Not started"),
+                : h("span", { class: "lesson-status" }, t().lists.notStarted),
             ),
           );
         }),
@@ -131,19 +127,20 @@ export function nextFor(
   app: App,
   game: Game,
 ): { label: string; path: string } | null {
+  const words = t().lists;
   const puzzle = /^puzzle-(\d+)$/.exec(game.id);
   if (puzzle) {
     const number = Number(puzzle[1]);
     return number < app.catalog.puzzles.length
-      ? { label: `Puzzle ${number + 1}`, path: `play/puzzle-${number + 1}` }
-      : { label: "All puzzles", path: "puzzles" };
+      ? { label: words.puzzle(number + 1), path: `play/puzzle-${number + 1}` }
+      : { label: words.allPuzzles, path: "puzzles" };
   }
   if (game.id.startsWith("daily-"))
-    return { label: "More puzzles", path: "puzzles" };
+    return { label: words.morePuzzles, path: "puzzles" };
   if (game.id.startsWith("guided-"))
-    return { label: "Another guided solve", path: "new/guided" };
+    return { label: words.anotherGuided, path: "new/guided" };
   if (game.id.startsWith("solve-"))
-    return { label: "Another scramble", path: "new/solve" };
+    return { label: words.anotherScramble, path: "new/solve" };
   return null;
 }
 

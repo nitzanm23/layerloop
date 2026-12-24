@@ -1,10 +1,10 @@
 /**
  * LayerLoop: build check.
  *
- * Runs after "vite build" (npm run build) and fails the build if dist/ is missing either page,
- * the brand files, icons, screenshots, fonts, the manifest or sitemap, the Pyodide runtime, or
- * the layerloop package inside the worker, or if Three.js or Python ended up in the product
- * page's download.
+ * Runs after "vite build" (npm run build) and fails the build if dist/ is missing a page (the
+ * product page in English and Hebrew, and the game), the brand files, icons, screenshots,
+ * fonts, the manifest or sitemap, the Pyodide runtime, or the layerloop package inside the
+ * worker, or if Three.js or Python ended up in the product page's download.
  */
 
 import assert from "node:assert/strict";
@@ -15,6 +15,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 // --- Static files ---
 const required = [
   "index.html",
+  "he/index.html",
   "app/index.html",
   "manifest.webmanifest",
   "favicon.svg",
@@ -42,7 +43,7 @@ assert.ok(
   ),
   "The manifest needs a maskable icon",
 );
-for (const page of ["index.html", "app/index.html"]) {
+for (const page of ["index.html", "he/index.html", "app/index.html"]) {
   const html = readFileSync(`dist/${page}`, "utf8");
   assert.ok(html.includes("og:image"), `${page} lost its social preview`);
   assert.ok(
@@ -50,6 +51,24 @@ for (const page of ["index.html", "app/index.html"]) {
     `${page} lost its manifest link`,
   );
 }
+
+// --- The Hebrew page: right to left, sharing the English page's script and styles ---
+const hebrew = readFileSync("dist/he/index.html", "utf8");
+assert.ok(
+  /<html lang="he" dir="rtl">/.test(hebrew),
+  "he/index.html is not a right to left Hebrew page",
+);
+const scriptOf = (/** @type {string} */ page) =>
+  page.match(/<script type="module"[^>]*src="([^"]+)"/)?.[1];
+const english = readFileSync("dist/index.html", "utf8");
+assert.ok(
+  scriptOf(english) && scriptOf(english) === scriptOf(hebrew),
+  "The Hebrew page does not load the built script",
+);
+assert.ok(
+  !/\sdata-i18n(-attr)?="/.test(english + hebrew),
+  "A page still carries its translation markers",
+);
 
 // --- Scripts: Three.js lives in its own chunk, which only the 3D view loads ---
 const assets = readdirSync("dist/assets");
@@ -105,7 +124,12 @@ assert.ok(
 );
 
 // --- Fonts ---
-for (const font of ["unbounded", "hanken-grotesk"])
+for (const font of [
+  "unbounded",
+  "hanken-grotesk",
+  "fredoka-hebrew",
+  "assistant-hebrew",
+])
   assert.ok(
     assets.some((file) => file.startsWith(font) && file.endsWith(".woff2")),
     `Missing font: ${font}`,

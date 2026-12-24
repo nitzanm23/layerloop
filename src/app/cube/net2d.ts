@@ -8,11 +8,11 @@
  * around it to their new colors, then the net redraws from the engine's cube.
  */
 
+import { t } from "../../i18n";
 import {
   COLORS,
   COLOR_NAMES,
   FACES,
-  FACE_NAMES,
   cellOf,
   faceOf,
   inLayer,
@@ -76,7 +76,7 @@ export class Net2D implements CubeView {
     this.svg = el("svg", {
       viewBox: `-6 -6 ${WIDTH + 12} ${HEIGHT + 12}`,
       role: "img",
-      "aria-label": "The cube, unfolded",
+      "aria-label": t().cube.net,
     });
     for (const face of FACES) {
       const [x, y] = origin(face);
@@ -217,7 +217,7 @@ export class Net2D implements CubeView {
     this.overlay.append(halo, path, head);
     this.overlay.setAttribute(
       "aria-label",
-      `Next: turn the ${FACE_NAMES[face]} face, ${move}`,
+      t().cube.arrow(t().faces[face] ?? face, move),
     );
   }
 

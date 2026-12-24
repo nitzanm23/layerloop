@@ -9,8 +9,21 @@
  * The game's rules, its content and the checks on saved data all come from the Python engine.
  * The App starts it first, then loads what every screen lists: the puzzles, today's daily
  * puzzle, the lessons and the method's stages.
+ *
+ * The game runs in English or Hebrew (i18n/). The App picks the language as it starts, from the
+ * address, the saved settings, the product page's pick or the browser, tells the engine, and
+ * builds every screen in it. Switching in Settings loads the lists again and rebuilds the open
+ * screen, without starting Python again.
  */
 
+import {
+  type Lang,
+  applyLanguage,
+  browserStorage,
+  gameLanguage,
+  rememberLanguage,
+  t,
+} from "../i18n";
 import { startTour } from "./cube/tour";
 import { h, icon } from "./dom";
 import { createEngine } from "./engine";
@@ -56,7 +69,11 @@ const STARTING_SETTINGS: Settings = {
   coach: true,
   letters: true,
   speed: "normal",
+  language: "auto",
 };
+
+/** The website's localStorage, where the product page's language pick is kept. Not on desktop */
+const pageStorage = () => (__DESKTOP__ ? null : browserStorage());
 
 /** The game app: starts the engine, routes between screens, and keeps settings and progress */
 export class App {
@@ -68,6 +85,8 @@ export class App {
   /** The method's eight stages, in order */
   stages: Stage[] = [];
   engine!: Engine;
+  /** The language the screens and the engine use */
+  lang: Lang = "en";
   readonly sound = new Sound();
   readonly store: Store;
   readonly root: HTMLElement;
@@ -90,6 +109,12 @@ export class App {
 
   /** Starts Python, loads the saves and the content, and opens the screen in the URL */
   async start(): Promise<void> {
+    // A first guess, so the wait screen is already in the right language. The saved settings
+    // can still change it once the engine has read them
+    applyLanguage(
+      document,
+      gameLanguage(location.search, "auto", pageStorage(), navigator.languages),
+    );
     // On a first visit Python takes a few seconds to start. Meanwhile the cube plays the
     // coach's recorded tour, which needs no engine, so the wait already shows the game
     let tour: ReturnType<typeof startTour> | null = null;
@@ -111,7 +136,7 @@ export class App {
             "p",
             { class: "boot-status", role: "status" },
             h("span", { class: "boot-ring", "aria-hidden": "true" }),
-            "Starting the Python engine",
+            t().boot.starting,
           ),
         ),
       );
@@ -127,9 +152,10 @@ export class App {
         this.store.load("progress"),
         this.store.load("settings"),
       ]);
-      const [progress, settings, lessons, stages] = await Promise.all([
+      const settings = await this.engine.call("read_settings", savedSettings);
+      await this.pickLanguage(settings);
+      const [progress, lessons, stages] = await Promise.all([
         this.engine.call("read_progress", saved),
-        this.engine.call("read_settings", savedSettings),
         this.engine.call("lessons"),
         this.engine.call("stages"),
         this.refreshDay(),
@@ -137,14 +163,14 @@ export class App {
       this.progress = progress;
       this.lessons = lessons;
       this.stages = stages;
-      this.applySettings(settings);
+      this.applySettings(this.settings);
     } catch (error) {
       stopBoot();
       this.root.replaceChildren(
         h(
           "main",
           { class: "boot failed" },
-          h("h1", {}, "The game's Python engine didn't start"),
+          h("h1", {}, t().boot.failed),
           h(
             "p",
             { class: "boot-detail" },
@@ -157,7 +183,7 @@ export class App {
               type: "button",
               onclick: () => location.reload(),
             },
-            "Try again",
+            t().boot.retry,
           ),
         ),
       );
@@ -194,6 +220,27 @@ export class App {
     await this.store.save("progress", progress);
   }
 
+  /**
+   * Opens the game in another language: the engine and the screens switch, the lists are loaded
+   * again in it, and the open screen is built again. A game in progress starts over
+   */
+  async switchLanguage(lang: Lang): Promise<void> {
+    if (lang === this.lang) return;
+    this.updateSettings({ language: lang });
+    rememberLanguage(pageStorage(), lang);
+    await this.useLanguage(lang);
+    const [progress, lessons, stages] = await Promise.all([
+      this.engine.call("read_progress", this.progress),
+      this.engine.call("lessons"),
+      this.engine.call("stages"),
+    ]);
+    this.progress = progress;
+    this.lessons = lessons;
+    this.stages = stages;
+    this.day = "";
+    await this.route();
+  }
+
   /** Changes settings, saves them and tells the open screen */
   updateSettings(change: Partial<Settings>): void {
     this.applySettings({ ...this.settings, ...change });
@@ -213,16 +260,30 @@ export class App {
     return !matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  /** The link back to the product page, which only the website has */
+  /** The link back to the product page in the game's language, which only the website has */
   get homePage(): string | null {
-    return __DESKTOP__ ? null : new URL("../", location.href).href;
+    if (__DESKTOP__) return null;
+    return new URL(this.lang === "he" ? "../he/" : "../", location.href).href;
   }
 
   // --- Shared dialogs ---
 
-  /** The settings dialog: view, coach, letters, speed, sound and motion */
+  /** The settings dialog: view, coach, letters, speed, sound, motion and language */
   async openSettings(): Promise<void> {
     const current = this.settings;
+    const words = t().settings;
+    const label = (name: string) =>
+      (
+        ({
+          coach: words.coach,
+          letters: words.letters,
+          sound: words.sound,
+          view: words.view,
+          speed: words.speed,
+          motion: words.motion,
+          language: words.language,
+        }) as Record<string, string>
+      )[name] ?? name;
     const row = (label: string, control: HTMLElement, note?: string) =>
       h(
         "div",
@@ -241,7 +302,7 @@ export class App {
         class: "switch",
         name,
         checked,
-        "aria-label": name,
+        "aria-label": label(name),
       });
     const segmented = (
       name: string,
@@ -250,7 +311,7 @@ export class App {
     ) =>
       h(
         "div",
-        { class: "segmented", role: "radiogroup", "aria-label": name },
+        { class: "segmented", role: "radiogroup", "aria-label": label(name) },
         ...options.map(([key, text]) =>
           h(
             "label",
@@ -261,7 +322,11 @@ export class App {
               value: key,
               checked: value === key,
             }),
-            h("span", {}, text),
+            h(
+              "span",
+              { lang: key === "en" || key === "he" ? key : null },
+              text,
+            ),
           ),
         ),
       );
@@ -272,46 +337,47 @@ export class App {
       max: 1,
       step: 0.05,
       value: current.volume,
-      "aria-label": "Volume",
+      "aria-label": words.volume,
     });
     const body = h(
       "div",
       { class: "settings" },
       row(
-        "View",
+        words.view,
         segmented("view", current.view, [
           ["2d", "2D"],
           ["3d", "3D"],
         ]),
-        "3D needs WebGL",
+        words.viewNote,
       ),
+      row(words.coach, toggle("coach", current.coach), words.coachNote),
+      row(words.letters, toggle("letters", current.letters), words.lettersNote),
       row(
-        "Coach after each move",
-        toggle("coach", current.coach),
-        "Says how each move went, and why",
-      ),
-      row(
-        "Letters on the centers",
-        toggle("letters", current.letters),
-        "U R F D L B, to match the notation",
-      ),
-      row(
-        "Turn speed",
+        words.speed,
         segmented("speed", current.speed, [
-          ["slow", "Slow"],
-          ["normal", "Normal"],
-          ["fast", "Fast"],
+          ["slow", words.slow],
+          ["normal", words.normal],
+          ["fast", words.fast],
         ]),
       ),
-      row("Sound", toggle("sound", current.sound)),
-      row("Volume", volume),
+      row(words.sound, toggle("sound", current.sound)),
+      row(words.volume, volume),
       row(
-        "Motion",
+        words.motion,
         segmented("motion", current.motion, [
-          ["system", "System"],
-          ["full", "Full"],
-          ["reduced", "Reduced"],
+          ["system", words.system],
+          ["full", words.full],
+          ["reduced", words.reduced],
         ]),
+      ),
+      // Each language is named in itself, so it can be found by someone who can't read the other
+      row(
+        words.language,
+        segmented("language", this.lang, [
+          ["en", "English"],
+          ["he", "עברית"],
+        ]),
+        words.languageNote,
       ),
     );
     // Changes apply as they are made, so the board behind the dialog shows them at once
@@ -331,10 +397,15 @@ export class App {
       });
     });
     await showDialog(this.root, {
-      title: "Settings",
+      title: words.title,
       body,
-      actions: [{ value: "done", label: "Done", tone: "primary" }],
+      actions: [{ value: "done", label: words.done, tone: "primary" }],
     });
+    // The language changes once the dialog is closed, since the screens are built again
+    const picked = body.querySelector<HTMLInputElement>(
+      '[name="language"]:checked',
+    )?.value;
+    if (picked === "en" || picked === "he") await this.switchLanguage(picked);
   }
 
   /** About: versions, the source code, and the credit lines */
@@ -353,11 +424,7 @@ export class App {
         height: 44,
         alt: "",
       }),
-      h(
-        "p",
-        {},
-        "Learn to solve the 3x3 cube, one layer at a time, with a coach that explains every step. The rules, the method and the coach are written in Python.",
-      ),
+      h("p", {}, t().about.text),
       h(
         "dl",
         { class: "versions" },
@@ -374,15 +441,15 @@ export class App {
           target: "_blank",
           rel: "noopener noreferrer",
         },
-        "Source code on GitHub",
+        t().about.source,
         icon("external"),
       ),
       credit("about-credit"),
     );
     await showDialog(this.root, {
-      title: "About LayerLoop",
+      title: t().about.title,
       body,
-      actions: [{ value: "close", label: "Close", tone: "primary" }],
+      actions: [{ value: "close", label: t().about.close, tone: "primary" }],
     });
   }
 
@@ -392,6 +459,32 @@ export class App {
   }
 
   // --- Internals ---
+
+  /**
+   * Settles the language from the saved settings and tells the engine. A ?lang= link counts as
+   * a pick: it is saved like one, and taken out of the address
+   */
+  private async pickLanguage(settings: Settings): Promise<void> {
+    const lang = gameLanguage(
+      location.search,
+      settings.language,
+      pageStorage(),
+      navigator.languages,
+    );
+    this.settings = settings;
+    if (new URLSearchParams(location.search).has("lang")) {
+      this.settings = { ...settings, language: lang };
+      void this.store.save("settings", this.settings);
+      rememberLanguage(pageStorage(), lang);
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+    await this.useLanguage(lang);
+  }
+
+  private async useLanguage(lang: Lang): Promise<void> {
+    this.lang = await this.engine.call("set_language", lang);
+    applyLanguage(document, this.lang);
+  }
 
   private applySettings(settings: Settings): void {
     this.settings = settings;

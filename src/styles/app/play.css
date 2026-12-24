@@ -191,7 +191,7 @@
 }
 
 .coach-line .verdict {
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 /* The coach's next step: why, then its moves as chips */
@@ -289,7 +289,7 @@
 }
 
 .pad-move + .pad-move {
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .pad-move:hover:not(:disabled) {
@@ -318,7 +318,8 @@
   align-items: center;
   gap: 8px;
   height: 44px;
-  padding: 0 16px 0 12px;
+  padding-block: 0;
+  padding-inline: 12px 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--card-solid);

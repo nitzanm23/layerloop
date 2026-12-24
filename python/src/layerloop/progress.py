@@ -22,6 +22,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "coach": True,
     "letters": True,
     "speed": "normal",
+    # "auto" follows the browser or the system until the player picks English or Hebrew
+    "language": "auto",
 }
 
 
@@ -48,6 +50,7 @@ def read_settings(raw: object) -> dict[str, Any]:
         "coach": lambda v: isinstance(v, bool),
         "letters": lambda v: isinstance(v, bool),
         "speed": lambda v: v in ("slow", "normal", "fast"),
+        "language": lambda v: v in ("auto", "en", "he"),
     }
     return {
         key: saved[key] if key in saved and check(saved[key]) else DEFAULT_SETTINGS[key]

@@ -3,6 +3,7 @@
 The session keeps the coach's view up to date as the player turns. For a puzzle that is the
 exact fewest moves left. For a whole solve it is the method's route from the current cube,
 planned again whenever a move leaves it. Undo puts back the cube and the route as they were.
+The coach, the route and the review write in the session's language.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from .coach import Hint, Report
 from .cube import MOVES, State, inverse, is_solved, turn
 from .puzzles import Game, reference
 from .review import GameLog, Review, review
+from .words import Language, say
 
 
 @dataclass
@@ -31,6 +33,7 @@ class Session:
     """The game in progress."""
 
     game: Game
+    lang: Language = "en"
     state: State = field(init=False)
     record: list[Played] = field(default_factory=list)
     undone: list[Played] = field(default_factory=list)
@@ -45,7 +48,7 @@ class Session:
     def __post_init__(self) -> None:
         self.state = self.game.start
         if self.game.coach == "route":
-            self.route = method.plan(self.state, self.game.goal)
+            self.route = method.plan(self.state, self.game.goal, self.lang)
         self.mark = coach.progress_mark(self.state)
 
     # --- What the screen reads ---
@@ -92,18 +95,18 @@ class Session:
         if move not in MOVES:
             raise ValueError(f"{move!r} is not a move: use U R F D L B, with ' or 2")
         if self.solved:
-            raise ValueError("This game is solved. Start over to play it again.")
+            raise ValueError(say(self.lang, "game_solved"))
         previous = self.record[-1].report.move if self.record else None
         before, route, mark = self.state, self.route, self.mark
         if self.route is not None:
             report, self.route = coach.judge_route(
-                self.state, move, self.route, previous, self.game.goal
+                self.state, move, self.route, previous, self.game.goal, self.lang
             )
         else:
-            report = coach.judge_exact(self.state, move, previous)
+            report = coach.judge_exact(self.state, move, previous, self.lang)
         self.state = turn(self.state, move)
         if self.game.coach == "route":
-            progress, self.mark = coach.progress_message(self.state, self.mark)
+            progress, self.mark = coach.progress_message(self.state, self.mark, self.lang)
             if progress and report.verdict != "undo":
                 report = replace(report, message=progress)
         self.record.append(Played(report, before, route, mark))
@@ -129,7 +132,7 @@ class Session:
         self.mark = max(played.mark, coach.progress_mark(self.state))
         if played.route is not None:
             self.route = coach.judge_route(
-                played.before, played.report.move, played.route, None, self.game.goal
+                played.before, played.report.move, played.route, None, self.game.goal, self.lang
             )[1]
         self.record.append(played)
         return played.report
@@ -140,7 +143,7 @@ class Session:
             return None
         if self.route is not None:
             return coach.hint_route(self.state, self.route)
-        found = coach.hint_exact(self.state)
+        found = coach.hint_exact(self.state, self.lang)
         if found is None and self.record:
             # Out of the exact search's reach: the way back is to take moves back
             last = self.record[-1].report.move
@@ -148,8 +151,7 @@ class Session:
             return Hint(
                 back,
                 self.left,
-                f"The cube is more than {search.REACH} moves from solved, beyond what the coach "
-                f"can count exactly. {back} takes back {last}.",
+                say(self.lang, "far_back", reach=search.REACH, back=back, last=last),
                 (back,),
                 len(method.STAGES),
                 (),
@@ -176,7 +178,11 @@ class Session:
         self.state = self.game.start
         self.record.clear()
         self.undone.clear()
-        self.route = method.plan(self.state, self.game.goal) if self.game.coach == "route" else None
+        self.route = (
+            method.plan(self.state, self.game.goal, self.lang)
+            if self.game.coach == "route"
+            else None
+        )
         self.hints = self.undos = 0
         self.watched = False
         self.mark = coach.progress_mark(self.state)
@@ -196,7 +202,7 @@ class Session:
 
     def review(self) -> Review:
         """The review of the game so far."""
-        return review(self.log())
+        return review(self.log(), self.lang)
 
     def stage(self) -> tuple[int, int, int]:
         """The stage the solve is working on, and how many of its four pieces are done now.

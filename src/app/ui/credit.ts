@@ -6,6 +6,7 @@
  * The web game shows them on its home screen, and both apps show them in About.
  */
 
+import { t } from "../../i18n";
 import { h } from "../dom";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -41,11 +42,11 @@ export function credit(
           alt: "",
         })
       : null,
-    h("p", {}, "Desktop and browser game · Portfolio demonstration"),
+    h("p", {}, t().credit.kind),
     h(
       "p",
       {},
-      `© ${year} LayerLoop. Built by `,
+      t().credit.built(year),
       h(
         "a",
         {

@@ -6,7 +6,7 @@ playing without hints or undo (10). Speed never counts. The reference is the exa
 for a puzzle and the coach's route for a whole solve, and the review says which.
 
 Stars follow the moves: three for the reference or better without hints, two within a quarter
-more, one for solving.
+more, one for solving. The words come in the player's language, from words.py.
 """
 
 from __future__ import annotations
@@ -14,7 +14,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from .coach import Report, plural
+from .coach import Report
+from .words import Language, counted, moves_text, say
 
 
 @dataclass
@@ -50,6 +51,8 @@ class Review:
     reference: int
     # "fewest moves" or "the coach's route", as the parts and headline name it
     reference_name: str
+    # "exact" or "route": which coach the reference comes from, whatever the language
+    coach: str
     parts: list[ScorePart]
     headline: str
     notes: list[str]
@@ -65,33 +68,38 @@ def reversals(log: GameLog) -> int:
     return sum(1 for report in log.reports if report.verdict == "undo")
 
 
-def review(log: GameLog) -> Review:
+def review(log: GameLog, lang: Language = "en") -> Review:
     """Scores a game and writes notes from its moves."""
     moves = len(log.reports)
-    name = "fewest moves" if log.coach == "exact" else "the coach's route"
+    name = say(lang, "fewest_moves" if log.coach == "exact" else "coach_route")
     economy = min(1.0, log.reference / max(1, moves)) if log.solved else 0.0
     taken_back = reversals(log)
     focus = (moves - taken_back) / moves if moves else 0.0
     support = log.hints + log.undos
     parts = [
-        ScorePart("Solved", 30 if log.solved else 0, 30, "30 for reaching the goal"),
+        ScorePart(say(lang, "part_solved"), 30 if log.solved else 0, 30, say(lang, "rule_solved")),
         ScorePart(
-            "Economy",
+            say(lang, "part_economy"),
             round_half_up(40 * economy),
             40,
-            f"40 × {name} ÷ your moves, at most 40 ({log.reference} ÷ {moves})",
+            say(lang, "rule_economy", name=name, reference=log.reference, moves=moves),
         ),
         ScorePart(
-            "Focus",
+            say(lang, "part_focus"),
             round_half_up(20 * focus) if log.solved else 0,
             20,
-            f"20 × moves not taken straight back ÷ moves ({taken_back} taken back)",
+            say(lang, "rule_focus", taken=taken_back),
         ),
         ScorePart(
-            "On your own",
+            say(lang, "part_own"),
             round_half_up(10 / (1 + support)) if log.solved else 0,
             10,
-            f"10 ÷ (1 + hints + undos) ({plural(log.hints, 'hint')}, {plural(log.undos, 'undo')})",
+            say(
+                lang,
+                "rule_own",
+                hints=counted(lang, log.hints, "hint"),
+                undos=counted(lang, log.undos, "undo"),
+            ),
         ),
     ]
     if not log.solved:
@@ -108,39 +116,32 @@ def review(log: GameLog) -> Review:
         moves=moves,
         reference=log.reference,
         reference_name=name,
+        coach=log.coach,
         parts=parts,
-        headline=headline(log, moves, stars),
-        notes=notes(log, moves),
+        headline=headline(log, moves, stars, lang),
+        notes=notes(log, moves, lang),
     )
 
 
-def headline(log: GameLog, moves: int, stars: int) -> str:
+def headline(log: GameLog, moves: int, stars: int, lang: Language = "en") -> str:
     """The one line at the top of the review."""
     if not log.solved:
-        return "Not solved yet. The review covers the moves so far."
+        return say(lang, "not_solved")
+    reference = log.reference
     if log.coach == "exact":
-        if moves == log.reference and log.hints == 0:
-            return f"A perfect solve: {plural(moves, 'move')}, the fewest possible."
-        if moves == log.reference:
-            return f"Solved in the fewest moves, {moves}, with {plural(log.hints, 'hint')}."
-        return (
-            f"Solved in {moves} moves, {moves - log.reference} more than the fewest "
-            f"({log.reference})."
-        )
-    if moves < log.reference:
-        return (
-            f"Solved in {moves} moves, {log.reference - moves} fewer than the coach's route "
-            f"({log.reference})."
-        )
-    if moves == log.reference:
-        return f"Solved in {moves} moves, exactly the coach's route."
-    return (
-        f"Solved in {moves} moves, {moves - log.reference} more than the coach's route "
-        f"({log.reference})."
-    )
+        if moves == reference and log.hints == 0:
+            return say(lang, "perfect", moves=counted(lang, moves, "move"))
+        if moves == reference:
+            return say(lang, "fewest", count=moves, hints=counted(lang, log.hints, "hint"))
+        return say(lang, "more_fewest", count=moves, extra=moves - reference, reference=reference)
+    if moves < reference:
+        return say(lang, "fewer_route", count=moves, extra=reference - moves, reference=reference)
+    if moves == reference:
+        return say(lang, "exact_route", count=moves)
+    return say(lang, "more_route", count=moves, extra=moves - reference, reference=reference)
 
 
-def notes(log: GameLog, moves: int) -> list[str]:
+def notes(log: GameLog, moves: int, lang: Language = "en") -> list[str]:
     """Up to four short notes from this game's moves."""
     result = []
     detours = [r for r in log.reports if r.verdict in ("detour", "far")]
@@ -148,32 +149,24 @@ def notes(log: GameLog, moves: int) -> list[str]:
         first = detours[0]
         number = log.reports.index(first) + 1
         result.append(
-            f"The first detour was move {number}, {first.move}. "
-            f"It added {plural(first.extra, 'move')}."
+            say(
+                lang,
+                "first_detour",
+                number=number,
+                move=moves_text(lang, first.move),
+                added=counted(lang, first.extra, "move"),
+            )
         )
     off = sum(1 for r in log.reports if r.verdict == "off")
     if off and log.coach == "route":
-        result.append(
-            f"{plural(off, 'move')} left the coach's route. That is fine: the method is one way, "
-            "and the review compares the whole solve, not each move."
-        )
+        result.append(say(lang, "left_route", moves=counted(lang, off, "move_times")))
     taken_back = reversals(log)
     if taken_back:
-        result.append(
-            f"{plural(taken_back, 'move')} took back the move before. "
-            "Undo does the same for free, and keeps the count honest."
-        )
+        result.append(say(lang, "reversals", moves=counted(lang, taken_back, "move_times")))
     if log.hints:
-        result.append(
-            "Hints are there to learn from. Next time, say the next move to yourself before you "
-            "ask."
-        )
+        result.append(say(lang, "hints"))
     if log.solved and moves <= log.reference and log.hints == 0:
-        result.append(
-            "Next step: a longer puzzle, or a free solve with the method."
-            if log.coach == "exact"
-            else "Next step: try a free solve, where the coach stays quiet until you ask."
-        )
+        result.append(say(lang, "next_longer" if log.coach == "exact" else "next_free"))
     if not result and moves:
-        result.append("Most moves were on the coach's way. Aim for no detours next time.")
+        result.append(say(lang, "mostly"))
     return result[:4]

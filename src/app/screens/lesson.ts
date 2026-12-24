@@ -9,6 +9,7 @@
  * of moves earn the lesson's stars.
  */
 
+import { t } from "../../i18n";
 import type { App, Screen } from "../app";
 import { applyMove } from "../cube/geometry";
 import { Net2D } from "../cube/net2d";
@@ -56,8 +57,9 @@ class LessonPlayer {
     this.app = app;
     this.lesson = lesson;
     const number = app.lessons.indexOf(lesson) + 1;
+    const words = t().lesson;
     this.body = h("div", { class: "lesson-body" });
-    this.dots = h("ol", { class: "step-dots", "aria-label": "Steps" });
+    this.dots = h("ol", { class: "step-dots", "aria-label": words.steps });
     this.back = h(
       "button",
       {
@@ -66,7 +68,7 @@ class LessonPlayer {
         onclick: () => this.go(this.index - 1),
       },
       icon("back"),
-      "Back",
+      words.back,
     );
     this.next = h("button", {
       class: "button primary",
@@ -83,7 +85,7 @@ class LessonPlayer {
           "a",
           { class: "bar-button labelled", href: "#/academy" },
           icon("back"),
-          h("span", {}, "Academy"),
+          h("span", {}, words.academy),
         ),
         h(
           "div",
@@ -91,7 +93,7 @@ class LessonPlayer {
           h(
             "p",
             { class: "lesson-kicker" },
-            `Lesson ${number} of ${app.lessons.length}`,
+            words.of(number, app.lessons.length),
           ),
           h("h1", { tabindex: -1 }, lesson.title),
         ),
@@ -100,7 +102,7 @@ class LessonPlayer {
       this.body,
       h(
         "nav",
-        { class: "lesson-nav", "aria-label": "Lesson steps" },
+        { class: "lesson-nav", "aria-label": words.nav },
         this.back,
         this.next,
       ),
@@ -135,7 +137,11 @@ class LessonPlayer {
             class: i === index ? "current" : i < index ? "seen" : "",
             "aria-current": i === index ? "step" : undefined,
           },
-          h("span", { class: "visually-hidden" }, `Step ${i + 1}: ${s.kind}`),
+          h(
+            "span",
+            { class: "visually-hidden" },
+            t().lesson.stepDot(i + 1, t().lesson.kinds[s.kind]),
+          ),
         ),
       ),
     );
@@ -150,8 +156,13 @@ class LessonPlayer {
     const blocked =
       (step.kind === "task" && !this.solved) ||
       (step.kind === "quiz" && !this.answered);
+    const words = t().lesson;
     this.next.replaceChildren(
-      last ? "Finish" : step.kind === "task" && !this.solved ? "Skip" : "Next",
+      last
+        ? words.finish
+        : step.kind === "task" && !this.solved
+          ? words.skip
+          : words.next,
       icon(last ? "check" : "next"),
     );
     // The task can be skipped, but a lesson only finishes with its task solved and its
@@ -201,13 +212,13 @@ class LessonPlayer {
       "button",
       { class: "button", type: "button" },
       icon("next"),
-      "One move",
+      t().lesson.oneMove,
     );
     const again = h(
       "button",
       { class: "button", type: "button" },
       icon("restart"),
-      "Again",
+      t().lesson.again,
     );
     const moves = step.segments.flatMap((segment, index) =>
       segment.moves.map((move) => ({ move, segment: index })),
@@ -244,7 +255,7 @@ class LessonPlayer {
             segment.moves.length
               ? h(
                   "ol",
-                  { class: "chips", "aria-label": "Moves" },
+                  { class: "chips", "aria-label": t().lesson.moves },
                   ...segment.moves.map((move, i) =>
                     h(
                       "li",
@@ -259,12 +270,19 @@ class LessonPlayer {
           );
         }),
       );
+      const words = t().lesson;
       caption.textContent = finished
-        ? "That's the whole demonstration. Play it again, or go on to try it yourself."
+        ? words.watched
         : step.segments[current]!.caption;
       play.replaceChildren(
         icon(running ? "stop" : "play"),
-        running ? "Pause" : finished ? "Done" : at ? "Play on" : "Play",
+        running
+          ? words.pause
+          : finished
+            ? words.done
+            : at
+              ? words.playOn
+              : words.play,
       );
       play.disabled = finished;
       one.disabled = finished || running;
@@ -347,21 +365,21 @@ class LessonPlayer {
 
   private task(step: TaskStep): void {
     const note = h("p", { class: "task-note", "aria-live": "polite" });
+    const words = t().lesson;
     const screen = new PlayScreen(this.app, step.game, {
       lesson: true,
       onSolved: (result, watched) => {
         if (watched) {
-          note.textContent =
-            "The coach finished it. Start over and do it yourself to complete the task.";
+          note.textContent = words.coachFinished;
           return;
         }
         this.solved = true;
         this.fewest = this.fewest || result.moves <= result.reference;
         note.textContent = step.fewest
           ? result.moves <= result.reference
-            ? `Done in ${result.moves} moves, within the coach's ${result.reference}. Task complete.`
-            : `Done in ${result.moves} moves. The coach needed ${result.reference}: start over to try for it, or go on.`
-          : `Done in ${result.moves} moves. Task complete.`;
+            ? words.within(result.moves, result.reference)
+            : words.over(result.moves, result.reference)
+          : words.taskDone(result.moves);
         this.updateNext();
       },
     });
@@ -399,10 +417,8 @@ class LessonPlayer {
               options.forEach((button) => (button.disabled = true));
             }
             feedback.replaceChildren(
-              h("strong", {}, right ? "Right. " : "Not quite. "),
-              right
-                ? step.explanation
-                : "Look at the rule again and try another answer.",
+              h("strong", {}, right ? t().lesson.right : t().lesson.wrong),
+              right ? step.explanation : t().lesson.tryAgain,
             );
             this.updateNext();
           },
@@ -440,30 +456,23 @@ class LessonPlayer {
     const lessons = this.app.lessons;
     const index = lessons.indexOf(this.lesson);
     const following = lessons[index + 1];
+    const words = t().lesson;
     this.body.replaceChildren(
       h(
         "article",
         { class: "lesson-done" },
-        h("h2", { tabindex: -1 }, "Lesson complete"),
+        h("h2", { tabindex: -1 }, words.complete),
         stars(earned),
         h(
           "ul",
           { class: "earned" },
-          h("li", {}, "One star for finishing the lesson."),
+          h("li", {}, words.starFinish),
           h(
             "li",
             {},
-            this.firstAnswer
-              ? "One star for getting the question right the first time."
-              : "The first answer was wrong, so no star for the question. Retake the lesson to earn it.",
+            this.firstAnswer ? words.starQuestion : words.noStarQuestion,
           ),
-          h(
-            "li",
-            {},
-            this.fewest
-              ? "One star for doing the task within the coach's number of moves."
-              : "No star for the task: it took more moves than the coach's.",
-          ),
+          h("li", {}, this.fewest ? words.starTask : words.noStarTask),
         ),
         h(
           "div",
@@ -472,16 +481,16 @@ class LessonPlayer {
             ? h(
                 "a",
                 { class: "button primary", href: `#/academy/${following.id}` },
-                `Lesson ${index + 2}: ${following.title}`,
+                words.following(index + 2, following.title),
                 icon("next"),
               )
             : h(
                 "a",
                 { class: "button primary", href: "#/new/guided" },
-                "Put it to work: a guided solve",
+                words.toGuided,
                 icon("next"),
               ),
-          h("a", { class: "button", href: "#/academy" }, "All lessons"),
+          h("a", { class: "button", href: "#/academy" }, words.all),
         ),
       ),
     );

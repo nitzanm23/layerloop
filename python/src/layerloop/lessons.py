@@ -8,16 +8,22 @@ everyone and always shows the case the lesson is about.
 
 Stars: one for finishing, one for the first answer to the question being right, and one for
 doing the task in the coach's number of moves or fewer.
+
+The lessons are written here in English. all_lessons() gives them in the player's language: the
+demonstrations' captions come from the method in that language, and the Hebrew words from
+lessons_he.py are laid over the same steps.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cache
 
 from . import method
 from .cube import SOLVED, parse, scramble, turn_all
+from .lessons_he import HEBREW
 from .puzzles import SCRAMBLE_LENGTH, Game
+from .words import Language, say
 
 # The scramble every stage lesson starts from, chosen so each stage shows its usual cases
 LESSON_SEED = 2038
@@ -74,9 +80,9 @@ def lesson_stars(first_answer_right: bool, task_in_fewest: bool) -> int:
 
 
 @cache
-def _route() -> tuple[tuple[str, ...], tuple[method.Step, ...]]:
+def _route(lang: Language = "en") -> tuple[tuple[str, ...], tuple[method.Step, ...]]:
     moves = tuple(scramble(LESSON_SEED, SCRAMBLE_LENGTH))
-    return moves, tuple(method.plan(turn_all(SOLVED, moves)))
+    return moves, tuple(method.plan(turn_all(SOLVED, moves), lang=lang))
 
 
 def before_stage(stage: str) -> tuple[str, ...]:
@@ -91,9 +97,11 @@ def before_stage(stage: str) -> tuple[str, ...]:
     return tuple(played)
 
 
-def stage_segments(stage: str, limit: int = 4) -> tuple[tuple[str, ...], tuple[Segment, ...]]:
+def stage_segments(
+    stage: str, limit: int = 4, lang: Language = "en"
+) -> tuple[tuple[str, ...], tuple[Segment, ...]]:
     """The lesson cube before a stage, and that stage's steps as captioned segments."""
-    _, route = _route()
+    _, route = _route(lang)
     index = method.STAGE_INDEX[stage]
     setup = before_stage(stage)
     steps = [step for step in route if step.stage == index][:limit]
@@ -112,10 +120,10 @@ def stage_game(stage: str, title: str) -> Game:
     )
 
 
-def _loop_segments() -> tuple[Segment, ...]:
+def _loop_segments(lang: Language) -> tuple[Segment, ...]:
     loop = tuple(parse("R U R' U'"))
     return tuple(
-        Segment(loop, f"R U R' U', {n} of 6." + (" Solved again." if n == 6 else ""))
+        Segment(loop, say(lang, "loop_step", n=n) + (say(lang, "loop_again") if n == 6 else ""))
         for n in range(1, 7)
     )
 
@@ -124,16 +132,36 @@ def _loop_segments() -> tuple[Segment, ...]:
 
 
 @cache
-def all_lessons() -> tuple[Lesson, ...]:
-    """Every lesson, in order. Built once, since each one plays part of the method's route."""
-    daisy_setup, daisy_steps = stage_segments("daisy")
-    _, cross_steps = stage_segments("cross")
-    corner_setup, corner_steps = stage_segments("corners", 2)
-    middle_setup, middle_steps = stage_segments("middle", 2)
-    yellow_setup, yellow_steps = stage_segments("yellow-cross")
-    edges_setup, edges_steps = stage_segments("yellow-edges")
-    _, places_steps = stage_segments("corner-places")
-    turns_setup, turns_steps = stage_segments("corner-turns", 8)
+def all_lessons(lang: Language = "en") -> tuple[Lesson, ...]:
+    """Every lesson, in order, in a language. Built once per language, since each one plays
+    part of the method's route."""
+    lessons = _lessons(lang)
+    if lang == "en":
+        return lessons
+    return tuple(
+        replace(
+            lesson,
+            title=HEBREW[lesson.id]["title"],
+            summary=HEBREW[lesson.id]["summary"],
+            steps=tuple(
+                replace(step, **words)
+                for step, words in zip(lesson.steps, HEBREW[lesson.id]["steps"], strict=True)
+            ),
+        )
+        for lesson in lessons
+    )
+
+
+def _lessons(lang: Language) -> tuple[Lesson, ...]:
+    """The lessons in English, with the demonstrations captioned in the language."""
+    daisy_setup, daisy_steps = stage_segments("daisy", lang=lang)
+    _, cross_steps = stage_segments("cross", lang=lang)
+    corner_setup, corner_steps = stage_segments("corners", 2, lang)
+    middle_setup, middle_steps = stage_segments("middle", 2, lang)
+    yellow_setup, yellow_steps = stage_segments("yellow-cross", lang=lang)
+    edges_setup, edges_steps = stage_segments("yellow-edges", lang=lang)
+    _, places_steps = stage_segments("corner-places", lang=lang)
+    turns_setup, turns_steps = stage_segments("corner-turns", 8, lang)
     return (
         Lesson(
             "loop",
@@ -157,7 +185,7 @@ def all_lessons() -> tuple[Lesson, ...]:
                     "The loop",
                     ("Four turns, R U R' U', played six times.",),
                     setup=(),
-                    segments=_loop_segments(),
+                    segments=_loop_segments(lang),
                 ),
                 Step(
                     "read",
@@ -496,6 +524,15 @@ def all_lessons() -> tuple[Lesson, ...]:
             ),
         ),
     )
+
+
+def lesson_task_title(game_id: str, lang: Language = "en") -> str | None:
+    """The title of the lesson task a game is, in a language, or None for any other game."""
+    for lesson in all_lessons(lang):
+        for step in lesson.steps:
+            if step.game is not None and step.game.id == game_id:
+                return step.title
+    return None
 
 
 def lesson_game(game_id: str) -> Game | None:

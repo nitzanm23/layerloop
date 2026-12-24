@@ -5,6 +5,7 @@
       "startServerReadyPattern": "Local",
       "url": [
         "http://localhost:4173/layerloop/",
+        "http://localhost:4173/layerloop/he/",
         "http://localhost:4173/layerloop/app/"
       ],
       "numberOfRuns": 3

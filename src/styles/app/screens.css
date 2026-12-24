@@ -26,7 +26,8 @@
 }
 
 .bar-button.labelled {
-  padding: 0 16px 0 12px;
+  padding-block: 0;
+  padding-inline: 12px 16px;
 }
 
 .bar-spacer {
@@ -114,7 +115,7 @@
     var(--card);
   color: var(--text);
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   transition:
     transform 0.2s,
@@ -449,8 +450,8 @@ a.tile:hover {
 .watch-caption {
   min-height: 3em;
   margin-top: 12px;
-  padding-left: 14px;
-  border-left: 3px solid var(--signal);
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--signal);
   color: var(--text);
 }
 
@@ -482,19 +483,19 @@ a.tile:hover {
   display: grid;
   gap: 8px;
   padding: 10px 14px;
-  border-left: 3px solid var(--line);
+  border-inline-start: 3px solid var(--line);
   color: var(--text-faint);
   font-size: 0.95rem;
 }
 
 .segment.now {
-  border-left-color: var(--signal);
+  border-inline-start-color: var(--signal);
   background: var(--card);
   color: var(--text);
 }
 
 .segment.done {
-  border-left-color: var(--ink);
+  border-inline-start-color: var(--ink);
   color: var(--text-soft);
 }
 
@@ -539,7 +540,7 @@ a.tile:hover {
   border-radius: 14px;
   background: var(--tint);
   font-weight: 600;
-  text-align: left;
+  text-align: start;
 }
 
 .quiz-option:hover:not(:disabled) {
@@ -592,9 +593,17 @@ a.tile:hover {
 }
 
 .earned li {
-  padding-left: 18px;
+  padding-inline-start: 18px;
   background: radial-gradient(
     circle at 5px 0.7em,
+    var(--signal) 3px,
+    transparent 3.5px
+  );
+}
+
+.earned li:dir(rtl) {
+  background: radial-gradient(
+    circle at calc(100% - 5px) 0.7em,
     var(--signal) 3px,
     transparent 3.5px
   );

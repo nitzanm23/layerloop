@@ -218,3 +218,54 @@ describe("playing", () => {
     );
   });
 });
+
+describe("in Hebrew", () => {
+  const hebrew = () =>
+    localStorage.setItem(
+      STORAGE_KEYS.settings,
+      JSON.stringify({ view: "2d", motion: "reduced", language: "he" }),
+    );
+
+  afterEach(() => {
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+  });
+
+  it("opens in the language saved in the settings, right to left, engine included", async () => {
+    hebrew();
+    const app = await startApp("#/");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(text("h1")).toBe("פותרים את הקובייה, שכבה אחרי שכבה.");
+    expect(app.catalog.puzzles[2]?.title).toBe("חידה 3: חצאי סיבובים");
+    expect(app.lessons[0]?.title).toBe("סיבובים והלולאה");
+    expect(app.stages[0]?.name).toBe("חיננית");
+    expect(text(".home-footer")).toContain("הדגמה לתיק עבודות");
+  });
+
+  it("has the coach speak Hebrew in a game, with the moves kept in notation", async () => {
+    hebrew();
+    await startApp("#/play/puzzle-1");
+    await until(() => !!document.querySelector(".pad-move:not(:disabled)"));
+    expect(text(".play-title p")).toBe("הכי מעט מהלכים: 2");
+    press("r");
+    await until(() => !!document.querySelector(".trace .mark-detour"));
+    expect(text(".coach-line")).toContain("עיקוף");
+    expect(
+      document.querySelector('[data-move="R\'"]')?.getAttribute("aria-label"),
+    ).toBe("סיבוב R'");
+  });
+
+  it("switches language from Settings, and remembers it for the product page", async () => {
+    const app = await startApp("#/academy");
+    await until(() => document.querySelectorAll(".lesson-card").length === 8);
+    await app.switchLanguage("he");
+    await until(() => text("h1") === "האקדמיה");
+    expect(text(".lesson-card .lesson-title")).toBe("סיבובים והלולאה");
+    expect(app.settings.language).toBe("he");
+    expect(localStorage.getItem("layerloop:lang:v1")).toBe("he");
+    expect(
+      JSON.parse(localStorage.getItem(STORAGE_KEYS.settings)!).language,
+    ).toBe("he");
+    expect(app.homePage).toMatch(/\/he\/$/);
+  });
+});
