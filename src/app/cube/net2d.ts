@@ -27,7 +27,7 @@ const GAP = 4;
 const FACE = CELL * 3;
 const SPACE = 10;
 
-/** Where each face sits in the net, in face widths */
+/** Where each face sits in the net, in face widths. */
 const PLACES: Record<string, [number, number]> = {
   U: [1, 0],
   L: [0, 1],
@@ -50,13 +50,13 @@ const el = <K extends keyof SVGElementTagNameMap>(
   return node;
 };
 
-/** The top-left corner of a face in the net */
+/** The top-left corner of a face in the net. */
 const origin = (face: string): [number, number] => {
   const [x, y] = PLACES[face]!;
   return [x * (FACE + SPACE), y * (FACE + SPACE)];
 };
 
-/** The 2D view, drawn in SVG */
+/** The 2D view, drawn in SVG. */
 export class Net2D implements CubeView {
   readonly element: HTMLElement;
   onMove: ((move: string) => void) | null = null;
@@ -152,7 +152,7 @@ export class Net2D implements CubeView {
     const spin = this.faces.get(face)!.querySelector<SVGGElement>(".net-spin")!;
     const angle = [0, 90, 180, -90][quarters(move)]!;
     const duration = this.speed * (quarters(move) === 2 ? 1.5 : 1);
-    // The stickers around the face change color too: the strips of its neighbors
+    // The stickers around the face change color too: the strips of its neighbors.
     const strips = this.stickers.filter(
       (_, sticker) => faceOf(sticker) !== face && inLayer(sticker, face),
     );
@@ -191,7 +191,7 @@ export class Net2D implements CubeView {
     const cx = x + FACE / 2;
     const cy = y + FACE / 2;
     // A three-quarter ring over the face's middle stickers, its head pointing the way the face
-    // turns. In the SVG, angles grow clockwise, since y points down
+    // turns. In the SVG, angles grow clockwise, since y points down.
     const r = FACE * 0.3;
     const back = move.endsWith("'");
     const start = -45;
@@ -201,7 +201,7 @@ export class Net2D implements CubeView {
       cy + radius * Math.sin((deg * Math.PI) / 180),
     ];
     const [sx, sy] = point(start);
-    // The ring stops short of the head, so the head's tip lands where the ring would end
+    // The ring stops short of the head, so the head's tip lands where the ring would end.
     const [ex, ey] = point(back ? end + 14 : end - 14);
     const d = `M${sx} ${sy} A${r} ${r} 0 1 ${back ? 0 : 1} ${ex} ${ey}`;
     const halo = el("path", { class: "net-arrow-halo", d });
@@ -252,7 +252,7 @@ export class Net2D implements CubeView {
     if (!drag || drag.id !== event.pointerId) return;
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
-    // A short drag is a slip, not a turn
+    // A short drag is a slip, not a turn.
     if (Math.hypot(dx, dy) < 18) return;
     this.drag = null;
     const move = moveFromDrag(drag.sticker, dx, dy);

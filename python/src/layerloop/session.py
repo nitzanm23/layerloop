@@ -40,9 +40,9 @@ class Session:
     route: list[method.Step] | None = None
     hints: int = 0
     undos: int = 0
-    # "Show me" played some of it, so a solve doesn't count
+    # "Show me" played some of it, so a solve doesn't count.
     watched: bool = False
-    # The furthest the method has come, which progress lines are measured against
+    # The furthest the method has come, which progress lines are measured against.
     mark: coach.Mark = (0, 0)
 
     def __post_init__(self) -> None:
@@ -52,7 +52,6 @@ class Session:
         self.mark = coach.progress_mark(self.state)
 
     # --- What the screen reads ---
-
     @property
     def moves(self) -> int:
         """Moves made so far."""
@@ -89,7 +88,6 @@ class Session:
         return [played.report for played in self.record]
 
     # --- Playing ---
-
     def turn(self, move: str) -> Report:
         """Plays one move and returns the coach's verdict on it."""
         if move not in MOVES:
@@ -145,7 +143,7 @@ class Session:
             return coach.hint_route(self.state, self.route)
         found = coach.hint_exact(self.state, self.lang)
         if found is None and self.record:
-            # Out of the exact search's reach: the way back is to take moves back
+            # Out of the exact search's reach: the way back is to take moves back.
             last = self.record[-1].report.move
             back = inverse(last)
             return Hint(
@@ -188,7 +186,6 @@ class Session:
         self.mark = coach.progress_mark(self.state)
 
     # --- The review ---
-
     def log(self) -> GameLog:
         """What happened so far, for the review."""
         return GameLog(

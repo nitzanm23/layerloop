@@ -34,7 +34,7 @@ def test_every_template_has_a_hebrew_partner_with_the_same_values() -> None:
     assert NOUNS["en"].keys() == NOUNS["he"].keys()
     assert len(PUZZLE_NAMES["he"]) == len(PUZZLE_NAMES["en"]) == len(PUZZLES)
     for key, english in TEXT["en"].items():
-        # English starts some sentences with a capital (Edge, Corner). Hebrew has none
+        # English starts some sentences with a capital (Edge, Corner). Hebrew has none.
         lower = {name.lower() for name in fields(english)}
         assert fields(TEXT["he"][key]) <= fields(english) | lower, key
         assert HEBREW_LETTER.search(TEXT["he"][key]), key
@@ -54,7 +54,7 @@ def test_the_whole_route_reads_in_hebrew_with_the_same_moves() -> None:
     assert [step.moves for step in english] == [step.moves for step in hebrew]
     for step in hebrew:
         assert HEBREW_LETTER.search(step.text), step.text
-        # Only move letters and color-free notation may stay Latin
+        # Only move letters and color-free notation may stay Latin.
         assert not LATIN_WORD.search(step.text), step.text
     assert method.stage_name(0, "he") == "חיננית"
 

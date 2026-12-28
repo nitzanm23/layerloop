@@ -22,9 +22,9 @@ from .api import DesktopApi
 from .store import Store
 
 UI = Path(__file__).parent / "ui"
-# The app icon, for the Dock when LayerLoop runs from the source, and for Linux windows
+# The app icon, for the Dock when LayerLoop runs from the source, and for Linux windows.
 ICON = Path(__file__).parent / "icon.png"
-# The game's paper color, so the window never flashes another color while the page loads
+# The game's paper color, so the window never flashes another color while the page loads.
 BACKGROUND = "#ECEEF1"
 
 
@@ -43,7 +43,7 @@ def brand_macos() -> bool:
         from Foundation import NSBundle
     except ImportError:
         return False
-    # The menu bar reads the name when the application starts, so it is set first
+    # The menu bar reads the name when the application starts, so it is set first.
     info = NSBundle.mainBundle().infoDictionary()
     if info is not None:
         info["CFBundleName"] = "LayerLoop"
@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--debug", action="store_true", help="open the web inspector")
     parser.add_argument("--ui", help="load the game from this address, such as a dev server")
     parser.add_argument("--data", type=Path, help="keep the save files in this folder")
-    # macOS passes -psn_... when an app is opened from Finder, which argparse would reject
+    # macOS passes -psn_... when an app is opened from Finder, which argparse would reject.
     args, _ = parser.parse_known_args(argv)
 
     if args.self_test:
@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
         min_size=(900, 620),
         background_color=BACKGROUND,
     )
-    # The icon here is for Linux. macOS and Windows take theirs from the app or brand_macos()
+    # The icon here is for Linux. macOS and Windows take theirs from the app or brand_macos().
     webview.start(debug=args.debug, http_server=True, icon=str(ICON))
     return 0
 

@@ -11,7 +11,7 @@ import type { Review } from "../engine/types";
 import { h, stars } from "../dom";
 import { showDialog } from "./dialog";
 
-/** Opens the review and settles with the button that closed it */
+/** Opens the review and settles with the button that closed it. */
 export function showReview(
   host: HTMLElement,
   result: Review,
@@ -89,7 +89,7 @@ export function showReview(
   });
 }
 
-/** The legend for the verdicts that appear in this game */
+/** The legend for the verdicts that appear in this game. */
 function legendFor(result: Review): (HTMLElement | string)[] {
   const legend = t().review.legend;
   const names: Record<string, string> = {

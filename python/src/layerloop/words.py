@@ -18,7 +18,7 @@ from typing import Literal
 Language = Literal["en", "he"]
 LANGUAGES: tuple[Language, ...] = ("en", "he")
 
-# Keeps moves and formulas left to right inside Hebrew text
+# Keeps moves and formulas left to right inside Hebrew text.
 LTR, END = "\u2066", "\u2069"
 
 
@@ -32,7 +32,7 @@ def moves_text(lang: Language, moves: str) -> str:
     return f"{LTR}{moves}{END}" if lang == "he" else moves
 
 
-# The colors by the face whose center has them
+# The colors by the face whose center has them.
 COLORS: dict[Language, dict[str, str]] = {
     "en": {"U": "yellow", "D": "white", "F": "green", "R": "orange", "B": "blue", "L": "red"},
     "he": {"U": "צהוב", "D": "לבן", "F": "ירוק", "R": "כתום", "B": "כחול", "L": "אדום"},
@@ -69,7 +69,7 @@ MONTHS: dict[Language, tuple[str, ...]] = {
     ),
 }
 
-# A counted noun: the form for one, and the form for any other count with {n} in it
+# A counted noun: the form for one, and the form for any other count with {n} in it.
 NOUNS: dict[Language, dict[str, tuple[str, str]]] = {
     "en": {
         "move": ("1 move", "{n} moves"),
@@ -79,7 +79,7 @@ NOUNS: dict[Language, dict[str, tuple[str, str]]] = {
         "time": ("once", "{n} times"),
         "times": ("1 time", "{n} times"),
         # The same counts, for sentences that Hebrew words differently: times rather than moves,
-        # and a whole clause for the other moves that do as well
+        # and a whole clause for the other moves that do as well.
         "move_times": ("1 move", "{n} moves"),
         "same": ("1 other move", "{n} other moves"),
     },
@@ -323,7 +323,7 @@ TEXT: dict[Language, dict[str, str]] = {
         "shortest": "{move} הוא אחת הדרכים הקצרות ביותר{also}: נותרו אחריו {left}.",
         "solves": "{move} פותר.",
         "solved": "נפתר.",
-        # Stage names in quotes, so a name such as צלב לבן reads as one name inside the sentence
+        # Stage names in quotes, so a name such as צלב לבן reads as one name inside the sentence.
         "stage_done": "השלב „{finished}” הושלם{also}. הבא בתור, „{upcoming}”: {goal}",
         "also_finished": ", ואיתו גם „{stages}”",
         "and_the": "” ו„",
@@ -381,7 +381,7 @@ TEXT: dict[Language, dict[str, str]] = {
     },
 }
 
-# The puzzle set's names, in the order of puzzles.PUZZLES
+# The puzzle set's names, in the order of puzzles.PUZZLES.
 PUZZLE_NAMES: dict[Language, tuple[str, ...]] = {
     "en": (
         "Two turns",
@@ -422,7 +422,7 @@ def say(lang: Language, key: str, **values: object) -> str:
 def counted(lang: Language, count: int, noun: str) -> str:
     """A count with its noun: "1 move" and "3 moves", or "מהלך אחד" and "3 מהלכים"."""
     one, other = NOUNS[lang][noun]
-    # Hebrew has its own word for twice
+    # Hebrew has its own word for twice.
     if lang == "he" and count == 2 and noun in ("time", "times", "move_times"):
         return "פעמיים"
     return one if count == 1 else other.format(n=count)

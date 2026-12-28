@@ -23,7 +23,7 @@ class GameLog:
     """What happened in one game, as the session records it."""
 
     coach: str
-    # The fewest moves (exact) or the coach's route length (route) from the start
+    # The fewest moves (exact) or the coach's route length (route) from the start.
     reference: int
     reports: list[Report] = field(default_factory=list)
     hints: int = 0
@@ -49,9 +49,9 @@ class Review:
     stars: int
     moves: int
     reference: int
-    # "fewest moves" or "the coach's route", as the parts and headline name it
+    # "fewest moves" or "the coach's route", as the parts and headline name it.
     reference_name: str
-    # "exact" or "route": which coach the reference comes from, whatever the language
+    # "exact" or "route": which coach the reference comes from, whatever the language.
     coach: str
     parts: list[ScorePart]
     headline: str

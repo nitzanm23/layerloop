@@ -8,13 +8,13 @@
  * and stickers 3 out from the center.
  */
 
-/** A point or a direction in space */
+/** A point or a direction in space. */
 export type Vec = [number, number, number];
 
-/** The faces in the order the 54 stickers go */
+/** The faces in the order the 54 stickers go. */
 export const FACES = "URFDLB";
 
-/** Each face's outward normal, right and down, as seen from outside the face */
+/** Each face's outward normal, right and down, as seen from outside the face. */
 export const FRAMES: Record<string, { normal: Vec; right: Vec; down: Vec }> = {
   U: { normal: [0, 1, 0], right: [1, 0, 0], down: [0, 0, 1] },
   R: { normal: [1, 0, 0], right: [0, 0, -1], down: [0, -1, 0] },
@@ -24,7 +24,7 @@ export const FRAMES: Record<string, { normal: Vec; right: Vec; down: Vec }> = {
   B: { normal: [0, 0, -1], right: [-1, 0, 0], down: [0, -1, 0] },
 };
 
-/** The color of each face letter, as the game holds the cube: yellow on top, green in front */
+/** The color of each face letter, as the game holds the cube: yellow on top, green in front. */
 export const COLORS: Record<string, string> = {
   U: "#FFD23F",
   D: "#F4F5F0",
@@ -34,7 +34,7 @@ export const COLORS: Record<string, string> = {
   L: "#E2264D",
 };
 
-/** The name of each face's color, for labels and screen readers */
+/** The name of each face's color, for labels and screen readers. */
 export const COLOR_NAMES: Record<string, string> = {
   U: "yellow",
   D: "white",
@@ -60,17 +60,17 @@ const add = (...vs: Vec[]): Vec =>
     [0, 0, 0],
   );
 
-/** The face letter of sticker i */
+/** The face letter of sticker i. */
 export const faceOf = (sticker: number): string =>
   FACES[Math.floor(sticker / 9)]!;
 
-/** Sticker i's row and column on its face, as seen from outside */
+/** Sticker i's row and column on its face, as seen from outside. */
 export function cellOf(sticker: number): { row: number; col: number } {
   const cell = sticker % 9;
   return { row: Math.floor(cell / 3), col: cell % 3 };
 }
 
-/** Where sticker i sits, doubled: 3 out along its face's normal, 2 per step across */
+/** Where sticker i sits, doubled: 3 out along its face's normal, 2 per step across. */
 export function pointOf(sticker: number): Vec {
   const { normal, right, down } = FRAMES[faceOf(sticker)]!;
   const { row, col } = cellOf(sticker);
@@ -81,17 +81,17 @@ export function pointOf(sticker: number): Vec {
   );
 }
 
-/** The cubie a sticker belongs to, as a whole-number position from -1 to 1 on each axis */
+/** The cubie a sticker belongs to, as a whole-number position from -1 to 1 on each axis. */
 export function cubieOf(sticker: number): Vec {
   return pointOf(sticker).map((c) => Math.round(c / 3)) as Vec;
 }
 
-/** Whether a sticker turns with a face: it sits on that face's layer */
+/** Whether a sticker turns with a face: it sits on that face's layer. */
 export function inLayer(sticker: number, face: string): boolean {
   return dot(pointOf(sticker), FRAMES[face]!.normal) > 0;
 }
 
-/** The face whose outward normal is a whole-axis direction, such as [0, 1, 0] for U */
+/** The face whose outward normal is a whole-axis direction, such as [0, 1, 0] for U. */
 function faceWithNormal(normal: Vec): string | null {
   for (const face of FACES)
     if (dot(FRAMES[face]!.normal, normal) === 1) return face;
@@ -108,42 +108,42 @@ export function moveFromDrag(
   alongDown: number,
 ): string | null {
   const { right, down, normal } = FRAMES[faceOf(sticker)]!;
-  // The drag snaps to whichever face direction it follows more
+  // The drag snaps to whichever face direction it follows more.
   const pull: Vec =
     Math.abs(alongRight) >= Math.abs(alongDown)
       ? scale(right, Math.sign(alongRight))
       : scale(down, Math.sign(alongDown));
-  // Dragging across a face turns the layer around the axis at right angles to both
+  // Dragging across a face turns the layer around the axis at right angles to both.
   const axis = cross(normal, pull);
   const point = pointOf(sticker);
   const along = dot(point, axis);
   if (Math.abs(along) < 1) return null;
   const turning = faceWithNormal(scale(axis, Math.sign(along)));
   if (!turning) return null;
-  // A clockwise turn of a face moves each point the way -normal x point points
+  // A clockwise turn of a face moves each point the way -normal x point points.
   const clockwise = cross(scale(FRAMES[turning]!.normal, -1), point);
   return dot(clockwise, pull) > 0 ? turning : `${turning}'`;
 }
 
-/** How many quarter turns a move is, clockwise: 1, 2 or 3 */
+/** How many quarter turns a move is, clockwise: 1, 2 or 3. */
 export function quarters(move: string): number {
   return move.endsWith("2") ? 2 : move.endsWith("'") ? 3 : 1;
 }
 
-/** The move that undoes a move */
+/** The move that undoes a move. */
 export function inverse(move: string): string {
   if (move.endsWith("2")) return move;
   return move.endsWith("'") ? move[0]! : `${move}'`;
 }
 
-/** All 18 moves, in the engine's order */
+/** All 18 moves, in the engine's order. */
 export const MOVES: string[] = [...FACES].flatMap((face) => [
   face,
   `${face}'`,
   `${face}2`,
 ]);
 
-/** Sticker positions after a move, for animation-free updates: new[i] = old[perm[i]] */
+/** Sticker positions after a move, for animation-free updates: new[i] = old[perm[i]]. */
 export function applyMove(cube: string, move: string): string {
   const face = move[0]!;
   const { normal } = FRAMES[face]!;
@@ -156,7 +156,7 @@ export function applyMove(cube: string, move: string): string {
     for (let i = 0; i < 54; i++) {
       const p = positions[i]!;
       if (dot(p, normal) <= 0) continue;
-      // A clockwise quarter turn, seen from outside the face
+      // A clockwise quarter turn, seen from outside the face.
       const q = rotate(p, normal);
       next[index.get(q.join(","))!] = out[i]!;
     }
@@ -165,7 +165,7 @@ export function applyMove(cube: string, move: string): string {
   return out;
 }
 
-/** A point turned a quarter turn clockwise, as seen from the end of an axis */
+/** A point turned a quarter turn clockwise, as seen from the end of an axis. */
 function rotate([x, y, z]: Vec, axis: Vec): Vec {
   const key = axis.join(",");
   if (key === "1,0,0") return [x, z, -y];
@@ -176,5 +176,5 @@ function rotate([x, y, z]: Vec, axis: Vec): Vec {
   return [-y, x, z];
 }
 
-/** The solved cube */
+/** The solved cube. */
 export const SOLVED = [...FACES].map((face) => face.repeat(9)).join("");

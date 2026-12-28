@@ -71,7 +71,7 @@ def run(ui: Path) -> int:
         api = DesktopApi(Store(Path(folder)))
         try:
             checks.append(("a puzzle and a guided solve played", play_a_game(api)))
-        # Any failure here, of any kind, is a failed check
+        # Any failure here, of any kind, is a failed check.
         except Exception as error:
             checks.append((f"a puzzle and a guided solve played ({error})", False))
         saved = json.dumps({"best": {"puzzle-1": {"stars": 3, "moves": 2, "score": 100}}})
@@ -79,7 +79,7 @@ def run(ui: Path) -> int:
         checks.append(("load", api.load("progress") == saved))
         checks.append(("refuse a bad save", api.save("progress", "{not json") is not None))
         checks.append(("versions", "Engine" in api.versions()))
-    # A Windows app built without a console has no stdout. The exit code still tells
+    # A Windows app built without a console has no stdout. The exit code still tells.
     for name, passed in checks:
         if sys.stdout is not None:
             print(f"{'ok' if passed else 'FAILED'}  {name}")

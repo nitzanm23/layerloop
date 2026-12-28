@@ -2,9 +2,9 @@
  * LayerLoop: the product page's script.
  *
  * Runs the cube that solves itself in the hero and the Menu button on narrow screens, and points
- * the main download button at the installer for this computer. Without JavaScript the page still works: the hero says what the
- * cube would show, and the button goes to the download section. The page is in English at / and
- * in Hebrew at /he/, and the script writes in the page's language.
+ * the main download button at the installer for this computer. Without JavaScript the page still
+ * works: the hero says what the cube would show, and the button goes to the download section. The
+ * page is in English at / and in Hebrew at /he/, and the script writes in the page's language.
  */
 
 import "@fontsource-variable/unbounded/wght.css";
@@ -30,7 +30,7 @@ const FILES: Record<Exclude<Platform, "other">, string> = {
   windows: "LayerLoop-Windows-Setup.exe",
 };
 
-/** Starts the self-solving cube in the hero, in place of the still picture */
+/** Starts the self-solving cube in the hero, in place of the still picture. */
 function startCube(): void {
   const host = document.querySelector<HTMLElement>("[data-tour]");
   if (!host) return;
@@ -38,7 +38,7 @@ function startCube(): void {
   host.replaceChildren(startTour(motion).element);
 }
 
-/** Points the main button at this computer's installer, when there is one */
+/** Points the main button at this computer's installer, when there is one. */
 function startDownload(): void {
   const platform = platformOf(navigator.userAgent, navigator.maxTouchPoints);
   const button = document.querySelector<HTMLAnchorElement>(

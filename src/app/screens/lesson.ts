@@ -25,14 +25,14 @@ import type {
 } from "../engine/types";
 import { PlayScreen } from "./play";
 
-/** The cube view the settings ask for, falling back to 2D where WebGL is missing */
+/** The cube view the settings ask for, falling back to 2D where WebGL is missing. */
 async function viewFor(app: App): Promise<CubeView> {
   if (app.settings.view === "3d") {
     try {
       const { Cube3D } = await import("../cube/cube3d");
       return new Cube3D();
     } catch {
-      // No WebGL: the flat net works everywhere
+      // No WebGL: the flat net works everywhere.
     }
   }
   return new Net2D();
@@ -166,7 +166,7 @@ class LessonPlayer {
       icon(last ? "check" : "next"),
     );
     // The task can be skipped, but a lesson only finishes with its task solved and its
-    // question answered
+    // question answered.
     this.next.disabled = last && (blocked || !this.solved);
   }
 
@@ -175,7 +175,7 @@ class LessonPlayer {
     else void this.finish();
   }
 
-  /** A flat cube that doesn't move, with some stickers lit, for reading steps */
+  /** A flat cube that doesn't move, with some stickers lit, for reading steps. */
   private still(cube: Cube, stickers: number[]): HTMLElement {
     const view = new Net2D();
     view.setSpeed(0);
@@ -304,7 +304,7 @@ class LessonPlayer {
       while (running && at < moves.length && !stopped) {
         const segment = moves[at]!.segment;
         await advance();
-        // A short breath between segments, so each caption can be read
+        // A short breath between segments, so each caption can be read.
         const gap = at < moves.length && moves[at]!.segment !== segment;
         await new Promise((resolve) =>
           setTimeout(resolve, gap ? 1200 : this.app.motion ? 160 : 700),
@@ -500,7 +500,7 @@ class LessonPlayer {
   }
 }
 
-/** One lesson, from the id in the URL */
+/** One lesson, from the id in the URL. */
 export const lessonScreen: Screen = (app, root, path) => {
   const lesson = app.lessons.find((item) => item.id === path[0]);
   if (!lesson) {

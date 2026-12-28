@@ -57,7 +57,7 @@ def test_api_runs_the_engine_and_returns_errors_as_data(tmp_path: Path) -> None:
 
 def test_no_api_parameter_shadows_javascripts_arguments() -> None:
     # pywebview turns each method into a JavaScript function with the same parameter names, and
-    # that function reads the built-in "arguments", which a parameter of that name would hide
+    # that function reads the built-in "arguments", which a parameter of that name would hide.
     import inspect
 
     for name, method in inspect.getmembers(DesktopApi, inspect.isfunction):

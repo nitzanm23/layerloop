@@ -3,7 +3,6 @@
  */
 
 /* ========== BARS ========== */
-
 .bar-button {
   display: inline-flex;
   align-items: center;
@@ -42,7 +41,6 @@
 }
 
 /* ========== HOME ========== */
-
 .home {
   display: flex;
   flex-direction: column;
@@ -94,7 +92,6 @@
 }
 
 /* ========== WAYS TO PLAY ========== */
-
 .modes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -128,7 +125,7 @@
   border-color: color-mix(in srgb, var(--tone) 55%, transparent);
 }
 
-/* Each way to play takes one of the cube's colors, deepened enough to read on paper */
+/* Each way to play takes one of the cube's colors, deepened enough to read on paper. */
 .mode:nth-child(1) {
   --tone: var(--signal-deep);
 }
@@ -183,7 +180,6 @@
 }
 
 /* ========== FOOTER ========== */
-
 .home-footer,
 .about-credit {
   display: grid;
@@ -208,7 +204,6 @@
 }
 
 /* ========== LISTS ========== */
-
 .list,
 .lesson {
   max-width: 1160px;
@@ -272,7 +267,7 @@ a.tile:hover {
   border-color: rgb(255 106 31 / 0.35);
 }
 
-/* The scrambled cube, drawn small to the left of the text */
+/* The scrambled cube, drawn small to the left of the text. */
 .tile .iso-cube {
   grid-row: 1 / span 4;
   align-self: center;
@@ -308,7 +303,6 @@ a.tile:hover {
 }
 
 /* ========== ACADEMY ========== */
-
 .lessons {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -610,8 +604,7 @@ a.tile:hover {
 }
 
 /* ========== BOOT ========== */
-
-/* Shown only when Python takes more than a moment to start, such as on a first visit */
+/* Shown only when Python takes more than a moment to start, such as on a first visit. */
 .boot {
   display: grid;
   align-content: center;

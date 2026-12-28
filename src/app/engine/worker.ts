@@ -12,7 +12,7 @@ import { GLUE } from "./glue";
 import type { Reply, Request } from "./protocol";
 
 // The package's source files, bundled as text. The desktop/ folder is left out: it needs a
-// window, which the browser does not have
+// window, which the browser does not have.
 const sources = import.meta.glob<string>("../../../python/src/layerloop/*.py", {
   query: "?raw",
   import: "default",
@@ -57,7 +57,7 @@ self.onmessage = async (event: MessageEvent<Request>) => {
     post({ kind: "result", id, value });
   } catch (error) {
     // Python errors carry the whole traceback. The page shows only its last line, which is the
-    // message the engine wrote, such as "This game is closed. Open it again from the menu."
+    // message the engine wrote, such as "This game is closed. Open it again from the menu.".
     const text = error instanceof Error ? error.message : String(error);
     const lines = text.trim().split("\n");
     const last = lines[lines.length - 1] ?? text;

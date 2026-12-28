@@ -55,7 +55,7 @@ from .words import COLORS, Language, capital, counted, moves_text, say
 
 COLOR_NAMES = COLORS["en"]
 
-# The sides in order around the cube, each one to the right of the one before, seen from above
+# The sides in order around the cube, each one to the right of the one before, seen from above.
 SIDES = "FRBL"
 
 WHITE_EDGES = tuple(name for name in EDGES if "D" in name)
@@ -64,7 +64,7 @@ MIDDLE_EDGES = tuple(name for name in EDGES if "U" not in name and "D" not in na
 YELLOW_EDGES = tuple(name for name in EDGES if "U" in name)
 YELLOW_CORNERS = tuple(name for name in CORNERS if "U" in name)
 
-# The U-face positions of the four edges around the yellow center
+# The U-face positions of the four edges around the yellow center.
 U_EDGE_STICKERS = (1, 3, 5, 7)
 
 
@@ -143,8 +143,6 @@ def side_of_slot(slot: str) -> str:
 
 
 # --- Stages ---
-
-
 def _all_home(state: State, pieces: Sequence[str]) -> bool:
     return all(is_home(state, piece) for piece in pieces)
 
@@ -319,8 +317,6 @@ def stage_progress(state: State, index: int) -> tuple[int, int]:
 
 
 # --- Steps ---
-
-
 @dataclass(frozen=True)
 class Step:
     """One step of the route: which stage, the moves, the coach's reason, and its pieces.
@@ -345,8 +341,6 @@ def _u_words(k: int) -> str:
 
 
 # --- Daisy: a small search for each white edge ---
-
-
 @cache
 def _sticker_distance(goal: frozenset[int]) -> dict[int, int]:
     """For each sticker position, the fewest moves to bring a sticker there into the goal.
@@ -361,7 +355,7 @@ def _sticker_distance(goal: frozenset[int]) -> dict[int, int]:
         found = []
         for position in frontier:
             for move in MOVES:
-                # The sticker at PERMS[move][position] moves to position
+                # The sticker at PERMS[move][position] moves to position.
                 source = PERMS[move][position]
                 if source not in distances:
                     distances[source] = depth
@@ -443,8 +437,6 @@ def _daisy_step(state: State, lang: Language) -> Step:
 
 
 # --- White cross ---
-
-
 def _cross_step(state: State, lang: Language) -> Step:
     best: tuple[int, str, list[str]] | None = None
     for edge in WHITE_EDGES:
@@ -473,7 +465,6 @@ def _cross_step(state: State, lang: Language) -> Step:
 
 
 # --- White corners ---
-
 SEXY = "R U R' U'"
 
 
@@ -488,7 +479,7 @@ def _corners_step(state: State, lang: Language) -> Step:
         if corner in done or "U" not in where(state, corner)[0]:
             continue
         front = side_of_slot(corner)
-        # The right hand with this side in front, or the left hand from the side to its right
+        # The right hand with this side in front, or the left hand from the side to its right.
         hands = (
             ("right", front_frame(SEXY, front)),
             ("left", front_frame(MIRROR, right_of(front))),
@@ -522,7 +513,7 @@ def _corners_step(state: State, lang: Language) -> Step:
         else:
             text = say(lang, "corner_there", **words)
         return Step(2, tuple(moves), text, (corner,))
-    # Every white corner left is stuck in the bottom layer: lift one out
+    # Every white corner left is stuck in the bottom layer: lift one out.
     for corner in WHITE_CORNERS:
         if corner in done:
             continue
@@ -540,7 +531,6 @@ def _corners_step(state: State, lang: Language) -> Step:
 
 
 # --- Middle layer ---
-
 RIGHT_INSERT = "U R U' R' U' F' U F"
 LEFT_INSERT = "U' L' U L U F U' F'"
 
@@ -605,8 +595,6 @@ def _middle_step(state: State, lang: Language) -> Step:
 
 
 # --- The last layer: short sequences of each algorithm ---
-
-
 def _search_macros(
     state: State, macros: Sequence[tuple[str, list[str]]], goal: Callable[[State], bool]
 ) -> list[tuple[str, list[str]]]:
@@ -645,7 +633,7 @@ def _yellow_shape(state: State) -> str:
         return "dot"
     if count == 4:
         return "cross"
-    # Positions 1 and 7 are back and front, 3 and 5 are left and right
+    # Positions 1 and 7 are back and front, 3 and 5 are left and right.
     if (up[0] and up[3]) or (up[1] and up[2]):
         return "line"
     return "L"
@@ -710,7 +698,6 @@ def _corner_places_step(state: State, lang: Language) -> Step:
 
 
 # --- Corner turns: R' D' R D at the front right corner ---
-
 TWIST = "R' D' R D"
 
 
@@ -787,8 +774,6 @@ def _merge_turns(steps: list[Step], lang: Language) -> list[Step]:
 
 
 # --- The route ---
-
-
 def next_steps(state: State, lang: Language = "en") -> list[Step]:
     """The step (or, for the last stage, the steps) to play next. Empty when solved."""
     stage = current_stage(state)

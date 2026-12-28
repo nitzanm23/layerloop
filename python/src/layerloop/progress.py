@@ -22,7 +22,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "coach": True,
     "letters": True,
     "speed": "normal",
-    # "auto" follows the browser or the system until the player picks English or Hebrew
+    # "auto" follows the browser or the system until the player picks English or Hebrew.
     "language": "auto",
 }
 

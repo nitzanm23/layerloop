@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any
 
-# Keeps moves left to right inside Hebrew text
+# Keeps moves left to right inside Hebrew text.
 LTR, END = "\u2066", "\u2069"
 
 
@@ -20,7 +20,7 @@ def m(moves: str) -> str:
     return f"{LTR}{moves}{END}"
 
 
-# The moves the lessons name, each kept left to right
+# The moves the lessons name, each kept left to right.
 B_LOOP = m("B U B' U'")
 CROSS = m("F R U R' U' F'")
 MIRROR = m("L' U' L U")

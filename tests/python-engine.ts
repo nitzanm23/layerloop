@@ -22,7 +22,7 @@ const PACKAGE = "python/src/layerloop";
 
 let started: Promise<PyodideAPI> | null = null;
 
-/** Pyodide with the layerloop package and the glue loaded, started once per test file */
+/** Pyodide with the layerloop package and the glue loaded, started once per test file. */
 export function startPython(): Promise<PyodideAPI> {
   started ??= (async () => {
     const python = await loadPyodide({
@@ -42,7 +42,7 @@ export function startPython(): Promise<PyodideAPI> {
   return started;
 }
 
-/** Runs one engine call the way the worker does: JSON text in, JSON text out */
+/** Runs one engine call the way the worker does: JSON text in, JSON text out. */
 export async function callPython(
   name: string,
   ...args: unknown[]
@@ -51,7 +51,7 @@ export async function callPython(
   return python.globals.get("call")(name, JSON.stringify(args)) as string;
 }
 
-/** An Engine for App, backed by Pyodide */
+/** An Engine for App, backed by Pyodide. */
 export class PythonEngine implements Engine {
   readonly kind = "test";
   readonly ready: Promise<Versions> = callPython("versions").then(

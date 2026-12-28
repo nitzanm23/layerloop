@@ -8,5 +8,5 @@
 /// <reference types="vite/client" />
 
 declare const __DESKTOP__: boolean;
-/** The version in package.json, which pyproject.toml and __init__.py repeat */
+/** The version in package.json, which pyproject.toml and __init__.py repeat. */
 declare const __APP_VERSION__: string;

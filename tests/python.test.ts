@@ -46,7 +46,7 @@ describe("the package in Pyodide", () => {
   });
 
   it("agrees with the page's own replay of every move, sticker for sticker", async () => {
-    // The page animates a turn from its own copy of the geometry, so it must match Python's
+    // The page animates a turn from its own copy of the geometry, so it must match Python's.
     const started = (await engine.call("start", "puzzle-1"))!;
     let cube = started.state.cube;
     for (const move of ["R", "U'", "F2", "D", "L'", "B", "U2", "R'"]) {

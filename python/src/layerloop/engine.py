@@ -36,7 +36,7 @@ from .puzzles import (
 from .session import Session
 from .words import Language, language, say
 
-# The methods call() may run, which are all the game needs
+# The methods call() may run, which are all the game needs.
 CALLS = frozenset(
     {
         "versions",
@@ -63,7 +63,7 @@ CALLS = frozenset(
     }
 )
 
-# Sessions kept at once: a game, a lesson task, and room for a few left open
+# Sessions kept at once: a game, a lesson task, and room for a few left open.
 MAX_SESSIONS = 8
 
 
@@ -182,7 +182,6 @@ class Engine:
         return json.dumps(result)
 
     # --- What there is to play ---
-
     def versions(self) -> dict[str, str]:
         """The engine's version and the Python it runs on."""
         return {"Engine": __version__, "Python": platform.python_version()}
@@ -226,7 +225,6 @@ class Engine:
         return solve_game(new_seed(), bool(guided)).id
 
     # --- Playing ---
-
     def start(self, game_id: str) -> dict[str, Any] | None:
         """Opens a session for a game and returns its id, the game and the first state."""
         found = find_game(game_id)
@@ -295,7 +293,6 @@ class Engine:
         self._sessions.pop(session_id, None)
 
     # --- Saved data ---
-
     def read_progress(self, raw: object) -> dict[str, Any]:
         """Saved progress, checked entry by entry, with its history named in the language."""
         return self._named(progress.read_progress(raw))
@@ -317,7 +314,6 @@ class Engine:
         return lesson_stars(bool(first_answer_right), bool(task_in_fewest))
 
     # --- Internals ---
-
     def _named(self, saved: dict[str, Any]) -> dict[str, Any]:
         """Progress whose history names each game in the language, whatever it was saved in."""
         history = []
@@ -347,6 +343,6 @@ class Engine:
             "undos": session.undos,
             "watched": session.watched,
             "stage": {"index": stage, "done": done, "total": total},
-            # A guided solve shows the coach's next step all the time, without counting it
+            # A guided solve shows the coach's next step all the time, without counting it.
             "guide": hint_json(hint),
         }

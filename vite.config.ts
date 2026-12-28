@@ -24,14 +24,14 @@ const { version } = JSON.parse(readFileSync("package.json", "utf8")) as {
   version: string;
 };
 
-/** Removes the head tags only the website needs, between the "Website only" comments */
+/** Removes the head tags only the website needs, between the "Website only" comments. */
 const websiteOnly = (): Plugin => ({
   name: "layerloop-website-only",
   transformIndexHtml: (html) =>
     html.replace(/\s*<!-- Website only[\s\S]*?<!-- \/Website only -->/, ""),
 });
 
-/** Copies the brand files the game shows into the desktop build */
+/** Copies the brand files the game shows into the desktop build. */
 const desktopAssets = (): Plugin => ({
   name: "layerloop-desktop-assets",
   closeBundle() {
@@ -46,7 +46,7 @@ export default defineConfig(({ mode, command }) => {
   return {
     root: desktop ? "app" : ".",
     base: desktop ? "./" : process.env.DEPLOY_BASE || "/",
-    // The desktop dev server (npm run dev:desktop) still serves public/, for the brand files
+    // The desktop dev server (npm run dev:desktop) still serves public/, for the brand files.
     publicDir: desktop
       ? command === "build"
         ? false
@@ -57,13 +57,13 @@ export default defineConfig(({ mode, command }) => {
       __APP_VERSION__: JSON.stringify(version),
     },
     plugins: desktop ? [websiteOnly(), desktopAssets()] : [hebrewPage(PAGE_HE)],
-    // Pyodide loads its own files at run time, so Vite must leave it as it is
+    // Pyodide loads its own files at run time, so Vite must leave it as it is.
     optimizeDeps: { exclude: ["pyodide"] },
     worker: { format: "es" },
     build: {
       target: "es2022",
       sourcemap: false,
-      // Three.js is about 600 kB, in its own chunk that only the 3D view loads
+      // Three.js is about 600 kB, in its own chunk that only the 3D view loads.
       chunkSizeWarningLimit: 700,
       outDir: desktop ? DESKTOP_UI : "dist",
       emptyOutDir: true,
@@ -73,12 +73,12 @@ export default defineConfig(({ mode, command }) => {
           : { site: resolve("index.html"), app: resolve("app/index.html") },
       },
     },
-    // Vitest reads this file too. Page tests opt into a simulated browser per file
+    // Vitest reads this file too. Page tests opt into a simulated browser per file.
     test: {
       include: ["tests/**/*.test.ts"],
       environment: "node",
       restoreMocks: true,
-      // Starting Pyodide takes a few seconds
+      // Starting Pyodide takes a few seconds.
       testTimeout: 60_000,
       hookTimeout: 60_000,
     },

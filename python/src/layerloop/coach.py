@@ -35,9 +35,9 @@ class Report:
     move: str
     verdict: Verdict
     # Moves the move added to the shortest way. Always 0 for the route coach, which doesn't
-    # price a move
+    # price a move.
     extra: int
-    # Fewest moves left (exact), or moves left on the coach's route
+    # Fewest moves left (exact), or moves left on the coach's route.
     left: int
     message: str
 
@@ -49,10 +49,10 @@ class Hint:
     move: str
     left: int
     reason: str
-    # The step's moves still to play, starting with this one (route coaching only)
+    # The step's moves still to play, starting with this one (route coaching only).
     step: tuple[str, ...]
     stage: int
-    # The positions of the stickers of the pieces the step is about, to light up on screen
+    # The positions of the stickers of the pieces the step is about, to light up on screen.
     stickers: tuple[int, ...]
 
 
@@ -66,8 +66,6 @@ def stickers_of(state: State, pieces: Sequence[str]) -> tuple[int, ...]:
 
 
 # --- Exact coaching ---
-
-
 def judge_exact(
     state: State, move: str, previous: str | None = None, lang: Language = "en"
 ) -> Report:
@@ -147,8 +145,6 @@ def hint_exact(state: State, lang: Language = "en") -> Hint | None:
 
 
 # --- Route coaching ---
-
-
 def route_left(route: Sequence[method.Step]) -> int:
     """The moves left on a route."""
     return sum(len(step.moves) for step in route)

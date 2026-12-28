@@ -14,8 +14,6 @@ def puzzle(moves: str) -> Game:
 
 
 # --- Exact coaching ---
-
-
 def test_a_best_move_counts_down_and_a_detour_counts_its_cost() -> None:
     state = turn_all(SOLVED, parse("R U"))
     best = coach.judge_exact(state, "U'")
@@ -50,8 +48,6 @@ def test_an_exact_hint_names_a_shortest_move() -> None:
 
 
 # --- Route coaching ---
-
-
 def test_the_route_coach_counts_down_on_the_route_and_plans_again_off_it() -> None:
     state = turn_all(SOLVED, parse("R U F' L2 D B2 R'"))
     route = method.plan(state)
@@ -76,8 +72,6 @@ def test_progress_is_only_announced_when_the_solve_gets_further() -> None:
 
 
 # --- Sessions ---
-
-
 def test_undo_and_redo_restore_the_cube_and_the_coach() -> None:
     session = Session(puzzle("R U"))
     session.turn("F")
@@ -127,8 +121,6 @@ def test_a_whole_guided_solve_shows_its_stage_steadily() -> None:
 
 
 # --- The review ---
-
-
 def test_the_review_scores_by_its_written_rules() -> None:
     log = GameLog("exact", 4, hints=1, undos=1, solved=True)
     log.reports = [coach.Report("U", "best", 0, 0, "")] * 5

@@ -14,7 +14,7 @@ import { h, icon, stars } from "../dom";
 import type { Game } from "../engine/types";
 import { PlayScreen } from "./play";
 
-/** The header of a list screen, with the way back */
+/** The header of a list screen, with the way back. */
 function listHeader(title: string, text: string): HTMLElement {
   return h(
     "header",
@@ -29,7 +29,7 @@ function listHeader(title: string, text: string): HTMLElement {
   );
 }
 
-/** A small drawing of a game's starting cube */
+/** A small drawing of a game's starting cube. */
 function preview(cube: string): SVGSVGElement {
   const drawing = new IsoCube("");
   drawing.show(cube);
@@ -38,7 +38,7 @@ function preview(cube: string): SVGSVGElement {
   return drawing.element;
 }
 
-/** One puzzle in a list, with its drawing, fewest moves and best result */
+/** One puzzle in a list, with its drawing, fewest moves and best result. */
 function puzzleTile(app: App, game: Game, label: string): HTMLElement {
   const best = app.progress.best[game.id];
   const name = game.title.replace(/^.*?: /, "");
@@ -60,7 +60,7 @@ function puzzleTile(app: App, game: Game, label: string): HTMLElement {
   );
 }
 
-/** Today's daily puzzle and the set of twelve */
+/** Today's daily puzzle and the set of twelve. */
 export const puzzlesScreen: Screen = (app, root) => {
   const today = app.catalog.daily;
   const words = t().lists;
@@ -87,7 +87,7 @@ export const puzzlesScreen: Screen = (app, root) => {
   );
 };
 
-/** The Academy: the eight lessons with their stars */
+/** The Academy: the eight lessons with their stars. */
 export const academyScreen: Screen = (app, root) => {
   root.append(
     h(
@@ -122,7 +122,7 @@ export const academyScreen: Screen = (app, root) => {
   );
 };
 
-/** Where the review's Next button leads after a game */
+/** Where the review's Next button leads after a game. */
 export function nextFor(
   app: App,
   game: Game,
@@ -144,7 +144,7 @@ export function nextFor(
   return null;
 }
 
-/** A game, from the id in the URL */
+/** A game, from the id in the URL. */
 export const playScreen: Screen = (app, root, path) => {
   const id = path[0] ?? "";
   let screen: PlayScreen | null = null;
@@ -165,11 +165,11 @@ export const playScreen: Screen = (app, root, path) => {
   };
 };
 
-/** A fresh scramble: asks the engine for one, then opens it in place of this link */
+/** A fresh scramble: asks the engine for one, then opens it in place of this link. */
 export const newScreen: Screen = (app, _root, path) => {
   const guided = path[0] !== "solve";
   void app.engine.call("new_solve", guided).then((id) => {
-    // Replacing the history entry means Back skips this step and leaves the game
+    // Replacing the history entry means Back skips this step and leaves the game.
     history.replaceState(null, "", `#/play/${id}`);
     void app.go(`play/${id}`);
   });

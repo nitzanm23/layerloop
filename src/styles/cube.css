@@ -7,7 +7,6 @@
  */
 
 /* ========== CUBE VIEWS ========== */
-
 .cube-view {
   position: relative;
   width: 100%;
@@ -30,7 +29,7 @@
   transition: opacity 0.15s;
 }
 
-/* While the coach points at some pieces, the rest of the cube steps back */
+/* While the coach points at some pieces, the rest of the cube steps back. */
 .has-lit .net-sticker:not(.lit) {
   opacity: 0.3;
 }
@@ -85,7 +84,6 @@
 }
 
 /* ========== VERDICTS ========== */
-
 .verdict {
   padding: 3px 10px;
   border-radius: 999px;
@@ -125,7 +123,6 @@
 }
 
 /* ========== MOVE MARKS ========== */
-
 .mark {
   display: inline-block;
   flex: none;
@@ -152,8 +149,7 @@
 }
 
 /* ========== MOVE CHIPS ========== */
-
-/* A move as a chip: an algorithm reads as a row of them */
+/* A move as a chip: an algorithm reads as a row of them. */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -215,8 +211,7 @@
 }
 
 /* ========== STAGE RAIL ========== */
-
-/* The method's eight stages: done ones filled, the current one in signal orange */
+/* The method's eight stages: done ones filled, the current one in signal orange. */
 .rail {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -248,7 +243,6 @@
 }
 
 /* ========== SELF-SOLVING CUBE ========== */
-
 .tour {
   display: grid;
   gap: 14px;
@@ -276,7 +270,7 @@
   fill: var(--ink);
 }
 
-/* The drawing is about one unit per half piece, so any outline would hide the sticker */
+/* The drawing is about one unit per half piece, so any outline would hide the sticker. */
 .iso-sticker {
   stroke: none;
 }

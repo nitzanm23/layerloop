@@ -3,7 +3,6 @@
  */
 
 /* ========== TABLETS ========== */
-
 @media (max-width: 1080px) {
   .modes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -15,7 +14,7 @@
 }
 
 @media (max-width: 980px) {
-  /* The cube on top, the coach under it, and the page scrolls */
+  /* The cube on top, the coach under it, and the page scrolls. */
   .play {
     grid-template-rows: auto auto auto;
     height: auto;
@@ -32,7 +31,7 @@
     height: min(58vh, 520px);
   }
 
-  /* The flat net is about 4 by 3, so its box takes that shape instead of a fixed height */
+  /* The flat net is about 4 by 3, so its box takes that shape instead of a fixed height. */
   .stage:has(> .net-view) {
     height: auto;
     aspect-ratio: 4 / 3;
@@ -56,7 +55,6 @@
 }
 
 /* ========== PHONES ========== */
-
 @media (max-width: 640px) {
   .home {
     padding-top: 14px;

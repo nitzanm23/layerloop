@@ -4,7 +4,6 @@
  */
 
 /* ========== LAYOUT ========== */
-
 .play {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -121,7 +120,6 @@
 }
 
 /* ========== STAGE ========== */
-
 .stage {
   position: relative;
   min-height: 0;
@@ -159,7 +157,6 @@
 }
 
 /* ========== COACH ========== */
-
 .coach {
   display: flex;
   flex-direction: column;
@@ -194,7 +191,7 @@
   margin-inline-end: 4px;
 }
 
-/* The coach's next step: why, then its moves as chips */
+/* The coach's next step: why, then its moves as chips. */
 .step-card {
   display: grid;
   gap: 10px;
@@ -218,7 +215,7 @@
   font-size: 0.94rem;
 }
 
-/* One mark per move, colored by the coach's verdict */
+/* One mark per move, colored by the coach's verdict. */
 .trace {
   display: flex;
   flex-wrap: wrap;
@@ -229,7 +226,6 @@
 }
 
 /* ========== CONTROLS ========== */
-
 .controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -237,7 +233,7 @@
   gap: 12px 20px;
 }
 
-/* Three buttons per face, the face's color along the bottom edge */
+/* Three buttons per face, the face's color along the bottom edge. */
 .pad {
   display: flex;
   flex-wrap: wrap;
@@ -306,7 +302,7 @@
   gap: 8px;
 }
 
-/* The coach's own buttons, at the foot of its panel */
+/* The coach's own buttons, at the foot of its panel. */
 .coach-actions {
   display: flex;
   flex-wrap: wrap;
@@ -335,7 +331,7 @@
   opacity: 0.4;
 }
 
-/* A guided solve always shows the next step, so it needs no hint button */
+/* A guided solve always shows the next step, so it needs no hint button. */
 .guided .action[aria-keyshortcuts="H"] {
   display: none;
 }

@@ -26,7 +26,7 @@ from operator import itemgetter
 
 FACES = "URFDLB"
 
-# The six turns' axes and the two in-face directions, as seen from outside each face
+# The six turns' axes and the two in-face directions, as seen from outside each face.
 _FRAMES: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]]] = {
     #     normal        right         down
     "U": ((0, 1, 0), (1, 0, 0), (0, 0, 1)),

@@ -19,7 +19,7 @@ from typing import Literal
 Kind = Literal["progress", "settings"]
 KINDS: tuple[Kind, ...] = ("progress", "settings")
 
-# A full save is a few kilobytes. Anything far larger is a mistake, not a save
+# A full save is a few kilobytes. Anything far larger is a mistake, not a save.
 MAX_BYTES = 1_000_000
 
 

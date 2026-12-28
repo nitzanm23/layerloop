@@ -7,15 +7,15 @@
 
 import type { CallName, Versions } from "./types";
 
-/** A call the page sends to the worker */
+/** A call the page sends to the worker. */
 export interface Request {
   id: number;
   call: CallName;
-  /** The arguments as a JSON array */
+  /** The arguments as a JSON array. */
   args: string;
 }
 
-/** What the worker sends back: ready, failed, or the answer to one call */
+/** What the worker sends back: ready, failed, or the answer to one call. */
 export type Reply =
   | { kind: "ready"; versions: Versions }
   | { kind: "failed"; message: string }

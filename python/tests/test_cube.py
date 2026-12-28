@@ -28,11 +28,11 @@ from layerloop.cube import (
 
 def test_a_turn_moves_the_rows_its_way() -> None:
     after_u = colors(turn(SOLVED, "U"))
-    # U, seen from above, carries the front's top row to the left
+    # U, seen from above, carries the front's top row to the left.
     assert after_u[36:39] == "FFF"
     assert after_u[18:21] == "RRR"
     after_r = colors(turn(SOLVED, "R"))
-    # R carries the front's right column up
+    # R carries the front's right column up.
     assert after_r[2] + after_r[5] + after_r[8] == "FFF"
 
 

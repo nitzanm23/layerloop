@@ -23,7 +23,7 @@ import { PythonEngine } from "./python-engine";
 
 const engine = new PythonEngine();
 
-/** happy-dom has no ResizeObserver or matchMedia, which the views use */
+/** happy-dom has no ResizeObserver or matchMedia, which the views use. */
 class Observer {
   observe() {}
   disconnect() {}
@@ -49,12 +49,12 @@ async function startApp(hash = ""): Promise<App> {
     { engine },
   );
   await app.start();
-  // Setting the hash above fires hashchange a moment later, which opens the screen again
+  // Setting the hash above fires hashchange a moment later, which opens the screen again.
   await tick(5);
   return app;
 }
 
-/** Waits until the screen shows something, since every screen change goes through Python */
+/** Waits until the screen shows something, since every screen change goes through Python. */
 async function until(check: () => boolean, limit = 3000): Promise<void> {
   const end = Date.now() + limit;
   while (!check()) {

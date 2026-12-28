@@ -9,7 +9,7 @@ import { COLORS } from "../cube/geometry";
 
 const TONES = Object.values(COLORS);
 
-/** Celebrates over an element */
+/** Celebrates over an element. */
 export function celebrate(over: HTMLElement): void {
   const canvas = document.createElement("canvas");
   canvas.className = "confetti";

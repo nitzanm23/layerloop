@@ -8,7 +8,7 @@
 
 import { t } from "../i18n";
 
-/** What a key asks for */
+/** What a key asks for. */
 export type Command =
   | { kind: "turn"; move: string }
   | { kind: "undo" }
@@ -19,7 +19,7 @@ export type Command =
   | { kind: "view" }
   | { kind: "help" };
 
-/** The parts of a keyboard event that commandFor reads */
+/** The parts of a keyboard event that commandFor reads. */
 export interface KeyInput {
   key: string;
   ctrlKey?: boolean;
@@ -30,7 +30,7 @@ export interface KeyInput {
 
 const FACE_KEYS = "urfdlb";
 
-/** Returns the command for a key, or null for a key the game doesn't use */
+/** Returns the command for a key, or null for a key the game doesn't use. */
 export function commandFor(event: KeyInput): Command | null {
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
   const command = event.ctrlKey || event.metaKey;
@@ -61,5 +61,5 @@ export function commandFor(event: KeyInput): Command | null {
   }
 }
 
-/** The shortcuts for the help dialog, in the order they are listed, in the game's language */
+/** The shortcuts for the help dialog, in the order they are listed, in the game's language. */
 export const shortcuts = (): readonly [string, string][] => t().help.keys;

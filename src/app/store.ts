@@ -9,22 +9,22 @@
 
 import { desktopApi, type DesktopApi } from "./engine/desktop";
 
-/** The two things that are saved */
+/** The two things that are saved. */
 export type SaveKind = "progress" | "settings";
 
-/** The localStorage keys, with a version so a future format can move old saves over */
+/** The localStorage keys, with a version so a future format can move old saves over. */
 export const STORAGE_KEYS: Record<SaveKind, string> = {
   progress: "layerloop:progress:v1",
   settings: "layerloop:settings:v1",
 };
 
-/** Where saves go: localStorage or the desktop app's files */
+/** Where saves go: localStorage or the desktop app's files. */
 export interface Store {
   load(kind: SaveKind): Promise<unknown>;
   save(kind: SaveKind, data: unknown): Promise<void>;
 }
 
-/** Saves in localStorage. Private windows can refuse storage, and then the game still runs */
+/** Saves in localStorage. Private windows can refuse storage, and then the game still runs. */
 export class BrowserStore implements Store {
   async load(kind: SaveKind): Promise<unknown> {
     try {
@@ -39,12 +39,12 @@ export class BrowserStore implements Store {
     try {
       localStorage.setItem(STORAGE_KEYS[kind], JSON.stringify(data));
     } catch {
-      // Storage is full or blocked: the game goes on without saving
+      // Storage is full or blocked: the game goes on without saving.
     }
   }
 }
 
-/** Saves through the desktop app's Python side, which pywebview exposes once it is ready */
+/** Saves through the desktop app's Python side, which pywebview exposes once it is ready. */
 export class DesktopStore implements Store {
   constructor(private api: Promise<DesktopApi> = desktopApi()) {}
 
@@ -62,6 +62,6 @@ export class DesktopStore implements Store {
   }
 }
 
-/** The store for where the game runs */
+/** The store for where the game runs. */
 export const createStore = (): Store =>
   __DESKTOP__ ? new DesktopStore() : new BrowserStore();

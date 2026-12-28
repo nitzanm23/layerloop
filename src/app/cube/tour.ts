@@ -21,7 +21,7 @@ const div = (className: string): HTMLElement => {
   return node;
 };
 
-/** A self-solving cube with its caption and stage rail, and a way to stop it */
+/** A self-solving cube with its caption and stage rail, and a way to stop it. */
 export function startTour(motion: boolean): {
   element: HTMLElement;
   stop: () => void;

@@ -8,7 +8,7 @@
 
 import { h } from "../dom";
 
-/** One radio choice in a dialog */
+/** One radio choice in a dialog. */
 export interface DialogChoice {
   value: string;
   label: string;
@@ -16,23 +16,23 @@ export interface DialogChoice {
   disabled?: boolean;
 }
 
-/** One button of a dialog */
+/** One button of a dialog. */
 export interface DialogAction {
   value: string;
   label: string;
   tone?: "primary" | "danger";
 }
 
-/** What a dialog shows: its title, text, choices and buttons */
+/** What a dialog shows: its title, text, choices and buttons. */
 export interface DialogOptions {
   title: string;
   text?: string;
   body?: HTMLElement;
-  /** Radio choices above the buttons */
+  /** Radio choices above the buttons. */
   choices?: DialogChoice[];
   chosen?: string;
   actions: DialogAction[];
-  /** A list of commands instead of a question */
+  /** A list of commands instead of a question. */
   menu?: boolean;
 }
 
@@ -127,7 +127,7 @@ export function showDialog(
   });
 }
 
-/** Splits a dialog's answer, "save:3d", into its action and its choice */
+/** Splits a dialog's answer, "save:3d", into its action and its choice. */
 export function readAnswer(answer: string | null): {
   action: string;
   choice: string;

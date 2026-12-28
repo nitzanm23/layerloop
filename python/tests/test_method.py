@@ -30,7 +30,7 @@ def test_the_route_solves_every_scramble_and_finishes_each_stage_in_order(chunk:
         for index, step in enumerate(route):
             state = turn_all(state, step.moves)
             following = route[index + 1] if index + 1 < len(route) else None
-            # When a stage's last step is played, that stage and every one before it is done
+            # When a stage's last step is played, that stage and every one before it is done.
             if following is None or following.stage > step.stage:
                 for stage in range(1, step.stage + 1):
                     assert method.stage_done(state, stage), (seed, stage)

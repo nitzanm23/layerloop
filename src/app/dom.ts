@@ -11,7 +11,7 @@ import { t } from "../i18n";
 type Child = Node | string | null | undefined | false;
 type Props = Record<string, unknown>;
 
-/** Builds an element with attributes, listeners and children, as described above */
+/** Builds an element with attributes, listeners and children, as described above. */
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   props: Props = {},
@@ -28,7 +28,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   return element;
 }
 
-// Outline icons on a 24 pixel grid, drawn with a 1.75 pixel line
+// Outline icons on a 24 pixel grid, drawn with a 1.75 pixel line.
 const PATHS = {
   undo: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11",
   redo: "m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13",
@@ -58,12 +58,12 @@ const PATHS = {
     "M14 4h6v6M20 4l-8.5 8.5M18 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H11",
 } as const;
 
-/** The name of one of the icons above */
+/** The name of one of the icons above. */
 export type IconName = keyof typeof PATHS;
 
 const SVG = "http://www.w3.org/2000/svg";
 
-/** An icon as an SVG element. Icons are decoration, so the label next to them names the action */
+/** An icon as an SVG element. Icons are decoration, so the label next to them names the action. */
 export function icon(name: IconName): SVGSVGElement {
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
@@ -75,7 +75,7 @@ export function icon(name: IconName): SVGSVGElement {
   return svg;
 }
 
-/** Builds an SVG element with attributes */
+/** Builds an SVG element with attributes. */
 export function s<K extends keyof SVGElementTagNameMap>(
   tag: K,
   attributes: Record<string, string | number> = {},
@@ -88,7 +88,7 @@ export function s<K extends keyof SVGElementTagNameMap>(
   return element;
 }
 
-/** A row of stars, filled up to a count, with the count for screen readers */
+/** A row of stars, filled up to a count, with the count for screen readers. */
 export function stars(count: number, of = 3): HTMLElement {
   return h(
     "span",

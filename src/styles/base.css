@@ -5,7 +5,6 @@
  */
 
 /* ========== RESET ========== */
-
 *,
 *::before,
 *::after {
@@ -92,7 +91,7 @@ button:disabled {
   outline-offset: 3px;
 }
 
-/* Keys and notation read left to right inside Hebrew text too */
+/* Keys and notation read left to right inside Hebrew text too. */
 kbd {
   direction: ltr;
   unicode-bidi: isolate;
@@ -127,8 +126,7 @@ kbd {
 }
 
 /* ========== SURFACES ========== */
-
-/* A frosted panel over the paper, with a faint light along its top edge */
+/* A frosted panel over the paper, with a faint light along its top edge. */
 .glass,
 dialog {
   background:
@@ -143,7 +141,7 @@ dialog {
   backdrop-filter: var(--blur);
 }
 
-/* Without backdrop blur the panels would be hard to read, so they turn solid */
+/* Without backdrop blur the panels would be hard to read, so they turn solid. */
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
@@ -154,7 +152,6 @@ dialog {
 }
 
 /* ========== BUTTONS ========== */
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -202,7 +199,6 @@ dialog {
 }
 
 /* ========== STARS ========== */
-
 .stars {
   display: inline-flex;
   gap: 2px;
@@ -221,7 +217,6 @@ dialog {
 }
 
 /* ========== CREDIT ========== */
-
 .footer-credit {
   color: var(--text);
   font-weight: 700;
@@ -233,7 +228,7 @@ dialog {
   color: var(--signal-deep);
 }
 
-/* Inline, not flex: a flex box takes its baseline from the icon and lifts the text */
+/* Inline, not flex: a flex box takes its baseline from the icon and lifts the text. */
 .footer-credit svg {
   display: inline;
   width: 1.05em;
@@ -247,8 +242,7 @@ dialog {
 }
 
 /* ========== START-UP ========== */
-
-/* What the page shows until the script has built the first screen */
+/* What the page shows until the script has built the first screen. */
 .boot {
   display: grid;
   place-content: center;
@@ -266,7 +260,6 @@ dialog {
 }
 
 /* ========== MOTION ========== */
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -283,11 +276,10 @@ dialog {
   transition-duration: 0.01ms !important;
 }
 
-/* ========== RIGHT TO LEFT ==========
-   The Hebrew page and the Hebrew game run right to left. The cube, its notation and the move
+/* ========== RIGHT TO LEFT ========== */
+/* The Hebrew page and the Hebrew game run right to left. The cube, its notation and the move
    chips stay left to right, since R U R' U' is written that way in every language. Arrows that
-   point back or forward turn round. Hebrew has no use for the tight Latin heading tracking */
-
+   point back or forward turn round. Hebrew has no use for the tight Latin heading tracking. */
 .cube-view,
 .net-view,
 .chips,

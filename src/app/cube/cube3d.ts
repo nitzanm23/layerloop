@@ -57,16 +57,16 @@ import {
 import { ease, type CubeView } from "./view";
 
 const STICKER = 0.84;
-// Just outside the cubie's face (at 1.49), so the sticker and the plastic never fight for a pixel
+// Just outside the cubie's face (at 1.49), so the sticker and the plastic never fight for a pixel.
 const SURFACE = 1.497;
 
-/** What an unlit sticker fades toward while the coach points at some pieces */
+/** What an unlit sticker fades toward while the coach points at some pieces. */
 const DIM = new Color("#1f232a");
 const BODY = "#16191F";
 
 const vec = ([x, y, z]: Vec): Vector3 => new Vector3(x, y, z);
 
-/** A square with rounded corners, the shape of a sticker */
+/** A square with rounded corners, the shape of a sticker. */
 function roundedSquare(size: number, radius: number): ShapeGeometry {
   const h = size / 2;
   const shape = new Shape();
@@ -82,7 +82,7 @@ function roundedSquare(size: number, radius: number): ShapeGeometry {
   return new ShapeGeometry(shape, 6);
 }
 
-/** A flat label with a letter or a move, drawn on a canvas */
+/** A flat label with a letter or a move, drawn on a canvas. */
 function label(text: string, color: string, size = 128): CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
@@ -97,7 +97,7 @@ function label(text: string, color: string, size = 128): CanvasTexture {
   return texture;
 }
 
-/** The 3D view, drawn with Three.js and rendered only when something moves */
+/** The 3D view, drawn with Three.js and rendered only when something moves. */
 export class Cube3D implements CubeView {
   readonly element: HTMLElement;
   onMove: ((move: string) => void) | null = null;
@@ -122,7 +122,7 @@ export class Cube3D implements CubeView {
   constructor() {
     this.element = document.createElement("div");
     this.element.className = "cube-view cube-view-3d";
-    // Throws where WebGL is missing, and the screen falls back to 2D with a note
+    // Throws where WebGL is missing, and the screen falls back to 2D with a note.
     this.renderer = new WebGLRenderer({
       antialias: true,
       alpha: true,
@@ -182,7 +182,7 @@ export class Cube3D implements CubeView {
     });
     this.controls.addEventListener("change", () => this.render());
     const canvas = this.renderer.domElement;
-    // A press on a sticker turns a layer, anywhere else turns the camera
+    // A press on a sticker turns a layer, anywhere else turns the camera.
     canvas.addEventListener("pointerdown", (event) => this.pointerDown(event), {
       capture: true,
     });
@@ -240,16 +240,16 @@ export class Cube3D implements CubeView {
     if (fresh) this.lookAt(stickers);
   }
 
-  /** Colors the stickers, dimming all but the lit ones while any are lit */
+  /** Colors the stickers, dimming all but the lit ones while any are lit. */
   private paint(): void {
     const dim = this.lit.size > 0;
     this.stickers.forEach((mesh, sticker) => {
       const back = dim && !this.lit.has(sticker);
       const color = mesh.material.color.set(COLORS[this.cube[sticker]!]!);
-      // Colors mix in linear light, where 0.8 of the way to dark looks about half as bright
+      // Colors mix in linear light, where 0.8 of the way to dark looks about half as bright.
       if (back) color.lerp(DIM, 0.8);
       // A dark sticker that still shines shows the room's light more than its color, so the
-      // ones stepping back lose their gloss too
+      // ones stepping back lose their gloss too.
       mesh.material.clearcoat = back ? 0 : 0.6;
       mesh.material.envMapIntensity = back ? 0.15 : 1;
       mesh.material.roughness = back ? 0.8 : 0.28;
@@ -274,7 +274,7 @@ export class Cube3D implements CubeView {
       head.rotation.z = arc;
       const turnSign = new Group();
       turnSign.add(ring, head);
-      // The torus runs counterclockwise seen from its front, so a clockwise turn mirrors it
+      // The torus runs counterclockwise seen from its front, so a clockwise turn mirrors it.
       if (!move.endsWith("'")) turnSign.scale.x = -1;
       turnSign.rotation.z = Math.PI * 0.15;
       const holder = new Group();
@@ -283,7 +283,7 @@ export class Cube3D implements CubeView {
       holder.quaternion.copy(
         new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), vec(normal)),
       );
-      // Spin the arrow so its gap sits at the same place on every face
+      // Spin the arrow so its gap sits at the same place on every face.
       const up = new Vector3(0, 1, 0).applyQuaternion(holder.quaternion);
       const want = vec(right);
       holder.rotateZ(
@@ -312,7 +312,6 @@ export class Cube3D implements CubeView {
   }
 
   // --- Building ---
-
   private build(): void {
     const body = new MeshStandardMaterial({
       color: BODY,
@@ -363,7 +362,7 @@ export class Cube3D implements CubeView {
     this.reset();
   }
 
-  /** Puts every cubie, sticker and letter back in its resting place */
+  /** Puts every cubie, sticker and letter back in its resting place. */
   private reset(): void {
     for (const cubie of this.cubies) {
       cubie.position.copy(cubie.userData.home as Vector3);
@@ -377,7 +376,7 @@ export class Cube3D implements CubeView {
     );
   }
 
-  /** Lays a flat mesh on a sticker's spot, facing out of its face, upright */
+  /** Lays a flat mesh on a sticker's spot, facing out of its face, upright. */
   private place(mesh: Object3D, sticker: number, out: number): void {
     const { normal, right, down } = FRAMES[faceOf(sticker)]!;
     const { row, col } = cellOf(sticker);
@@ -385,7 +384,7 @@ export class Cube3D implements CubeView {
       .copy(vec(normal).multiplyScalar(out))
       .addScaledVector(vec(right), col - 1)
       .addScaledVector(vec(down), row - 1);
-    // The mesh's x runs along the face's right and its y along the face's up
+    // The mesh's x runs along the face's right and its y along the face's up.
     const x = vec(right);
     const y = vec(down).negate();
     const z = vec(normal);
@@ -395,7 +394,6 @@ export class Cube3D implements CubeView {
   }
 
   // --- Input ---
-
   private stickerAt(clientX: number, clientY: number): number | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
     const pointer = new Vector2(
@@ -409,7 +407,7 @@ export class Cube3D implements CubeView {
     );
     const sticker = hits[0]?.object.userData.sticker as number | undefined;
     if (sticker !== undefined) return sticker;
-    // A press on a cubie's edge still counts for the sticker closest to it
+    // A press on a cubie's edge still counts for the sticker closest to it.
     const point = hits[0]?.point;
     if (!point) return null;
     let best: number | null = null;
@@ -441,7 +439,7 @@ export class Cube3D implements CubeView {
     const dy = event.clientY - drag.y;
     if (Math.hypot(dx, dy) < 14) return;
     this.drag = null;
-    // The face's right and down directions, as they look on the screen right now
+    // The face's right and down directions, as they look on the screen right now.
     const { right, down } = FRAMES[faceOf(drag.sticker)]!;
     const at = vec(pointOf(drag.sticker)).multiplyScalar(0.5);
     const screen = (point: Vector3) => {
@@ -466,7 +464,6 @@ export class Cube3D implements CubeView {
   }
 
   // --- Camera and drawing ---
-
   private frameCamera(): void {
     const distance = this.camera.position.length();
     this.camera.position.set(5.6, 4.6, 7.4).setLength(distance);
@@ -482,7 +479,7 @@ export class Cube3D implements CubeView {
    */
   private lookAt(stickers: number[]): void {
     if (!stickers.length || this.drag) return;
-    // A face turned less than about 65 degrees from the camera shows its stickers well enough
+    // A face turned less than about 65 degrees from the camera shows its stickers well enough.
     const reach = this.camera.position.length() * 0.4;
     const seen = (sticker: number) =>
       vec(FRAMES[faceOf(sticker)]!.normal).dot(this.camera.position) > reach;
@@ -494,12 +491,12 @@ export class Cube3D implements CubeView {
     const flat = Math.hypot(toward.x, toward.z);
     const turn =
       flat > 0.01 ? Math.atan2(toward.x, toward.z) : Math.atan2(from.x, from.z);
-    // The usual view looks down from about 26 degrees, and a top or bottom sticker sets the sign
+    // The usual view looks down from about 26 degrees, and a top or bottom sticker sets the sign.
     const lift =
       Math.abs(toward.y) > flat
         ? Math.sign(toward.y) * 0.45
         : Math.asin(from.y);
-    // Seen from straight in front of a face, the neighbors hide, so the view keeps a corner
+    // Seen from straight in front of a face, the neighbors hide, so the view keeps a corner.
     const corner =
       turn + (Math.abs(Math.sin(turn * 2)) < 0.3 ? Math.PI / 5 : 0);
     const start = Math.atan2(from.x, from.z);
@@ -536,7 +533,7 @@ export class Cube3D implements CubeView {
     if (!width || !height) return;
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
-    // A narrow view steps the camera back, so the whole cube stays in the frame
+    // A narrow view steps the camera back, so the whole cube stays in the frame.
     const fit = Math.max(1, 1 / this.camera.aspect);
     this.camera.position.setLength(10.6 * fit);
     this.camera.updateProjectionMatrix();

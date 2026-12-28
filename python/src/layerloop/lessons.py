@@ -25,7 +25,7 @@ from .lessons_he import HEBREW
 from .puzzles import SCRAMBLE_LENGTH, Game
 from .words import Language, say
 
-# The scramble every stage lesson starts from, chosen so each stage shows its usual cases
+# The scramble every stage lesson starts from, chosen so each stage shows its usual cases.
 LESSON_SEED = 2038
 
 
@@ -44,17 +44,17 @@ class Step:
     kind: str  # "read", "watch", "task" or "quiz"
     title: str = ""
     paragraphs: tuple[str, ...] = ()
-    # The cube to show, as moves from solved (read and watch)
+    # The cube to show, as moves from solved (read and watch).
     setup: tuple[str, ...] = ()
-    # Pieces to light up on the cube (read)
+    # Pieces to light up on the cube (read).
     pieces: tuple[str, ...] = ()
-    # The demonstration (watch)
+    # The demonstration (watch).
     segments: tuple[Segment, ...] = ()
-    # The task (task)
+    # The task (task).
     prompt: str = ""
     game: Game | None = None
     fewest: bool = False
-    # The question (quiz)
+    # The question (quiz).
     question: str = ""
     options: tuple[str, ...] = ()
     answer: int = 0
@@ -77,8 +77,6 @@ def lesson_stars(first_answer_right: bool, task_in_fewest: bool) -> int:
 
 
 # --- The lesson cubes, from one fixed scramble and the method's route ---
-
-
 @cache
 def _route(lang: Language = "en") -> tuple[tuple[str, ...], tuple[method.Step, ...]]:
     moves = tuple(scramble(LESSON_SEED, SCRAMBLE_LENGTH))
@@ -129,8 +127,6 @@ def _loop_segments(lang: Language) -> tuple[Segment, ...]:
 
 
 # --- The lessons ---
-
-
 @cache
 def all_lessons(lang: Language = "en") -> tuple[Lesson, ...]:
     """Every lesson, in order, in a language. Built once per language, since each one plays

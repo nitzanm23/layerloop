@@ -14,20 +14,20 @@ type Tone = {
   gain: number;
 };
 
-/** The game's sounds, made with the Web Audio API */
+/** The game's sounds, made with the Web Audio API. */
 export class Sound {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
   enabled = true;
   private volume = 0.6;
 
-  /** Sets the volume from 0 to 1 */
+  /** Sets the volume from 0 to 1. */
   setVolume(volume: number): void {
     this.volume = volume;
     if (this.master) this.master.gain.value = volume * 0.5;
   }
 
-  /** A short plastic click for a turn, a little lower and longer for a half turn */
+  /** A short plastic click for a turn, a little lower and longer for a half turn. */
   turn(quarters: number): void {
     const half = quarters === 2;
     const frequency = half ? 420 : 520;
@@ -48,7 +48,7 @@ export class Sound {
     ]);
   }
 
-  /** A soft chime with a hint */
+  /** A soft chime with a hint. */
   hint(): void {
     this.play([
       { frequency: 880, type: "sine", length: 0.25, gain: 0.18 },
@@ -56,7 +56,7 @@ export class Sound {
     ]);
   }
 
-  /** A rising chord for a solve, brighter for a perfect one */
+  /** A rising chord for a solve, brighter for a perfect one. */
   solve(perfect: boolean): void {
     const notes = perfect
       ? [523.25, 659.25, 783.99, 1046.5]
@@ -92,7 +92,7 @@ export class Sound {
     }
   }
 
-  /** Creates the audio context on first use, which is always after a click or key */
+  /** Creates the audio context on first use, which is always after a click or key. */
   private ready(): AudioContext | null {
     if (!this.context) {
       if (typeof AudioContext === "undefined") return null;

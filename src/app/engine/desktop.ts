@@ -12,7 +12,7 @@ import type { CallName, Calls, Engine, Versions } from "./types";
 
 type Saved = "progress" | "settings";
 
-/** The methods of DesktopApi the page calls */
+/** The methods of DesktopApi the page calls. */
 export interface DesktopApi {
   call(name: string, args: string): Promise<string | { error: string }>;
   load(kind: Saved): Promise<string | null>;
@@ -26,7 +26,7 @@ declare global {
   }
 }
 
-/** Whether pywebview has finished putting the API's functions on the window */
+/** Whether pywebview has finished putting the API's functions on the window. */
 const complete = (): boolean =>
   typeof window.pywebview?.api?.versions === "function";
 
@@ -51,7 +51,7 @@ export function desktopApi(): Promise<DesktopApi> {
   });
 }
 
-/** The engine of the desktop app: the computer's own Python, through pywebview */
+/** The engine of the desktop app: the computer's own Python, through pywebview. */
 export class DesktopEngine implements Engine {
   readonly kind = "desktop";
   readonly ready: Promise<Versions>;

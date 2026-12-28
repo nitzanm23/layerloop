@@ -8,22 +8,26 @@
  */
 
 :root {
+  /* ========== PAPER AND SIGNAL ========== */
   --paper: #eceef1;
   --paper-high: #f7f8fa;
   --ink: #1b1f27;
   --signal: #ff6a1f;
   --signal-deep: #b23a0a;
 
+  /* ========== TEXT ========== */
   --text: #1b1f27;
   --text-soft: #424957;
   --text-faint: #5e6573;
 
+  /* ========== ACCENTS ========== */
   --good: #12804c;
   --amber: #9a5a00;
   --own: #2b5bc4;
   --rose: #c42340;
   --slate: #5e6573;
 
+  /* ========== SURFACES ========== */
   --card: rgb(255 255 255 / 0.78);
   --card-solid: #ffffff;
   --tint: rgb(27 31 39 / 0.05);
@@ -32,8 +36,9 @@
   --blur: blur(14px) saturate(1.2);
   --shadow: 0 18px 44px rgb(27 31 39 / 0.12);
 
+  /* ========== TYPE ========== */
   /* Fredoka and Assistant carry the Hebrew, which the two Latin faces don't have. A Hebrew
-     page loads only their Hebrew files, by unicode-range */
+     page loads only their Hebrew files, by unicode-range. */
   --font-display:
     "Unbounded Variable", "Fredoka Variable", "Avenir Next", system-ui,
     sans-serif;
@@ -41,10 +46,12 @@
     "Hanken Grotesk Variable", "Assistant Variable", system-ui, -apple-system,
     "Segoe UI", sans-serif;
 
+  /* ========== SHAPE ========== */
   --radius: 12px;
   --radius-panel: 20px;
   --gutter: clamp(16px, 4vw, 40px);
 
+  /* ========== BACKDROP ========== */
   --backdrop:
     radial-gradient(
       90% 60% at 80% -10%,

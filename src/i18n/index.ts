@@ -17,15 +17,15 @@ export type { Messages };
 
 let current: Messages = MESSAGES.en;
 
-/** The game's messages in the language it runs in */
+/** The game's messages in the language it runs in. */
 export const t = (): Messages => current;
 
-/** Switches the messages t() returns */
+/** Switches the messages t() returns. */
 export function useLanguage(lang: Lang): void {
   current = MESSAGES[lang];
 }
 
-/** Sets a page's language and direction, for the game, which builds itself in either */
+/** Sets a page's language and direction, for the game, which builds itself in either. */
 export function applyLanguage(doc: Document, lang: Lang): void {
   doc.documentElement.lang = lang;
   doc.documentElement.dir = lang === "he" ? "rtl" : "ltr";

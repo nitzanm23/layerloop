@@ -45,7 +45,7 @@ def distance(state: State, limit: int = REACH) -> int | None:
     if state in table:
         return table[state] if table[state] <= limit else None
     # A solution of length n meets the table after n - NEAR moves from this side, so a search
-    # for at most limit moves never needs to go deeper than limit - NEAR
+    # for at most limit moves never needs to go deeper than limit - NEAR.
     depth_needed = min(FAR, limit - NEAR)
     best: int | None = None
     seen = {state}
@@ -63,7 +63,7 @@ def distance(state: State, limit: int = REACH) -> int | None:
                     best = depth + rest
                 found.append((child, move))
         frontier = found
-        # Once the best found is within NEAR of this depth, no deeper cube can beat it
+        # Once the best found is within NEAR of this depth, no deeper cube can beat it.
         if best is not None and best - NEAR <= depth:
             break
     if best is None or best > limit:

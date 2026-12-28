@@ -19,7 +19,7 @@ export interface Messages {
   moves(count: number): string;
   stars(count: number, of: number): string;
   verdicts: Record<Verdict, string>;
-  /** The badge for a move on the coach's route, where "best" means on the route */
+  /** The badge for a move on the coach's route, where "best" means on the route. */
   onRoute: string;
   faces: Record<string, string>;
   boot: { starting: string; failed: string; retry: string };
@@ -421,10 +421,10 @@ export const en: Messages = {
   },
 };
 
-/** Keeps a move or a run of moves left to right inside Hebrew text */
+/** Keeps a move or a run of moves left to right inside Hebrew text. */
 const ltr = (text: string) => `\u2066${text}\u2069`;
 
-/** Hebrew addresses the player in the plural, which is the usual gender neutral form */
+/** Hebrew addresses the player in the plural, which is the usual gender neutral form. */
 export const he: Messages = {
   moves: (count) => (count === 1 ? "מהלך אחד" : `${count} מהלכים`),
   stars: (count, of) => `${count} מתוך ${of} כוכבים`,
@@ -503,7 +503,7 @@ export const he: Messages = {
     left: "נותרו",
     route: "מסלול",
     time: "זמן",
-    // The usual Hebrew pair for undo and redo, short enough to fit on a phone beside the others
+    // The usual Hebrew pair for undo and redo, short enough to fit on a phone beside the others.
     undo: "בטל",
     redo: "בצע שוב",
     hint: "רמז",

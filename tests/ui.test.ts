@@ -74,10 +74,10 @@ describe("the cube on screen", () => {
 
   it("turns the front's top row to the left under U, and the front up under R", () => {
     const afterU = applyMove(SOLVED, "U");
-    // The left face's top row now shows the front's color
+    // The left face's top row now shows the front's color.
     expect(afterU.slice(36, 39)).toBe("FFF");
     const afterR = applyMove(SOLVED, "R");
-    // The up face's right column now shows the front's color
+    // The up face's right column now shows the front's color.
     expect([2, 5, 8].map((i) => afterR[i]).join("")).toBe("FFF");
   });
 
@@ -88,18 +88,18 @@ describe("the cube on screen", () => {
     const layer = Array.from({ length: 54 }, (_, i) => i).filter((i) =>
       inLayer(i, "R"),
     );
-    // A face's nine stickers and three on each of its four neighbors
+    // A face's nine stickers and three on each of its four neighbors.
     expect(layer).toHaveLength(21);
   });
 
   it("turns a layer the way a sticker is dragged, and not a middle layer", () => {
-    // On the front, the top right sticker dragged up turns R clockwise
+    // On the front, the top right sticker dragged up turns R clockwise.
     const topRight = 18 + 2;
     expect(moveFromDrag(topRight, 0, -1)).toBe("R");
     expect(moveFromDrag(topRight, 0, 1)).toBe("R'");
-    // Dragged left along the top row, it turns U clockwise
+    // Dragged left along the top row, it turns U clockwise.
     expect(moveFromDrag(topRight, -1, 0)).toBe("U");
-    // The middle sticker belongs to no outer layer in either direction
+    // The middle sticker belongs to no outer layer in either direction.
     expect(moveFromDrag(18 + 4, 1, 0)).toBeNull();
   });
 });

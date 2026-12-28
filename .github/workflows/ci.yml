@@ -1,7 +1,7 @@
-# CI/CD for LayerLoop
+# CI/CD for LayerLoop.
 #
 # On every push to main:  Python + site checks  ->  package dist/  ->  deploy to GitHub Pages
-# On every pull request:  the same checks only (nothing is published)
+# On every pull request:  the same checks only (nothing is published).
 #
 # The desktop installers are built by release.yml, on a version tag.
 # One-time setup in the repository: Settings -> Pages -> Source: "GitHub Actions".
@@ -92,7 +92,7 @@ jobs:
       - name: Build the website
         run: npm run build
 
-      # The game as the desktop app ships it, with relative paths. release.yml packs this build
+      # The game as the desktop app ships it, with relative paths. release.yml packs this build.
       - name: Build the desktop game
         run: npm run build:desktop
 

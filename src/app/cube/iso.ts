@@ -14,13 +14,13 @@ const VISIBLE = "UFR";
 const COS = Math.cos(Math.PI / 6);
 const SIN = 0.5;
 
-/** Where a point in space lands on the drawing, seen from above the front right corner */
+/** Where a point in space lands on the drawing, seen from above the front right corner. */
 const project = ([x, y, z]: Vec): [number, number] => [
   (x - z) * COS,
   (x + z) * SIN - y,
 ];
 
-/** An isometric cube that recolors as moves play */
+/** An isometric cube that recolors as moves play. */
 export class IsoCube {
   readonly element: SVGSVGElement;
   private stickers = new Map<number, SVGPathElement>();
@@ -31,7 +31,7 @@ export class IsoCube {
     this.element.setAttribute("class", "iso-cube");
     this.element.setAttribute("role", "img");
     this.element.setAttribute("aria-label", label);
-    // The cube's outline: a hexagon around the three visible faces
+    // The cube's outline: a hexagon around the three visible faces.
     const outline: Vec[] = [
       [-3, 3, 3],
       [-3, 3, -3],
@@ -71,7 +71,7 @@ export class IsoCube {
     }
   }
 
-  /** Colors the visible stickers from a cube's 54 letters */
+  /** Colors the visible stickers from a cube's 54 letters. */
   show(cube: string): void {
     for (const [sticker, path] of this.stickers)
       path.setAttribute("fill", COLORS[cube[sticker]!]!);

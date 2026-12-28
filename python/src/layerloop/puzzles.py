@@ -35,15 +35,15 @@ class Game:
 
     id: str
     title: str
-    # "exact" for the coach that knows the fewest moves, "route" for the method's coach
+    # "exact" for the coach that knows the fewest moves, "route" for the method's coach.
     coach: str
-    # The moves from a solved cube to the start, which is how the start is stored
+    # The moves from a solved cube to the start, which is how the start is stored.
     setup: tuple[str, ...]
-    # The stage to finish (an index into method.STAGES), or None for a solved cube
+    # The stage to finish (an index into method.STAGES), or None for a solved cube.
     goal: int | None = None
-    # The coach shows each step of the route as the player goes
+    # The coach shows each step of the route as the player goes.
     guided: bool = False
-    # A short line under the title
+    # A short line under the title.
     note: str = field(default="", compare=False)
 
     @property
@@ -63,7 +63,7 @@ def reference(game: Game) -> int:
     return sum(len(step.moves) for step in method.plan(game.start, game.goal))
 
 
-# The puzzle set, gentle to hard. Each scramble's fewest moves is checked by the tests
+# The puzzle set, gentle to hard. Each scramble's fewest moves is checked by the tests.
 PUZZLES: tuple[tuple[str, str], ...] = (
     ("F B2", "Two turns"),
     ("R' L'", "Two sides"),

@@ -11,7 +11,7 @@
 #endif
 
 [Setup]
-; The same id in every version, so a new installer updates the installed app in place
+; The same id in every version, so a new installer updates the installed app in place.
 AppId={{B0ED7EFD-44A2-42BF-ADEC-5D9FBA6A710F}
 AppName=LayerLoop
 AppVersion={#AppVersion}

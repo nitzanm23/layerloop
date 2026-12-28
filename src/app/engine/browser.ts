@@ -8,7 +8,7 @@
 import type { Reply, Request } from "./protocol";
 import type { CallName, Calls, Engine, Versions } from "./types";
 
-/** The part of Worker the engine uses, so tests can pass a fake one */
+/** The part of Worker the engine uses, so tests can pass a fake one. */
 export interface WorkerLike {
   postMessage(message: Request): void;
   onmessage: ((event: MessageEvent<Reply>) => void) | null;
@@ -19,7 +19,7 @@ interface Pending {
   reject: (error: Error) => void;
 }
 
-/** The engine of the web app: Python in a Web Worker */
+/** The engine of the web app: Python in a Web Worker. */
 export class BrowserEngine implements Engine {
   readonly kind = "browser";
   readonly ready: Promise<Versions>;
@@ -57,7 +57,7 @@ export class BrowserEngine implements Engine {
   }
 }
 
-/** Starts Python in a Web Worker, and the engine that talks to it */
+/** Starts Python in a Web Worker, and the engine that talks to it. */
 export const startBrowserEngine = (): Engine =>
   new BrowserEngine(
     new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }),

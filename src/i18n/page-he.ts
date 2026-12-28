@@ -7,10 +7,10 @@
  * in Hebrew too. A test fails if a key is missing here or no longer used by the page.
  */
 
-/** Keeps an algorithm left to right inside Hebrew text, as R U R' U' is written everywhere */
+/** Keeps an algorithm left to right inside Hebrew text, as R U R' U' is written everywhere. */
 const ltr = (moves: string) => `\u2066${moves}\u2069`;
 
-/** The little face beside each layer's heading, the same markup as the English page */
+/** The little face beside each layer's heading, the same markup as the English page. */
 const face = (lit: number) =>
   `<span class="face" data-lit="${lit}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>`;
 
@@ -159,7 +159,7 @@ export const PAGE_HE: Record<string, string> = {
   "download.a4": "Apple silicon (M1 ואילך)",
   "download.li5":
     "פותחים את קובץ ה־\u200e.dmg וגוררים את LayerLoop לתיקיית Applications.",
-  // The right to left mark keeps "LayerLoop." and "macOS" from reading as one English run
+  // The right to left mark keeps "LayerLoop." and "macOS" from reading as one English run.
   "download.li6":
     "פותחים את LayerLoop.\u200f macOS יודיע שהוא לא יכול לבדוק את האפליקציה, וסוגרים את ההודעה (Done).",
   "download.li7":

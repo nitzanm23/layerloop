@@ -82,8 +82,6 @@ def test_lessons_score_one_star_for_finishing_and_one_each_for_answer_and_task()
 
 
 # --- Saved data ---
-
-
 def entry(game_id: str, stars: int, moves: int) -> dict[str, object]:
     return {
         "id": game_id,

@@ -8,7 +8,7 @@
 import { DesktopEngine } from "./desktop";
 import type { Engine } from "./types";
 
-/** The engine for this build: pywebview on the desktop, Pyodide in a Worker on the web */
+/** The engine for this build: pywebview on the desktop, Pyodide in a Worker on the web. */
 export async function createEngine(): Promise<Engine> {
   if (__DESKTOP__) return new DesktopEngine();
   const { startBrowserEngine } = await import("./browser");

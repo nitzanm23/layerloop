@@ -3,7 +3,6 @@
  */
 
 /* ========== DIALOGS ========== */
-
 dialog {
   width: min(560px, calc(100% - 28px));
   max-height: calc(100dvh - 28px);
@@ -59,7 +58,6 @@ dialog h2 {
 }
 
 /* ========== SETTINGS ========== */
-
 .settings {
   display: grid;
 }
@@ -86,7 +84,7 @@ dialog h2 {
   font-size: 0.82rem;
 }
 
-/* A switch drawn from a checkbox, so it keeps the checkbox's keyboard behavior */
+/* A switch drawn from a checkbox, so it keeps the checkbox's keyboard behavior. */
 .switch {
   appearance: none;
   position: relative;
@@ -171,7 +169,6 @@ input[type="range"] {
 }
 
 /* ========== FREE PLAY ========== */
-
 .free-play {
   display: grid;
   gap: 14px;
@@ -197,7 +194,6 @@ input[type="range"] {
 }
 
 /* ========== REVIEW ========== */
-
 .review {
   display: grid;
   gap: 16px;
@@ -303,7 +299,6 @@ input[type="range"] {
 }
 
 /* ========== HELP AND ABOUT ========== */
-
 .help {
   display: grid;
   gap: 14px;

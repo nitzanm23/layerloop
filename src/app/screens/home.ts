@@ -16,7 +16,7 @@ import { h, icon, stars, type IconName } from "../dom";
 import type { Lesson, Progress } from "../engine/types";
 import { credit } from "../ui/credit";
 
-/** The hero's main button: the Academy until every lesson is done, then a free solve */
+/** The hero's main button: the Academy until every lesson is done, then a free solve. */
 export function mainAction(
   lessons: Lesson[],
   progress: Progress,
@@ -32,7 +32,7 @@ export function mainAction(
   };
 }
 
-/** One way to play, as a card */
+/** One way to play, as a card. */
 function card(
   iconName: IconName,
   title: string,
@@ -51,7 +51,7 @@ function card(
   );
 }
 
-/** Home: the self-solving cube, and the ways to play with progress on each */
+/** Home: the self-solving cube, and the ways to play with progress on each. */
 export const homeScreen: Screen = (app, root) => {
   const { progress, catalog, lessons } = app;
   const today = catalog.daily;

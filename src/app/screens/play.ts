@@ -25,23 +25,23 @@ import { celebrate } from "../ui/confetti";
 import { showHelp } from "../ui/help";
 import { showReview } from "../ui/review";
 
-/** How the play screen is used */
+/** How the play screen is used. */
 export interface PlayOptions {
-  /** A lesson task: no top bar, no record, and the lesson hears about the finish */
+  /** A lesson task: no top bar, no record, and the lesson hears about the finish. */
   lesson?: boolean;
-  /** Called on a finish. watched is true when "Show me" finished it, which doesn't count */
+  /** Called on a finish. watched is true when "Show me" finished it, which doesn't count. */
   onSolved?: (result: Review, watched: boolean) => void;
-  /** Where the review's Next button goes, or nothing for no Next button */
+  /** Where the review's Next button goes, or nothing for no Next button. */
   next?: { label: string; path: string } | null;
 }
 
-/** Formats seconds as m:ss */
+/** Formats seconds as m:ss. */
 const clock = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** The state of a game before its first move, while Python opens the session */
+/** The state of a game before its first move, while Python opens the session. */
 const opening = (game: Game): State => ({
   cube: game.start,
   moves: 0,
@@ -56,11 +56,11 @@ const opening = (game: Game): State => ({
   guide: null,
 });
 
-/** The play screen: one game, its cube, the coach and the controls */
+/** The play screen: one game, its cube, the coach and the controls. */
 export class PlayScreen {
   readonly element: HTMLElement;
   readonly game: Game;
-  /** The last state Python sent */
+  /** The last state Python sent. */
   state: State;
   private app: App;
   private options: PlayOptions;
@@ -80,9 +80,9 @@ export class PlayScreen {
   private pad: HTMLButtonElement[] = [];
   private viewButtons: HTMLButtonElement[] = [];
   private session: Promise<number>;
-  /** Every call to Python, chained so they run in the order they were made */
+  /** Every call to Python, chained so they run in the order they were made. */
   private chain: Promise<void>;
-  /** Turns waiting in the chain, kept short so mashing a key doesn't pile up moves */
+  /** Turns waiting in the chain, kept short so mashing a key doesn't pile up moves. */
   private waiting = 0;
   private busy = false;
   private watching = false;
@@ -90,7 +90,7 @@ export class PlayScreen {
   private closed = false;
   private seconds = 0;
   private timer = 0;
-  /** The hint the step card shows, and how many of its moves have been played */
+  /** The hint the step card shows, and how many of its moves have been played. */
   private shown: { hint: Hint; total: number } | null = null;
   private stopSettings: () => void;
   private onKey: (event: KeyboardEvent) => void;
@@ -182,7 +182,7 @@ export class PlayScreen {
     );
     this.stage.append(this.view.element);
     this.view.onMove = (move) => void this.turn(move);
-    // Keys work wherever focus is, since a click on the cube leaves it on the page body
+    // Keys work wherever focus is, since a click on the cube leaves it on the page body.
     this.onKey = (event) => this.key(event);
     document.addEventListener("keydown", this.onKey);
     this.stopSettings = app.onSettings(() => void this.applySettings());
@@ -192,7 +192,7 @@ export class PlayScreen {
     this.refresh();
   }
 
-  /** Stops the timer and listeners when the screen closes, and lets Python forget the game */
+  /** Stops the timer and listeners when the screen closes, and lets Python forget the game. */
   destroy(): void {
     clearInterval(this.timer);
     this.closed = true;
@@ -205,7 +205,7 @@ export class PlayScreen {
     });
   }
 
-  /** Runs a step after every step before it, and shows what went wrong if Python refuses */
+  /** Runs a step after every step before it, and shows what went wrong if Python refuses. */
   private queue(step: (session: number) => Promise<void>): Promise<void> {
     this.chain = this.chain.then(async () => {
       if (this.closed) return;
@@ -234,7 +234,6 @@ export class PlayScreen {
   }
 
   // --- Layout ---
-
   private topBar(game: Game): HTMLElement {
     const stat = (label: string, value: HTMLElement, name: string) =>
       h("div", { class: `stat stat-${name}` }, h("span", {}, label), value);
@@ -318,7 +317,7 @@ export class PlayScreen {
     );
   }
 
-  /** The method's eight stages as a rail, the current one marked */
+  /** The method's eight stages as a rail, the current one marked. */
   private buildRail(): HTMLElement {
     const names = this.app.stages.map((stage) => stage.name);
     this.railSteps = names.map((name, index) =>
@@ -336,7 +335,7 @@ export class PlayScreen {
     );
   }
 
-  /** Eighteen buttons, three for each face: clockwise, counterclockwise and a half turn */
+  /** Eighteen buttons, three for each face: clockwise, counterclockwise and a half turn. */
   private buildPad(): HTMLElement {
     const groups = [..."URFDLB"].map((face) => {
       const buttons = [face, `${face}'`, `${face}2`].map((move) => {
@@ -384,7 +383,7 @@ export class PlayScreen {
     if (wanted !== current) await this.switchView(wanted);
   }
 
-  /** Swaps the cube view, keeping the game, the lit pieces and the arrow as they are */
+  /** Swaps the cube view, keeping the game, the lit pieces and the arrow as they are. */
   private async switchView(view: "2d" | "3d"): Promise<void> {
     let next: CubeView;
     if (view === "3d") {
@@ -411,11 +410,10 @@ export class PlayScreen {
   }
 
   // --- Input ---
-
   private key(event: KeyboardEvent): void {
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest("dialog, input, a, button")) {
-      // Enter and Space belong to the focused control, the face letters still turn
+      // Enter and Space belong to the focused control, the face letters still turn.
       if (event.key === "Enter" || event.key === " ") return;
     }
     if (this.app.root.querySelector("dialog[open]")) return;
@@ -455,8 +453,7 @@ export class PlayScreen {
   }
 
   // --- Game ---
-
-  /** Plays one turn from a drag, a key or the pad */
+  /** Plays one turn from a drag, a key or the pad. */
   private turn(move: string): Promise<void> {
     if (this.finished || this.watching || this.waiting >= 4)
       return Promise.resolve();
@@ -473,7 +470,7 @@ export class PlayScreen {
     });
   }
 
-  /** Animates a turn Python has made, then lets the coach speak */
+  /** Animates a turn Python has made, then lets the coach speak. */
   private async played(report: MoveReport, state: State): Promise<void> {
     this.startClock();
     this.view.arrow(null);
@@ -487,7 +484,7 @@ export class PlayScreen {
     if (state.solved) await this.finish();
   }
 
-  /** Turns the cube on screen to match the state, with the buttons locked meanwhile */
+  /** Turns the cube on screen to match the state, with the buttons locked meanwhile. */
   private async animate(move: string, state: State): Promise<void> {
     this.busy = true;
     this.refresh();
@@ -542,7 +539,7 @@ export class PlayScreen {
 
   private restart(): Promise<void> {
     if (this.busy) return Promise.resolve();
-    // Stop "Show me" now, so its loop ends and the restart, queued behind it, can run
+    // Stop "Show me" now, so its loop ends and the restart, queued behind it, can run.
     this.watching = false;
     return this.queue(async (session) => {
       const { state } = await this.app.engine.call("restart", session);
@@ -560,7 +557,7 @@ export class PlayScreen {
     });
   }
 
-  /** Plays the coach's moves with their reasons, until done, stopped, or a number of moves */
+  /** Plays the coach's moves with their reasons, until done, stopped, or a number of moves. */
   private showMe(limit = Infinity): Promise<void> {
     if (this.watching) {
       this.watching = false;
@@ -588,7 +585,7 @@ export class PlayScreen {
         };
         if (this.shown.hint.reason !== hint.reason)
           this.shown.total = hint.step.length;
-        // In a guided solve the step card already shows the reason, so the line can wait
+        // In a guided solve the step card already shows the reason, so the line can wait.
         if (!this.game.guided) this.say(hint.reason, "hint");
         this.refresh();
         await pause(this.app.motion && limit > 1 ? 380 : 0);
@@ -600,7 +597,7 @@ export class PlayScreen {
         this.refresh();
         played++;
         if (played >= limit) break;
-        // Pressing Stop ends the loop after the turn on screen, so the cube and Python agree
+        // Pressing Stop ends the loop after the turn on screen, so the cube and Python agree.
       }
       const wasWatching = this.watching;
       this.watching = false;
@@ -611,7 +608,7 @@ export class PlayScreen {
     });
   }
 
-  /** Records the finish, celebrates, and opens the review (or tells the lesson) */
+  /** Records the finish, celebrates, and opens the review (or tells the lesson). */
   private async finish(): Promise<void> {
     this.finished = true;
     clearInterval(this.timer);
@@ -642,7 +639,7 @@ export class PlayScreen {
     });
     await pause(this.app.motion ? 900 : 200);
     if (this.closed) return;
-    // The review waits outside the chain, so "Again" can queue the restart behind it
+    // The review waits outside the chain, so "Again" can queue the restart behind it.
     void this.offerReview(result);
   }
 
@@ -659,7 +656,6 @@ export class PlayScreen {
   }
 
   // --- Display ---
-
   private startClock(): void {
     if (this.timer) return;
     this.timer = window.setInterval(() => {
@@ -697,7 +693,7 @@ export class PlayScreen {
     this.trace.scrollLeft = this.trace.scrollWidth;
   }
 
-  /** The hint to show: the guided solve's own, or the one the player asked for */
+  /** The hint to show: the guided solve's own, or the one the player asked for. */
   private currentHint(): Hint | null {
     if (this.state.solved) return null;
     const guide = this.state.guide;
@@ -710,7 +706,7 @@ export class PlayScreen {
     return this.shown?.hint ?? null;
   }
 
-  /** Shows the step card, the lit pieces and the arrow for the coach's next move */
+  /** Shows the step card, the lit pieces and the arrow for the coach's next move. */
   private showGuide(): void {
     const hint = this.currentHint();
     if (!hint || this.finished) {
@@ -726,7 +722,7 @@ export class PlayScreen {
       hint.stage < this.app.stages.length
         ? this.app.stages[hint.stage]!.name
         : "";
-    // An exact hint is one move, which the coach line and the arrow already show
+    // An exact hint is one move, which the coach line and the arrow already show.
     this.stepCard.hidden = this.game.coach === "exact";
     this.stepCard.replaceChildren(
       ...(stageName ? [h("span", { class: "step-stage" }, stageName)] : []),
@@ -749,7 +745,7 @@ export class PlayScreen {
     this.view.arrow(this.busy ? null : hint.move);
   }
 
-  /** Updates the numbers, the rail, the buttons and the step card after anything changes */
+  /** Updates the numbers, the rail, the buttons and the step card after anything changes. */
   private refresh(): void {
     const { state } = this;
     this.stats.moves.textContent = String(state.moves);
@@ -760,7 +756,7 @@ export class PlayScreen {
     this.actions.redo.disabled = this.watching || locked || !state.canRedo;
     this.actions.hint.disabled = this.watching || locked || state.solved;
     this.actions.restart.disabled = this.busy;
-    // While watching, the button is Stop, which stays usable through each move
+    // While watching, the button is Stop, which stays usable through each move.
     this.actions.show.disabled =
       (!this.watching && locked) || (state.solved && !this.watching);
     this.actions.show.replaceChildren(
@@ -786,7 +782,7 @@ export class PlayScreen {
           : [h("strong", {}, t().play.solved)]),
       );
     } else this.stageLine.hidden = true;
-    // A hint the player asked for stays until it has been played or the cube changes course
+    // A hint the player asked for stays until it has been played or the cube changes course.
     if (this.shown && !this.state.guide) {
       const step = this.shown.hint.step;
       const last = this.trace.lastElementChild

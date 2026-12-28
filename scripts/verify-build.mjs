@@ -106,7 +106,7 @@ assert.equal(
 );
 const worker = readFileSync(`dist/assets/${workers[0]}`, "utf8");
 // Each module's first docstring line must be in the worker, so a module left out of the glob
-// fails here instead of in a player's browser
+// fails here instead of in a player's browser.
 const PACKAGE = "python/src/layerloop";
 for (const file of readdirSync(PACKAGE).filter((name) =>
   name.endsWith(".py"),

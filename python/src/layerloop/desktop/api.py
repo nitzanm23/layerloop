@@ -23,7 +23,7 @@ class DesktopApi:
         self._lock = threading.Lock()
 
     # pywebview builds each JavaScript function from these parameter names, and the function's
-    # body reads the built-in "arguments", so no parameter here may be called that
+    # body reads the built-in "arguments", so no parameter here may be called that.
     def call(self, name: str, args: str) -> str | dict[str, str]:
         """Runs an Engine call with JSON arguments and returns its JSON answer, or an error."""
         with self._lock:

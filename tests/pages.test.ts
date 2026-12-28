@@ -11,7 +11,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { Lesson } from "../src/app/engine/types";
 import { callPython } from "./python-engine";
 
-// The lesson titles come from the Python engine, which the product page lists by name
+// The lesson titles come from the Python engine, which the product page lists by name.
 let lessons: Lesson[] = [];
 beforeAll(async () => {
   lessons = JSON.parse(await callPython("lessons")) as Lesson[];

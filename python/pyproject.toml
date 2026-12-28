@@ -15,10 +15,10 @@ authors = [{ name = "Nitzan Mizrachi" }]
 dependencies = []
 
 [project.optional-dependencies]
-# The desktop window
+# The desktop window.
 desktop = ["pywebview>=6.2"]
 dev = ["pytest>=8", "ruff>=0.12", "mypy>=1.15"]
-# The installers for macOS and Windows
+# The installers for macOS and Windows.
 build = ["layerloop[desktop]", "pyinstaller>=6.16"]
 
 [project.scripts]
@@ -48,7 +48,7 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 # The review's rules use the multiplication sign on purpose ("40 × fewest moves ÷ your moves"),
 # notation accepts the curly apostrophe that phones and Macs type in R’, and vav is a Hebrew
-# letter in the Hebrew lessons, not a look-alike of the Latin l
+# letter in the Hebrew lessons, not a look-alike of the Latin l.
 allowed-confusables = ["×", "’", "ו"]
 
 [tool.mypy]
@@ -56,7 +56,7 @@ strict = true
 python_version = "3.12"
 files = ["src", "tests"]
 
-# pywebview ships without complete type information
+# pywebview ships without complete type information.
 [[tool.mypy.overrides]]
 module = ["webview", "webview.*", "AppKit", "Foundation"]
 ignore_missing_imports = true
