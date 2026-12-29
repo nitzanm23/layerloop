@@ -1,4 +1,4 @@
-"""LayerLoop: desktop app, API and self-test tests."""
+"""LayerLoop: desktop app, API, and self-test tests."""
 
 from __future__ import annotations
 

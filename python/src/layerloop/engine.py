@@ -226,7 +226,7 @@ class Engine:
 
     # --- Playing ---
     def start(self, game_id: str) -> dict[str, Any] | None:
-        """Opens a session for a game and returns its id, the game and the first state."""
+        """Opens a session for a game and returns its id, the game, and the first state."""
         found = find_game(game_id)
         if found is None:
             return None

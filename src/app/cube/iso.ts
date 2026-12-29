@@ -1,7 +1,7 @@
 /**
  * LayerLoop: a light cube for the product page and the start screen, in isometric SVG.
  *
- * It shows the three faces a camera above the front right corner sees (U, F and R) and
+ * It shows the three faces a camera above the front right corner sees (U, F, and R) and
  * changes color as moves play, with no Three.js and no Python, so the product page stays
  * quick. The tour it plays was worked out by the Python method and saved in
  * src/content/tour.json (python/src/layerloop/content.py).

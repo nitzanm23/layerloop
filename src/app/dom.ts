@@ -11,7 +11,7 @@ import { t } from "../i18n";
 type Child = Node | string | null | undefined | false;
 type Props = Record<string, unknown>;
 
-/** Builds an element with attributes, listeners and children, as described above. */
+/** Builds an element with attributes, listeners, and children, as described above. */
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   props: Props = {},

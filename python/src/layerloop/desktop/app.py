@@ -1,4 +1,4 @@
-"""The desktop app: a native window that shows the game, runs its engine and keeps its saves.
+"""The desktop app: a native window that shows the game, runs its engine, and keeps its saves.
 
 The page is the same TypeScript game as the website, built into the ui/ folder next to this file
 (npm run build:desktop). pywebview shows it in the system's own web view (WebKit on macOS, Edge

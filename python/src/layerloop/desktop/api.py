@@ -50,7 +50,7 @@ class DesktopApi:
         return None
 
     def versions(self) -> dict[str, str]:
-        """The versions About shows: the engine, Python and pywebview."""
+        """The versions About shows: the engine, Python, and pywebview."""
         try:
             from importlib.metadata import version
 

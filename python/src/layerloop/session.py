@@ -3,7 +3,7 @@
 The session keeps the coach's view up to date as the player turns. For a puzzle that is the
 exact fewest moves left. For a whole solve it is the method's route from the current cube,
 planned again whenever a move leaves it. Undo puts back the cube and the route as they were.
-The coach, the route and the review write in the session's language.
+The coach, the route, and the review write in the session's language.
 """
 
 from __future__ import annotations

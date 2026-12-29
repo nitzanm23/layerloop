@@ -1,7 +1,7 @@
 """The Academy's lessons in Hebrew.
 
 The same eight lessons as lessons.py, step for step: only the words are here, and lessons.py
-lays them over the English steps, so the cubes, tasks and answers stay in one place. The
+lays them over the English steps, so the cubes, tasks, and answers stay in one place. The
 demonstrations' captions come from the method itself, in Hebrew. Each step lists only the fields
 it shows. A test checks that every lesson and step has its Hebrew, with as many paragraphs and
 options as the English.

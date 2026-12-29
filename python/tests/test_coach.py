@@ -1,4 +1,4 @@
-"""LayerLoop: coach, session and review tests."""
+"""LayerLoop: coach, session, and review tests."""
 
 from __future__ import annotations
 

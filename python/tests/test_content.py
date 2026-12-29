@@ -1,4 +1,4 @@
-"""LayerLoop: games, lessons and saved data tests."""
+"""LayerLoop: games, lessons, and saved data tests."""
 
 from __future__ import annotations
 

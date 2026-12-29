@@ -362,7 +362,7 @@ export class Cube3D implements CubeView {
     this.reset();
   }
 
-  /** Puts every cubie, sticker and letter back in its resting place. */
+  /** Puts every cubie, sticker, and letter back in its resting place. */
   private reset(): void {
     for (const cubie of this.cubies) {
       cubie.position.copy(cubie.userData.home as Vector3);

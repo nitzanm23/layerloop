@@ -1,7 +1,7 @@
 /**
  * LayerLoop: base styles, shared by the product page and the game.
  *
- * The reset, the type, focus rings, the surfaces, buttons, stars and the start-up screen.
+ * The reset, the type, focus rings, the surfaces, buttons, stars, and the start-up screen.
  */
 
 /* ========== RESET ========== */
@@ -277,7 +277,7 @@ dialog {
 }
 
 /* ========== RIGHT TO LEFT ========== */
-/* The Hebrew page and the Hebrew game run right to left. The cube, its notation and the move
+/* The Hebrew page and the Hebrew game run right to left. The cube, its notation, and the move
    chips stay left to right, since R U R' U' is written that way in every language. Arrows that
    point back or forward turn round. Hebrew has no use for the tight Latin heading tracking. */
 .cube-view,

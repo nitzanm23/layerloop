@@ -1,7 +1,7 @@
 /**
  * LayerLoop: the play screen, for every game and for the Academy's tasks.
  *
- * It joins a game session in the Python engine (the cube, the method and the coach) to a cube
+ * It joins a game session in the Python engine (the cube, the method, and the coach) to a cube
  * view (2D or 3D) and to the input: drag a sticker, press a face key, or tap the move pad. Each
  * turn goes to Python, and the screen draws the state Python sends back. Turns run one at a
  * time, in order, so a quick second key waits for the first turn to land.
@@ -56,7 +56,7 @@ const opening = (game: Game): State => ({
   guide: null,
 });
 
-/** The play screen: one game, its cube, the coach and the controls. */
+/** The play screen: one game, its cube, the coach, and the controls. */
 export class PlayScreen {
   readonly element: HTMLElement;
   readonly game: Game;
@@ -335,7 +335,7 @@ export class PlayScreen {
     );
   }
 
-  /** Eighteen buttons, three for each face: clockwise, counterclockwise and a half turn. */
+  /** Eighteen buttons, three for each face: clockwise, counterclockwise, and a half turn. */
   private buildPad(): HTMLElement {
     const groups = [..."URFDLB"].map((face) => {
       const buttons = [face, `${face}'`, `${face}2`].map((move) => {
@@ -383,7 +383,7 @@ export class PlayScreen {
     if (wanted !== current) await this.switchView(wanted);
   }
 
-  /** Swaps the cube view, keeping the game, the lit pieces and the arrow as they are. */
+  /** Swaps the cube view, keeping the game, the lit pieces, and the arrow as they are. */
   private async switchView(view: "2d" | "3d"): Promise<void> {
     let next: CubeView;
     if (view === "3d") {
@@ -453,7 +453,7 @@ export class PlayScreen {
   }
 
   // --- Game ---
-  /** Plays one turn from a drag, a key or the pad. */
+  /** Plays one turn from a drag, a key, or the pad. */
   private turn(move: string): Promise<void> {
     if (this.finished || this.watching || this.waiting >= 4)
       return Promise.resolve();
@@ -706,7 +706,7 @@ export class PlayScreen {
     return this.shown?.hint ?? null;
   }
 
-  /** Shows the step card, the lit pieces and the arrow for the coach's next move. */
+  /** Shows the step card, the lit pieces, and the arrow for the coach's next move. */
   private showGuide(): void {
     const hint = this.currentHint();
     if (!hint || this.finished) {
@@ -745,7 +745,7 @@ export class PlayScreen {
     this.view.arrow(this.busy ? null : hint.move);
   }
 
-  /** Updates the numbers, the rail, the buttons and the step card after anything changes. */
+  /** Updates the numbers, the rail, the buttons, and the step card after anything changes. */
   private refresh(): void {
     const { state } = this;
     this.stats.moves.textContent = String(state.moves);

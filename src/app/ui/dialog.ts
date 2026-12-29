@@ -1,5 +1,5 @@
 /**
- * LayerLoop: modal dialogs, for questions, the settings, the review and About.
+ * LayerLoop: modal dialogs, for questions, the settings, the review, and About.
  *
  * A dialog is built from a short description and settles with the button that closed it, so
  * the game can write `if ((await showDialog(...)) === "next")`. It uses the browser's own
@@ -23,7 +23,7 @@ export interface DialogAction {
   tone?: "primary" | "danger";
 }
 
-/** What a dialog shows: its title, text, choices and buttons. */
+/** What a dialog shows: its title, text, choices, and buttons. */
 export interface DialogOptions {
   title: string;
   text?: string;

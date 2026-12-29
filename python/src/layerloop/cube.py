@@ -44,7 +44,7 @@ State = tuple[int, ...]
 def _point(index: int) -> Point:
     """Where a sticker position sits in space, in steps of 1, with the cube's center at 0.
 
-    Cubie centers are at -1, 0 and 1 on each axis, and a sticker sits 1.5 out from its cubie's
+    Cubie centers are at -1, 0, and 1 on each axis, and a sticker sits 1.5 out from its cubie's
     center along the face's normal. Doubled, so every coordinate is a whole number.
     """
     face, cell = divmod(index, 9)
@@ -202,7 +202,7 @@ _SUFFIX = {1: "", 2: "2", 3: "'"}
 
 
 def quarters(move: str) -> int:
-    """How many clockwise quarter turns a move is: 1, 2 or 3."""
+    """How many clockwise quarter turns a move is: 1, 2, or 3."""
     return _QUARTERS[move[1:]]
 
 

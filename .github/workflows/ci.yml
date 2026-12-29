@@ -30,7 +30,7 @@ env:
   DEPLOY_BASE: /layerloop/
 
 jobs:
-  # The game's Python package (the engine, the command line and the desktop app), on the
+  # The game's Python package (the engine, the command line, and the desktop app), on the
   # oldest and newest Python it supports. The tests also check that src/content/tour.json,
   # which the product page plays, still matches the coach.
   python:
@@ -89,7 +89,7 @@ jobs:
         run: npm run check
 
       # Builds dist/ and runs scripts/verify-build.mjs, which fails if the pages, brand assets,
-      # screenshots, fonts, manifest or Pyodide are missing, if a Python module is missing from
+      # screenshots, fonts, manifest, or Pyodide are missing, if a Python module is missing from
       # the worker, or if Three.js or Python ended up in the product page's download.
       - name: Build the website
         run: npm run build

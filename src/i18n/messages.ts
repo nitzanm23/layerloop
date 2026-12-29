@@ -2,7 +2,7 @@
  * LayerLoop: everything the game's screens say, in English and Hebrew.
  *
  * The screens are built in code, so their words live here: the menus, the game, the lessons'
- * frame, the dialogs and the messages. What the coach says, the lessons themselves, the review
+ * frame, the dialogs, and the messages. What the coach says, the lessons themselves, the review
  * and the names of games and stages come from the Python engine, in the same language
  * (layerloop/words.py). Messages that take values are functions, so TypeScript checks that both
  * languages take the same values and that neither misses one. Moves keep their notation (R U R'

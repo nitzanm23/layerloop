@@ -4,7 +4,7 @@
  * A cube scrambles and solves itself beside the title, with the coach's reason for each step and
  * the eight stages along a rail, so the first thing a visitor sees is what the game teaches.
  * Below are the ways to play, each with the player's progress: the Academy, a guided solve, the
- * daily puzzle, the puzzles and a free solve. The main button leads to the next lesson, and to a
+ * daily puzzle, the puzzles, and a free solve. The main button leads to the next lesson, and to a
  * free solve once the Academy is done. The website shows the credit lines at the bottom,
  * and the desktop app shows them in About.
  */

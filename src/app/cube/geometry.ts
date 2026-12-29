@@ -4,7 +4,7 @@
  * The rules of the cube live in Python (python/src/layerloop/cube.py). The views need only the
  * same picture of space to draw the stickers and to read a drag: each face has an outward
  * normal and two in-face directions, right and down, exactly as cube.py defines them, so
- * sticker i here is sticker i there. Positions are doubled, so cubie centers sit at -2, 0 and 2
+ * sticker i here is sticker i there. Positions are doubled, so cubie centers sit at -2, 0, and 2
  * and stickers 3 out from the center.
  */
 
@@ -14,7 +14,7 @@ export type Vec = [number, number, number];
 /** The faces in the order the 54 stickers go. */
 export const FACES = "URFDLB";
 
-/** Each face's outward normal, right and down, as seen from outside the face. */
+/** Each face's outward normal, right, and down, as seen from outside the face. */
 export const FRAMES: Record<string, { normal: Vec; right: Vec; down: Vec }> = {
   U: { normal: [0, 1, 0], right: [1, 0, 0], down: [0, 0, 1] },
   R: { normal: [1, 0, 0], right: [0, 0, -1], down: [0, -1, 0] },
@@ -125,7 +125,7 @@ export function moveFromDrag(
   return dot(clockwise, pull) > 0 ? turning : `${turning}'`;
 }
 
-/** How many quarter turns a move is, clockwise: 1, 2 or 3. */
+/** How many quarter turns a move is, clockwise: 1, 2, or 3. */
 export function quarters(move: string): number {
   return move.endsWith("2") ? 2 : move.endsWith("'") ? 3 : 1;
 }

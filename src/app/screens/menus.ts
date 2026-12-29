@@ -2,7 +2,7 @@
  * LayerLoop: the lists to choose a game from, and the screen that opens one.
  *
  * Puzzles show the daily puzzle first, then the set of twelve, each with a small drawing of its
- * scrambled cube, its fewest moves and the best result so far. The Academy lists its lessons
+ * scrambled cube, its fewest moves, and the best result so far. The Academy lists its lessons
  * with their stars. The game screen asks the engine for the game in the URL and opens
  * PlayScreen. A link to new/guided or new/solve asks the engine for a fresh scramble first.
  */
@@ -38,7 +38,7 @@ function preview(cube: string): SVGSVGElement {
   return drawing.element;
 }
 
-/** One puzzle in a list, with its drawing, fewest moves and best result. */
+/** One puzzle in a list, with its drawing, fewest moves, and best result. */
 function puzzleTile(app: App, game: Game, label: string): HTMLElement {
   const best = app.progress.best[game.id];
   const name = game.title.replace(/^.*?: /, "");
