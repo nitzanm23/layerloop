@@ -50,10 +50,11 @@ def _point(index: int) -> Point:
     face, cell = divmod(index, 9)
     row, col = divmod(cell, 3)
     normal, right, down = _FRAMES[FACES[face]]
-    return tuple(  # type: ignore[return-value]
+    x, y, z = (
         3 * n + 2 * (col - 1) * r + 2 * (row - 1) * d
         for n, r, d in zip(normal, right, down, strict=True)
     )
+    return x, y, z
 
 
 POINTS: tuple[Point, ...] = tuple(_point(i) for i in range(54))
