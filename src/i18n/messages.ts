@@ -254,7 +254,7 @@ export const en: Messages = {
     set: "The set",
     puzzle: (number) => `Puzzle ${number}`,
     academyText:
-      "Eight short lessons, from the first turn to a solved cube. Each has something to read, a demonstration, a cube to work on and one question.",
+      "Eight short lessons, from the first turn to a solved cube. Each has something to read, a demonstration, a cube to work on, and one question.",
     notStarted: "Not started",
     best: (moves) => `Best ${moves}`,
     allPuzzles: "All puzzles",
@@ -277,7 +277,7 @@ export const en: Messages = {
     restart: "Start over",
     noGame: (id) => `There is no game ${id}.`,
     lessonStart:
-      "Your turn. Drag a sticker, press a face key or use the pad below.",
+      "Your turn. Drag a sticker, press a face key, or use the pad below.",
     exactStart: (moves) =>
       `Solve it in ${moves} moves, the fewest possible. The coach knows the exact count after every turn.`,
     guidedStart:
@@ -388,7 +388,7 @@ export const en: Messages = {
   },
   about: {
     title: "About LayerLoop",
-    text: "Learn to solve the 3x3 cube, one layer at a time, with a coach that explains every step. The rules, the method and the coach are written in Python.",
+    text: "Learn to solve the 3x3 cube, one layer at a time, with a coach that explains every step. The rules, the method, and the coach are written in Python.",
     source: "Source code on GitHub",
     close: "Close",
   },

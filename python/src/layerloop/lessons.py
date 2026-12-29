@@ -215,7 +215,7 @@ def _lessons(lang: Language) -> tuple[Lesson, ...]:
         ),
         Lesson(
             "pieces",
-            "Centers, edges and corners",
+            "Centers, edges, and corners",
             "A cube is 20 pieces that each belong in one place, not six colored faces.",
             (
                 Step(
@@ -243,7 +243,7 @@ def _lessons(lang: Language) -> tuple[Lesson, ...]:
                     "quiz",
                     question="Where does the white-orange-green corner belong?",
                     options=(
-                        "Between the white, orange and green centers",
+                        "Between the white, orange, and green centers",
                         "Anywhere on the white face",
                         "Next to the yellow center",
                     ),
@@ -309,7 +309,7 @@ def _lessons(lang: Language) -> tuple[Lesson, ...]:
                         "Find a white corner in the top layer. Turn U until it sits right above "
                         "its place, between the centers of its other two colors.",
                         "Hold that place at the front right and repeat R U R' U' until the "
-                        "corner drops in with white facing down: once, three times or five "
+                        "corner drops in with white facing down: once, three times, or five "
                         "times. When white faces forward, the left hand's L' U' L U does it in "
                         "one go, from the side to the right.",
                         "The cube on screen always keeps green facing you, so the letters "
@@ -397,7 +397,7 @@ def _lessons(lang: Language) -> tuple[Lesson, ...]:
                     "read",
                     "Dot, L, line, cross",
                     (
-                        "Look only at the yellow on top. Its edges show a dot, an L, a line or "
+                        "Look only at the yellow on top. Its edges show a dot, an L, a line, or "
                         "a cross, and F R U R' U' F' moves one shape along.",
                         "Hold an L at the back and left, and a line from left to right. A dot "
                         "goes any way round.",

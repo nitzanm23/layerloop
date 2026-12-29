@@ -18,7 +18,7 @@ layerloop fewest "R U F' D2"          # the exact fewest moves, up to 8
 | `search.py`   | The exact distance up to 8 moves: a table 4 moves out from solved, met by a 4-move search |
 | `method.py`   | The layer method's eight stages, and the planner that finds the next step from any cube   |
 | `coach.py`    | The verdict on each turn (best, detour, undo, out of reach, own way) and hints            |
-| `review.py`   | The score out of 100, its four parts with their rules, the stars and the notes            |
+| `review.py`   | The score out of 100, its four parts with their rules, the stars, and the notes            |
 | `session.py`  | One game in progress: turns, undo and redo, hints, the next step, Show me                 |
 | `puzzles.py`  | The puzzle set, the daily puzzle, guided and free solves from a seed                      |
 | `lessons.py`  | The Academy's eight lessons                                                               |

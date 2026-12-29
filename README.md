@@ -48,7 +48,7 @@
 
 There are four ways to play: a guided solve with the coach's step always on screen, a free solve where the coach waits until you ask, twelve short puzzles, and a daily puzzle. For the puzzles, the coach knows the exact fewest moves, so it can say after every turn whether it was one of the best. Eight lessons in the Academy teach the notation, the pieces, and each stage with its algorithm. Every solve ends with a review: a score out of 100 with the rule for each part written beside it, and a note on what to try next.
 
-The game is one Python package. The cube, the search, the method, the coach, the scoring, the puzzles and the lessons all live in `python/src/layerloop/`, behind one JSON call. On the [website](https://nitzanm23.github.io/layerloop/app/) that package runs in the browser through Pyodide, in a Web Worker. The [desktop game](#-getting-started) runs it in the computer's own Python and shows the game in a pywebview window, packed with PyInstaller into a `.dmg` and a Windows installer. The screen itself is TypeScript, and only draws, animates and plays sound. The `layerloop` command line solves any scramble from a terminal.
+The game is one Python package. The cube, the search, the method, the coach, the scoring, the puzzles, and the lessons all live in `python/src/layerloop/`, behind one JSON call. On the [website](https://nitzanm23.github.io/layerloop/app/) that package runs in the browser through Pyodide, in a Web Worker. The [desktop game](#-getting-started) runs it in the computer's own Python and shows the game in a pywebview window, packed with PyInstaller into a `.dmg` and a Windows installer. The screen itself is TypeScript, and only draws, animates, and plays sound. The `layerloop` command line solves any scramble from a terminal.
 
 > **Scope:** A portfolio demonstration. The installers are not signed with a paid Apple or Microsoft certificate yet, so the first launch needs one extra click (the [product page](https://nitzanm23.github.io/layerloop/#download) shows how). The score describes one solve. It is not a measure of intelligence, and speed never counts.
 
@@ -84,7 +84,7 @@ The game is one Python package. The cube, the search, the method, the coach, the
 - **2D and 3D:** The 2D view is an SVG net that shows all six faces at once. The 3D cube is drawn with Three.js, with rounded pieces and glossy stickers, and loads only when it is chosen. Both turn a layer from a drag on a sticker.
 - **Desktop game:** A native window for macOS and Windows, with saves in the app data folder and its own icon in the Dock and on the taskbar.
 - **Sound without files:** Every sound is made with the Web Audio API: a click for a turn, a double click for a half turn, a chord for a solve.
-- **English and Hebrew:** The product page, the web game and the desktop game all come in both languages, with a Hebrew product page at [`/he/`](https://nitzanm23.github.io/layerloop/he/) and a right to left game. The coach's reasons, the eight lessons, the stage names and the reviews are written by the engine in Hebrew too. A first visit follows the browser's or the system's language, the choice in Settings is remembered, and the Windows installer speaks Hebrew on a Hebrew Windows.
+- **English and Hebrew:** The product page, the web game, and the desktop game all come in both languages, with a Hebrew product page at [`/he/`](https://nitzanm23.github.io/layerloop/he/) and a right to left game. The coach's reasons, the eight lessons, the stage names, and the reviews are written by the engine in Hebrew too. A first visit follows the browser's or the system's language, the choice in Settings is remembered, and the Windows installer speaks Hebrew on a Hebrew Windows.
 - **Accessible:** All eighteen moves are real buttons with labels, the whole game works from the keyboard, the coach's notes are read out by screen readers, and reduced motion turns off the animation.
 
 ---
@@ -102,10 +102,10 @@ The game is one Python package. The cube, the search, the method, the coach, the
 - **One view interface:** The 2D net and the 3D cube implement the same `CubeView`: show a cube, animate a turn, light some stickers, show an arrow, and report a drag as a move. Switching views swaps one object, so the game never notices.
 - **Three.js on demand:** The 3D view is a dynamic import, so the 2D game never downloads Three.js. The build check fails if Three.js ever lands in the first download. The 3D scene renders only when something moves.
 - **Saves that can't break the game:** Saved data is checked field by field by `progress.py` when it loads, and anything damaged falls back to the default. In the desktop app, Python writes each save to a temporary file and moves it into place, so a crash never leaves half a save.
-- **Installers built in CI:** On a version tag, GitHub Actions builds the app with PyInstaller on macOS (Apple silicon and Intel) and Windows, runs `--self-test` on each build (the bundled game, a puzzle and a guided solve played through the engine, a save and a load), then makes the `.dmg` images and an Inno Setup installer and publishes a release.
-- **The engine speaks both languages:** The coach's reasons, the method's steps, the review and the game names come from templates in `words.py`, and the lessons' Hebrew lies over the English steps in `lessons_he.py`, so the cubes, tasks and answers stay in one place. `Engine.set_language` switches every answer after it, and saved history is named in the current language when progress loads. Tests check that every template has a Hebrew partner with the same values, and every lesson step has its Hebrew.
+- **Installers built in CI:** On a version tag, GitHub Actions builds the app with PyInstaller on macOS (Apple silicon and Intel) and Windows, runs `--self-test` on each build (the bundled game, a puzzle and a guided solve played through the engine, a save, and a load), then makes the `.dmg` images and an Inno Setup installer and publishes a release.
+- **The engine speaks both languages:** The coach's reasons, the method's steps, the review, and the game names come from templates in `words.py`, and the lessons' Hebrew lies over the English steps in `lessons_he.py`, so the cubes, tasks, and answers stay in one place. `Engine.set_language` switches every answer after it, and saved history is named in the current language when progress loads. Tests check that every template has a Hebrew partner with the same values, and every lesson step has its Hebrew.
 - **One page source, typed messages:** `index.html` is the English product page and marks its text with `data-i18n` keys. A Vite plugin (`scripts/hebrew-page.ts`) builds `/he/` from the finished English page with the Hebrew from `src/i18n/page-he.ts`, sets it right to left, and fails the build if a key has no Hebrew. The screens build themselves from typed English and Hebrew catalogs (`src/i18n/messages.ts`), so TypeScript checks that both languages take the same values. Changing the language rebuilds the open screen without reloading Python.
-- **Right to left, with the notation left to right:** The layout mirrors through logical CSS sides, and arrows that point back or forward turn round. The cube, the move pad, the chips and every algorithm inside Hebrew text stay left to right, since `R U R' U'` is written that way in every language. Fredoka and Assistant follow the Latin fonts in the stack and download only where Hebrew shows.
+- **Right to left, with the notation left to right:** The layout mirrors through logical CSS sides, and arrows that point back or forward turn round. The cube, the move pad, the chips, and every algorithm inside Hebrew text stay left to right, since `R U R' U'` is written that way in every language. Fredoka and Assistant follow the Latin fonts in the stack and download only where Hebrew shows.
 - **A quiet console:** Pyodide makes a shared memory as it loads, for a sleep this project never uses, and browsers warn about that on any site that isn't cross-origin isolated, which GitHub Pages can't be. The build changes that one line so the memory is made on first use (`scripts/lazy-memory.mjs`, with a test).
 
 ---
@@ -128,11 +128,11 @@ flowchart LR
 | `python/src/layerloop/`         | The cube, exact search, the layer method, the coach, reviews, sessions, puzzles, lessons | Python 3.12+, Pyodide |
 | `python/src/layerloop/desktop/` | The pywebview window, the save files, the API the page calls, the self-test              | macOS, Windows, Linux |
 | `src/app/engine/`               | The engine's types, its browser and desktop classes, and the Pyodide worker              | Browser, desktop game |
-| `src/app/screens/`              | Home, puzzles, the Academy, the play screen and the lesson player                        | Browser, desktop game |
-| `src/app/cube/`                 | The geometry both views share, the 2D net, the 3D cube, the isometric cube and its tour  | Browser, desktop game |
+| `src/app/screens/`              | Home, puzzles, the Academy, the play screen, and the lesson player                       | Browser, desktop game |
+| `src/app/cube/`                 | The geometry both views share, the 2D net, the 3D cube, the isometric cube, and its tour | Browser, desktop game |
 | `src/app/ui/`                   | Dialogs, the review, the shortcuts, the credit lines, the confetti                       | Browser, desktop game |
 | `src/i18n/`                     | The language machinery, the screens' messages, the Hebrew product page text              | Browser, desktop game |
-| `src/site/`                     | The product page's self-solving cube, its Menu button and its download button            | Browser               |
+| `src/site/`                     | The product page's self-solving cube, its Menu button, and its download button           | Browser               |
 | `packaging/`                    | The PyInstaller spec, app icons, the Windows installer, the macOS disk image             | GitHub Actions        |
 
 ### Why the screen has no UI framework
@@ -150,26 +150,26 @@ cd python && pytest    # the cube, the search, the method, the coach, the conten
 npm test               # the package inside Pyodide, the app against it in a simulated browser, the pages
 ```
 
-| File                                 | What it checks                                                                                                                                                                     |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_cube.py`          | Turns, known orders of sequences, inverses, seeded scrambles, notation, pieces found anywhere, stickers back into a cube, refused cubes                                            |
-| `python/tests/test_search.py`        | The table's known counts, the meeting in the middle against plain search, short real solutions, the checkerboard, the superflip refused                                            |
-| `python/tests/test_method.py`        | Every scramble solved with each stage in order, algorithms from any side, the corner cycle and the edge swap, skipped stages                                                       |
-| `python/tests/test_coach.py`         | Best moves and detours, taking back, out of reach, the route coach, forward-only progress, undo and redo, Show me, the review's rules                                              |
-| `python/tests/test_content.py`       | Each puzzle's fewest moves, the daily puzzle, game ids, the lessons' tasks, questions and stars, saved data with damaged entries                                                   |
-| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a puzzle to its review, a guided step, undo, redo, hints, closed sessions                                                 |
-| `python/tests/test_saved_content.py` | The product page's recorded solve matches the method and solves the cube                                                                                                           |
-| `python/tests/test_hebrew.py`        | Every template with a Hebrew partner, the coach, the method, the review and the lessons in Hebrew, the engine after set_language, history named in the language                    |
-| `python/tests/test_cli.py`           | The `layerloop` command: solve, fewest, the daily puzzle, refused input                                                                                                            |
-| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                                                              |
-| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line                                                      |
-| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, the answers' shapes, and the page's replay against Python's cube                                             |
-| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                                                          |
-| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a puzzle to its review, detours, hints, undo, a guided step, lessons, the game in Hebrew and the language switch |
-| `tests/i18n.test.ts`                 | The Hebrew product page, the first visit script, how the game picks its language, both catalogs, the tour in both languages, the font preloads                                     |
-| `tests/ui.test.ts`                   | Every keyboard shortcut, the cube's moves and orders, layers, which move a drag on a sticker makes, and the home screen's main button                                              |
-| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places                                           |
-| `tests/menu.test.ts`                 | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside                                      |
+| File                                 | What it checks                                                                                                                                                                      |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_cube.py`          | Turns, known orders of sequences, inverses, seeded scrambles, notation, pieces found anywhere, stickers back into a cube, refused cubes                                             |
+| `python/tests/test_search.py`        | The table's known counts, the meeting in the middle against plain search, short real solutions, the checkerboard, the superflip refused                                             |
+| `python/tests/test_method.py`        | Every scramble solved with each stage in order, algorithms from any side, the corner cycle, and the edge swap, skipped stages                                                       |
+| `python/tests/test_coach.py`         | Best moves and detours, taking back, out of reach, the route coach, forward-only progress, undo and redo, Show me, the review's rules                                               |
+| `python/tests/test_content.py`       | Each puzzle's fewest moves, the daily puzzle, game ids, the lessons' tasks, questions and stars, saved data with damaged entries                                                    |
+| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a puzzle to its review, a guided step, undo, redo, hints, closed sessions                                                  |
+| `python/tests/test_saved_content.py` | The product page's recorded solve matches the method and solves the cube                                                                                                            |
+| `python/tests/test_hebrew.py`        | Every template with a Hebrew partner, the coach, the method, the review, and the lessons in Hebrew, the engine after set_language, history named in the language                    |
+| `python/tests/test_cli.py`           | The `layerloop` command: solve, fewest, the daily puzzle, refused input                                                                                                             |
+| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                                                               |
+| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line                                                       |
+| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, the answers' shapes, and the page's replay against Python's cube                                              |
+| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                                                           |
+| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a puzzle to its review, detours, hints, undo, a guided step, lessons, the game in Hebrew, and the language switch |
+| `tests/i18n.test.ts`                 | The Hebrew product page, the first visit script, how the game picks its language, both catalogs, the tour in both languages, the font preloads                                      |
+| `tests/ui.test.ts`                   | Every keyboard shortcut, the cube's moves and orders, layers, which move a drag on a sticker makes, and the home screen's main button                                               |
+| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places                                            |
+| `tests/menu.test.ts`                 | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link, or a click outside                                      |
 
 CI also runs Ruff and mypy in strict mode on the Python package, on Python 3.12 and 3.14.
 
@@ -210,14 +210,14 @@ layerloop/
 │   │   └── ui/             # dialog, review, help, credit, confetti
 │   ├── content/            # tour.json, the solve the Python coach recorded, in both languages
 │   ├── i18n/               # the language, the screens' messages, the Hebrew product page text
-│   ├── site/               # the product page's script, Menu button and download platform
+│   ├── site/               # the product page's script, Menu button, and download platform
 │   └── styles/             # tokens, base, cube, site, and app/ (screens, play, dialogs, narrow)
 ├── packaging/              # PyInstaller spec, app icons, Inno Setup script, disk image script
 ├── scripts/                # hebrew-page.ts, prepare-python.mjs (Pyodide into public/python/), lazy-memory.mjs, verify-build.mjs
 ├── tests/                  # Vitest tests
 ├── docs/                   # demo GIF, screenshots, signatures
 ├── public/                 # logo, icons, screenshots for the product page, social preview, manifest, sitemap
-└── .github/                # CI and release workflows, Dependabot, html-validate and Lighthouse settings
+└── .github/                # CI and release workflows, Dependabot, html-validate, and Lighthouse settings
 ```
 
 ---
@@ -273,9 +273,9 @@ npm run dev
 
 ### CI, deployment & releases
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two jobs. The Python job runs Ruff, mypy and pytest on Python 3.12 and 3.14. The site job runs `npm run check`, the production build with `DEPLOY_BASE=/layerloop/`, the desktop build, `html-validate` on both pages, and Lighthouse CI, which fails the run if Accessibility, Best Practices, or SEO drop below 95, if Performance drops below 80 on the median of three runs, or if a page's JavaScript outgrows its budget. Pushes to `main` that pass both publish that same `dist/` folder to GitHub Pages.
+Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two jobs. The Python job runs Ruff, mypy, and pytest on Python 3.12 and 3.14. The site job runs `npm run check`, the production build with `DEPLOY_BASE=/layerloop/`, the desktop build, `html-validate` on both pages, and Lighthouse CI, which fails the run if Accessibility, Best Practices, or SEO drop below 95, if Performance drops below 80 on the median of three runs, or if a page's JavaScript outgrows its budget. Pushes to `main` that pass both publish that same `dist/` folder to GitHub Pages.
 
-A version tag runs [`release.yml`](.github/workflows/release.yml), which builds, self-tests and packs the app on three runners and publishes a GitHub release. To release, raise the version in `python/pyproject.toml`, `python/src/layerloop/__init__.py` and `package.json` (a test checks they match), then:
+A version tag runs [`release.yml`](.github/workflows/release.yml), which builds, self-tests, and packs the app on three runners and publishes a GitHub release. To release, raise the version in `python/pyproject.toml`, `python/src/layerloop/__init__.py` and `package.json` (a test checks they match), then:
 
 ```bash
 git tag -s v1.1.0 -m "LayerLoop 1.1.0" && git push origin v1.1.0
@@ -303,7 +303,7 @@ Dependabot opens grouped monthly updates for npm, pip, and the workflows' action
   <img src="./docs/screenshots/review.jpg" alt="The review after a puzzle: a score of 91, two stars, the four parts of the score with their rules, a note on the first detour, and every move as a chip colored by the coach's verdict" width="49%" />
   <img src="./docs/screenshots/lesson.jpg" alt="The lesson on white corners: a demonstration in 3D in the middle of a move, with each step's caption and its moves as chips" width="49%" />
   <img src="./docs/screenshots/academy.jpg" alt="The Academy: eight lessons with their stars" width="49%" />
-  <img src="./docs/screenshots/puzzles.jpg" alt="The puzzles: today's daily puzzle and the set of twelve, each with a drawing of its scrambled cube, its fewest moves and the best result" width="49%" />
+  <img src="./docs/screenshots/puzzles.jpg" alt="The puzzles: today's daily puzzle and the set of twelve, each with a drawing of its scrambled cube, its fewest moves, and the best result" width="49%" />
   <img src="./docs/screenshots/mobile-home.jpg" alt="The home screen on a phone" width="24%" />
   <img src="./docs/screenshots/product-page.jpg" alt="The product page: the headline Solve the cube, one layer at a time, the play and download buttons, and the self-solving cube" width="49%" />
 </details>
@@ -322,10 +322,10 @@ Dependabot opens grouped monthly updates for npm, pip, and the workflows' action
 
 ## 🙏 Credits & License
 
-- **Artwork:** The logo, the mark and the app icon are my own design.
+- **Artwork:** The logo, the mark, and the app icon are my own design.
 - **Sounds:** Made in the browser with the Web Audio API. There are no audio files.
 - **Libraries:** Pyodide (MPL 2.0, with the one change in `scripts/lazy-memory.mjs` made at build time), Three.js (MIT), pywebview (BSD), PyInstaller (GPL 2.0 with an exception that allows any license for the apps it builds).
-- **Fonts:** Unbounded, Hanken Grotesk, Fredoka and Assistant (all OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
+- **Fonts:** Unbounded, Hanken Grotesk, Fredoka, and Assistant (all OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
 - **The puzzle:** The cube was invented by Ernő Rubik in 1974. Rubik's Cube is a trademark of Spin Master Ltd. LayerLoop is not affiliated with it. The layer method taught here is the common beginner's method, in its daisy form.
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 
