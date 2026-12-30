@@ -258,7 +258,7 @@ npm ci
 npm run dev
 ```
 
-`npm run dev`, `npm run build` and `npm test` first copy Pyodide from `node_modules` into `public/python/`. Then open the address Vite prints (usually `http://localhost:5173`), and `/app/` for the game.
+`npm run dev`, `npm run build`, and `npm test` first copy Pyodide from `node_modules` into `public/python/`. Then open the address Vite prints (usually `http://localhost:5173`), and `/app/` for the game.
 
 | Command                 | Purpose                                                           |
 | ----------------------- | ----------------------------------------------------------------- |
@@ -275,13 +275,13 @@ npm run dev
 
 Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml) with two jobs. The Python job runs Ruff, mypy, and pytest on Python 3.12 and 3.14. The site job runs `npm run check`, the production build with `DEPLOY_BASE=/layerloop/`, the desktop build, `html-validate` on both pages, and Lighthouse CI, which fails the run if Accessibility, Best Practices, or SEO drop below 95, if Performance drops below 80 on the median of three runs, or if a page's JavaScript outgrows its budget. Pushes to `main` that pass both publish that same `dist/` folder to GitHub Pages.
 
-A version tag runs [`release.yml`](.github/workflows/release.yml), which builds, self-tests, and packs the app on three runners and publishes a GitHub release. To release, raise the version in `python/pyproject.toml`, `python/src/layerloop/__init__.py` and `package.json` (a test checks they match), then:
+A version tag runs [`release.yml`](.github/workflows/release.yml), which builds, self-tests, and packs the app on three runners and publishes a GitHub release. To release, raise the version in `python/pyproject.toml`, `python/src/layerloop/__init__.py`, and `package.json` (a test checks they match), then:
 
 ```bash
 git tag -s v1.1.1 -m "LayerLoop 1.1.1" && git push origin v1.1.1
 ```
 
-Dependabot opens grouped monthly updates for npm, pip, and the workflows' actions.
+Dependabot opens grouped quarterly updates for npm, pip, and the workflows' actions.
 
 ---
 
