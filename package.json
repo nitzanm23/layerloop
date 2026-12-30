@@ -29,25 +29,25 @@
     "content": "python3 python/scripts/write_content.py"
   },
   "dependencies": {
-    "@fontsource-variable/assistant": "^5.3.1",
-    "@fontsource-variable/fredoka": "^5.3.1",
-    "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource-variable/assistant": "^6.0.0",
+    "@fontsource-variable/fredoka": "^6.0.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/unbounded": "^6.0.1",
     "pyodide": "314.0.8",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0",
-    "vite": "^8.4.4",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
